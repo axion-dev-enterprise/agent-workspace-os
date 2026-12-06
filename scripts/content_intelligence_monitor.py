@@ -1,8 +1,8 @@
 """
-AXION Content Intelligence Monitor
+Workspace OS Content Intelligence Monitor
 ====================================
 Rotina de análise de conteúdo para absorver novas técnicas, ferramentas
-e tendências do ecossistema AXION.
+e tendências do ecossistema Workspace OS.
 
 Fontes monitoradas:
   - GitHub Trending (Python, JavaScript, TypeScript, Docker)
@@ -19,7 +19,7 @@ Saída:
   - memory/intelligence/keywords_hits.jsonl (hits de keywords do ecossistema)
 
 Agendamento (Task Scheduler):
-  AXION-Content-Intelligence — Daily 08:00 AM
+  workspace-service — Daily 08:00 AM
 """
 
 import os
@@ -39,7 +39,7 @@ DIGEST_LOG  = MEMORY_DIR / "daily_digest.jsonl"
 CACHE_FILE  = MEMORY_DIR / "feeds_cache.json"
 HITS_LOG    = MEMORY_DIR / "keywords_hits.jsonl"
 
-AXION_KEYWORDS = [
+WORKSPACE_KEYWORDS = [
     # Core stack
     "cloudflare", "workers", "d1", "r2", "pages", "tunnels",
     "nextjs", "react", "fastapi", "nestjs", "prisma", "drizzle",
@@ -70,7 +70,7 @@ log = logging.getLogger("content_monitor")
 def _get(url: str, timeout: int = 10) -> str | None:
     """HTTP GET simples, retorna body como string ou None."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "AXION-Intel-Bot/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "workspace-service/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", errors="replace")
     except Exception as e:
@@ -195,7 +195,7 @@ def fetch_rss(name: str, url: str, limit: int = 15) -> list[dict]:
 # ══════════════════════════════════════════════════════════════════════════════
 
 def scan_keywords(items: list[dict]) -> list[dict]:
-    """Filtra items que contêm keywords do ecossistema AXION."""
+    """Filtra items que contêm keywords do ecossistema Workspace OS."""
     hits = []
     for item in items:
         text = (
@@ -203,7 +203,7 @@ def scan_keywords(items: list[dict]) -> list[dict]:
             item.get("excerpt", "") + " " +
             item.get("repo", "")
         ).lower()
-        matched = [kw for kw in AXION_KEYWORDS if kw in text]
+        matched = [kw for kw in WORKSPACE_KEYWORDS if kw in text]
         if matched:
             hits.append({**item, "keywords_matched": matched})
     return hits
@@ -249,7 +249,7 @@ RSS_FEEDS = {
 
 
 def run():
-    log.info("=== AXION Content Intelligence Monitor — início ===")
+    log.info("=== Workspace OS Content Intelligence Monitor — início ===")
     cache = load_cache()
     seen_fps: list[str] = cache.get("seen_fps", [])
 
@@ -306,7 +306,7 @@ def run():
     })
 
     log.info("=== Monitor concluído ===")
-    print(f"\n[AXION-INTEL] {len(keyword_hits)} hits relevantes encontrados de {len(new_items)} novos items")
+    print(f"\n[workspace-service] {len(keyword_hits)} hits relevantes encontrados de {len(new_items)} novos items")
     if keyword_hits:
         print("\nTop 5 hits:")
         for h in keyword_hits[:5]:

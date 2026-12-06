@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Executive Notification & Noise Audit Tool -- AXION Enterprise
+Executive Notification & Noise Audit Tool -- Workspace OS
 Standalone script enforcing Rule #24:
 - Evaluates task eligibility against anti-scratch rules
 - Simulates RAM hysteresis and deadband state transitions
@@ -65,7 +65,7 @@ def simulate_ram_hysteresis(readings: list) -> list:
     return events
 
 def run_self_audit():
-    print("=== AXION Executive Notification & Noise Audit ===")
+    print("=== Workspace OS Executive Notification & Noise Audit ===")
     
     # Test 1: Ephemeral scratch rejection
     scratch_ok = not is_executive_task_eligible("antigravity_task-1234", 232, "Processo finalizado (log: 232 bytes)")
@@ -74,7 +74,7 @@ def run_self_audit():
     # Test 2: Executive delivery acceptance
     exec_ok = is_executive_task_eligible(
         "task-prod-deploy", 850,
-        "[executive_delivery] Deploy efetuado com sucesso na URL https://gramaticalizando.example.com"
+        "[executive_delivery] Deploy efetuado com sucesso na URL https://example-edu-app.example.com"
     )
     print(f"[*] Real milestone accepted: {'PASS' if exec_ok else 'FAIL'}")
 

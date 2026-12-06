@@ -8,28 +8,28 @@ description: >-
 
 # Tailscale & Tailnet Operations Skill
 
-Skill operacional para gerenciamento de rede mesh privada, nós computacionais remotos, MagicDNS, túneis WireGuard e acesso seguro via **Tailscale** no ecossistema da **AXION Enterprise**.
+Skill operacional para gerenciamento de rede mesh privada, nós computacionais remotos, MagicDNS, túneis WireGuard e acesso seguro via **Tailscale** no ecossistema da **Workspace OS**.
 
 ---
 
-## 1. Topologia da Tailnet (`taildb9106.ts.net`)
+## 1. Topologia da Tailnet (`your-tailnet.ts.net`)
 
 - **Conta / Administrador**: `Operator@example.com`
-- **Domínio MagicDNS**: `taildb9106.ts.net`
-- **Nó Local**: `desktop-1t1e46h` (`100.64.188.73` - Windows 10)
+- **Domínio MagicDNS**: `your-tailnet.ts.net`
+- **Nó Local**: `desktop-1t1e46h` (`100.64.0.1` - Windows 10)
 - **DERP Primário**: São Paulo (11.9ms latency)
 
 ### 1.1 Tabela de Nós Conectados
 | Hostname | IP Tailscale | IP Público / Origem | OS | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **`poseidon`** (`desktop-1t1e46h`) | `100.64.188.73` | Localhost | Windows | 🟢 Online (Self) |
-| **`vps-node-01-core`** | `100.83.25.74` | `209.74.71.36` | Linux (Debian 13) | 🟢 Online (166ms direct) |
-| **`vps-node-01-clients`** | `100.93.18.70` | `209.74.86.49` | Linux (Debian 13) | 🟢 Online (167ms direct) |
-| **`vps-node-01-104-207-90-167`** | `100.64.0.1` | `104.207.90.167` | Linux | 🟢 Online (212ms) |
-| **`debian-2vcpu-amd-4gb-us-6tb9d`** | `100.64.0.2` | `104.207.81.120` | Linux | 🟢 Online (171ms) |
-| **`juliana-vps`** | `100.81.231.111` | `179.197.237.20` | Linux | 🟢 Online (7ms) |
-| **`sensix-ai-studio-vps`** | `100.69.94.49` | - | Linux | 🔴 Offline |
-| **`sensix-black-vps`** | `100.86.168.13` | - | Linux | 🔴 Offline |
+| **`poseidon`** (`desktop-1t1e46h`) | `100.64.0.1` | Localhost | Windows | 🟢 Online (Self) |
+| **`vps-node-01-core`** | `100.64.0.1` | `209.74.71.36` | Linux (Debian 13) | 🟢 Online (166ms direct) |
+| **`vps-node-01-clients`** | `100.64.0.1` | `209.74.86.49` | Linux (Debian 13) | 🟢 Online (167ms direct) |
+| **`vps-node-01-104-207-90-167`** | `100.64.0.1` | `203.0.113.10` | Linux | 🟢 Online (212ms) |
+| **`debian-2vcpu-amd-4gb-us-6tb9d`** | `100.64.0.1` | `203.0.113.10` | Linux | 🟢 Online (171ms) |
+| **`legacy-vps-node`** | `100.64.0.1` | `203.0.113.20` | Linux | 🟢 Online (7ms) |
+| **`ExampleDesktop-ai-studio-vps`** | `100.64.0.1` | - | Linux | 🔴 Offline |
+| **`ExampleDesktop-black-vps`** | `100.64.0.1` | - | Linux | 🔴 Offline |
 
 ---
 
@@ -42,7 +42,7 @@ tailscale status
 
 # Testar conectividade direta WireGuard com um nó
 tailscale ping vps-node-01-104-207-90-167
-tailscale ping juliana-vps
+tailscale ping legacy-vps-node
 
 # Verificar latência dos servidores DERP e roteamento UDP
 tailscale netcheck
@@ -51,7 +51,7 @@ tailscale netcheck
 ### 2.2 Conexão SSH Segura (Tailscale SSH)
 Conectar a qualquer nó Linux sem necessidade de gerenciar ou expor portas SSH na internet aberta:
 ```powershell
-# Conectar diretamente ao VPS da AXION
+# Conectar diretamente ao VPS da Workspace OS
 tailscale ssh root@vps-node-01-104-207-90-167
 # Ou pelo IP Tailscale
 tailscale ssh root@100.64.0.1

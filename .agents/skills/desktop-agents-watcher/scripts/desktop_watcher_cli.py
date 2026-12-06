@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 desktop_watcher_cli.py — CLI Operacional do Desktop Agents Watcher
-Part of desktop-agents-watcher skill — AXION Enterprise
+Part of desktop-agents-watcher skill — Workspace OS
 Permite varreduras manuais, auditoria de tarefas desktop e registro de conclusões.
 Zero external dependencies: Runs exclusively on Python 3 standard library.
 """
@@ -91,7 +91,7 @@ def main():
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print("\n═════════════════════════════════════════════════════════════════════")
-        print("          AXION DESKTOP AGENTS WATCHER — CLI DE AUDITORIA            ")
+        print("          Workspace OS DESKTOP AGENTS WATCHER — CLI DE AUDITORIA            ")
         print("═════════════════════════════════════════════════════════════════════")
         print(f"Status do Sentinel : {res.get('status', 'unknown').upper()}")
         if "total_monitored_finished" in res:

@@ -65,7 +65,7 @@ score(m) = α · relevância(m, query) + β · recência(m) + γ · importância
 ### 2.1 Estrutura de Diretórios
 
 ```
-axion-generative-agent/
+workspace-service/
 ├── src/
 │   ├── __init__.py
 │   ├── memory_stream.py

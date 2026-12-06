@@ -18,7 +18,7 @@ sys.path.insert(0, str(WORKSPACE_ROOT / "scripts"))
 class TestTaskCompletionAndObservabilityBattery(unittest.TestCase):
 
     def setUp(self):
-        os.environ["AXION_TEST_MODE"] = "1"
+        os.environ["WORKSPACE_TEST_MODE"] = "1"
 
     def test_01_rule_23_exists_in_agents_md(self):
         agents_md = (WORKSPACE_ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -106,8 +106,8 @@ class TestTaskCompletionAndObservabilityBattery(unittest.TestCase):
             r'\b(?:aguarde|um momento|iniciando a|começando a|vou dar uma olhada|vou checar|deixe-me|vou agora)\b',
         ]
         test_phrases = [
-            "Vou investigar o estado do código Axion Pay no workspace e a situação de produção em paralelo.",
-            "Vou extrair o conteúdo do documento Google Docs e investigar o estado do código Axion Pay em paralelo.",
+            "Vou investigar o estado do código Payment Gateway no workspace e a situação de produção em paralelo.",
+            "Vou extrair o conteúdo do documento Google Docs e investigar o estado do código Payment Gateway em paralelo.",
             "Irei verificar as instâncias agora mesmo.",
             "Aguarde um momento enquanto checo os servidores."
         ]
@@ -118,8 +118,8 @@ class TestTaskCompletionAndObservabilityBattery(unittest.TestCase):
     def test_09_actionable_context_signals_coverage(self):
         queries = [
             "Qual a versão do Node.js instalada no servidor?",
-            "Encontre qualquer referência a senha root de VPSs Axion",
-            "Veja o estado do código em produção e o repositório o Axion Pay",
+            "Encontre qualquer referência a senha root de VPSs workspace",
+            "Veja o estado do código em produção e o repositório o Payment Gateway",
             "https://docs.google.com/document/d/12345/edit",
             "veja os logs da conversa comigo",
             "qual o uso atual de memória RAM e disco?",

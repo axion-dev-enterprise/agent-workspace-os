@@ -1,5 +1,5 @@
 """
-AXION AI Intelligence Pipeline: Orquestrador Geral
+Workspace OS AI Intelligence Pipeline: Orquestrador Geral
 ===================================================
 Coordena os 4 motores em ciclo contínuo ou sob demanda:
 [Motor 1: Descoberta] -> [Motor 2: Validação] -> [Motor 3: Fábrica Skill/MCP] -> [Motor 4: Teste Útil]
@@ -105,7 +105,7 @@ def run_full_pipeline(
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="AXION AI Intelligence Pipeline")
+    parser = argparse.ArgumentParser(description="Workspace OS AI Intelligence Pipeline")
     parser.add_argument("--all", action="store_true", help="Executar pipeline completo")
     parser.add_argument("--discover", nargs="*", help="Handles para avaliar no Motor 1")
     parser.add_argument("--validate", type=int, default=3, help="Qtd de posts para validar no Motor 2")

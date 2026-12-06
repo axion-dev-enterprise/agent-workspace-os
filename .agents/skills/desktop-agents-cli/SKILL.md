@@ -5,7 +5,7 @@ description: >-
   Google Antigravity e OpenCode) para o agente WhatsApp e Brain Server com execução não-interativa e telemetria.
 ---
 
-# Desktop Agents CLI Skill — AXION Enterprise
+# Desktop Agents CLI Skill — Workspace OS
 
 Guia canônico para invocação, controle headless e telemetria das 3 CLIs dos agentes desktop (**OpenAI Codex**, **Google Antigravity** e **OpenCode**) a partir do Co-piloto de WhatsApp e do Brain Server.
 
@@ -15,8 +15,8 @@ Guia canônico para invocação, controle headless e telemetria das 3 CLIs dos a
 
 | Agente | Comando PATH | Binário Nativo | Modo Headless (Não-Interativo) |
 | :--- | :--- | :--- | :--- |
-| **OpenAI Codex** | `codex` / `codex.cmd` | `C:\Users\AXION\AppData\Local\OpenAI\Codex\bin\8aaf1547b825b104\codex.exe` | `codex.cmd exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never "<prompt>"` |
-| **Google Antigravity** | `agy` / `antigravity.cmd` | `C:\Users\AXION\AppData\Local\agy\bin\agy.exe` | `agy.exe --print "<prompt>" --dangerously-skip-permissions` |
+| **OpenAI Codex** | `codex` / `codex.cmd` | `C:\Users\<USER>\AppData\Local\OpenAI\Codex\bin\8aaf1547b825b104\codex.exe` | `codex.cmd exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never "<prompt>"` |
+| **Google Antigravity** | `agy` / `antigravity.cmd` | `C:\Users\<USER>\AppData\Local\agy\bin\agy.exe` | `agy.exe --print "<prompt>" --dangerously-skip-permissions` |
 | **OpenCode** | `opencode` / `opencode.cmd` | Node.js Global WinGet Package (`opencode-ai v1.18.34`) | `$null \| opencode.cmd run --auto "<prompt>"` (Modelo padrão: `opencode/mimo-v2.6-flash-free`) |
 
 ---

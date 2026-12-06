@@ -2,7 +2,7 @@
   "category": "social",
   "platform": "telegram",
   "name": "Telegram Bot API",
-  "description": "Credenciais para o bot operacional AXION e despacho de alertas SRE.",
+  "description": "Credenciais para o bot operacional Workspace OS e despacho de alertas SRE.",
   "portal_url": "https://t.me/BotFather",
   "updated_at": "2026-09-26T10:49:00Z",
   "variables": {
@@ -15,7 +15,7 @@
     "TELEGRAM_BOT_USERNAME": {
       "type": "string",
       "required": false,
-      "description": "Handle do bot (@axion_assistant_bot)",
+      "description": "Handle do bot (@workspace_assistant_bot)",
       "scope": "metadata"
     },
     "TELEGRAM_BOT_FIRST_NAME": {

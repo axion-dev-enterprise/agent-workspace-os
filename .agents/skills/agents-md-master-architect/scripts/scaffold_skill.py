@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 scaffold_skill.py — Automated Operational Skill Scaffolding Engine
-AXION Enterprise / Agentic AI Foundation Standards
+Workspace OS / Agentic AI Foundation Standards
 
 Creates a fully compliant, production-grade operational skill directory
 under .agents/skills/<skill-name>/, complete with:
@@ -238,7 +238,7 @@ def scaffold_skill(name: str, domain: str = "Geral / Utilitário", description: 
     return target_dir
 
 def main():
-    parser = argparse.ArgumentParser(description="Scaffold Automatizado de Skills — AXION Enterprise")
+    parser = argparse.ArgumentParser(description="Scaffold Automatizado de Skills — Workspace OS")
     parser.add_argument("name", help="Nome da skill em kebab-case (ex: my-awesome-skill)")
     parser.add_argument("--domain", default="IA & Engenharia de Agentes", help="Categoria/Domínio da skill")
     parser.add_argument("--description", help="Descrição detalhada do escopo da skill para o YAML frontmatter")

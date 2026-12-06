@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 manage_agents_md.py — AGENTS.md Governance & Linter Engine
-AXION Enterprise / Agentic AI Foundation Standards
+Workspace OS / Agentic AI Foundation Standards
 
 Enforces the official AGENTS.md specification (https://agents.md):
 1. Audits AGENTS.md for size, dead links, rule sequence, and bloat risk.
@@ -30,7 +30,7 @@ RULES_DIR = WORKSPACE_ROOT / "docs" / "rules"
 RULE_DOC_TEMPLATE = """# {title} — Regra de Governança Canônica
 
 > **Status**: Ativa & Mandatória  
-> **Escopo**: Operações de Agente / Workspace AXION  
+> **Escopo**: Operações de Agente / Workspace Workspace OS  
 > **Origem**: AGENTS.md Master Architect  
 
 ---
@@ -210,7 +210,7 @@ def add_rule_to_agents_md(title: str, summary: str, rule_doc: str = None) -> boo
     return True
 
 def main():
-    parser = argparse.ArgumentParser(description="AGENTS.md Governance & Linter Tool — AXION Enterprise")
+    parser = argparse.ArgumentParser(description="AGENTS.md Governance & Linter Tool — Workspace OS")
     parser.add_argument("--audit", action="store_true", help="Audita AGENTS.md e verifica links quebrados e conformidade")
     parser.add_argument("--file", help="Caminho para um AGENTS.md específico (padrão: raiz C:\\workspace\\AGENTS.md)")
     parser.add_argument("--add-rule", help="Título da nova regra a ser adicionada")

@@ -17,11 +17,11 @@ Skill operacional especializada para gestão, auditoria e automação do ecossis
 ## 1. Contexto e Ambiente de Execução
 
 - **Binário GAM**: `C:\GAM7\gam.exe` (invocável diretamente via `gam` no terminal)
-- **Configuração & Chaves**: `C:\Users\AXION\.gam/`
+- **Configuração & Chaves**: `C:\Users\<USER>\.gam/`
   - `gam.cfg` (configuração do cliente)
   - `oauth2.txt` (token OAuth2 do Super Admin `Operator@example.com`)
-  - `oauth2service.json` (credenciais da Service Account `gam-project-w1te0@gam-project-w1te0.iam.gserviceaccount.com`)
-  - `client_secrets.json` (credenciais do app GCP `gam-project-w1te0`)
+  - `oauth2service.json` (credenciais da Service Account `your-gcp-project-id@your-gcp-project-id.iam.gserviceaccount.com`)
+  - `client_secrets.json` (credenciais do app GCP `your-gcp-project-id`)
 - **Delegação de Domínio (DwD)**: 42 escopos autorizados para manipulação de Drive, Gmail, Docs, Calendar, Admin Directory, Meet, Chat, etc.
 
 ---
@@ -89,7 +89,7 @@ gam create datatransfer <email_antigo> gdrive <email_novo>
 ### 3.4 Gmail & Configurações de Mensageria
 ```powershell
 # Definir assinatura de e-mail HTML padronizada
-gam user <email> signature html "<b>Nome</b><br>AXION Enterprise"
+gam user <email> signature html "<b>Nome</b><br>Workspace OS"
 
 # Criar encaminhamento automático
 gam user <email> forward <destino@email.com>

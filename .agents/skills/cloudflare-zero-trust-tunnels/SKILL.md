@@ -3,12 +3,12 @@ name: cloudflare-zero-trust-tunnels
 description: >-
   Operational skill for Cloudflare Zero Trust, cloudflared daemon management, private network routing,
   ingress rules, public port closing (Zero Public Attack Surface), Access policies (SSO/mTLS/OTP),
-  service tokens, and WAF protection across AXION enterprise infrastructure.
+  service tokens, and WAF protection across Workspace OS infrastructure.
 ---
 
-# Cloudflare Zero Trust Tunnels Skill — AXION Enterprise
+# Cloudflare Zero Trust Tunnels Skill — Workspace OS
 
-Guia canônico e operacional para implantação de arquitetura **Zero Public Attack Surface** na infraestrutura da **AXION Enterprise**, utilizando **Cloudflare Tunnels (`cloudflared`)** e **Cloudflare Access** para conectar nós computacionais privados à borda global sem exposição de portas públicas.
+Guia canônico e operacional para implantação de arquitetura **Zero Public Attack Surface** na infraestrutura da **Workspace OS**, utilizando **Cloudflare Tunnels (`cloudflared`)** e **Cloudflare Access** para conectar nós computacionais privados à borda global sem exposição de portas públicas.
 
 ---
 

@@ -9,7 +9,7 @@ description: >-
 
 # VPS Nodes & Docker Orchestration Skill
 
-Skill operacional para administração de nós computacionais remotos (Linux/Ubuntu), orquestração de containers com Docker Compose, automação de deploys e supervisão de processos na infraestrutura **AXION VPS**.
+Skill operacional para administração de nós computacionais remotos (Linux/Ubuntu), orquestração de containers com Docker Compose, automação de deploys e supervisão de processos na infraestrutura **Workspace OS VPS**.
 
 ---
 
@@ -22,7 +22,7 @@ Skill operacional para administração de nós computacionais remotos (Linux/Ubu
 3. **Mitigação Ativa com Fail2ban**:
    - Pacote `fail2ban` ativo com jail `sshd` monitorando a porta customizada:
      - `bantime = 2h`, `findtime = 10m`, `maxretry = 3`, `banaction = ufw`.
-   - Inclusão mandatória de `ignoreip = 127.0.0.1/8 ::1 100.64.0.0/10` para proteger a Tailnet contra bloqueios acidentais.
+   - Inclusão mandatória de `ignoreip = 127.0.0.1/8 ::1 100.64.0.1/10` para proteger a Tailnet contra bloqueios acidentais.
 4. **Tailnet Mesh VPN (WireGuard Privado)**:
    - Todo nó VPS de produção DEVE estar conectado à Tailnet corporativa (`tailscale up --ssh`).
    - Priorizar conexões administrativas pelo IP privado `100.x.y.z` ou via MagicDNS (`vps-node-01-core`, `vps-node-01-clients`).

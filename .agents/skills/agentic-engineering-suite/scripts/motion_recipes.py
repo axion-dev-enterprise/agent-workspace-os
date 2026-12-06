@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 motion_recipes.py — Modern UI Motion & Micro-Interactions Engine
-Part of agentic-engineering-suite skill — AXION Enterprise
+Part of agentic-engineering-suite skill — Workspace OS
 Generates accessible, high-performance CSS/React micro-transitions inspired by Transitions.dev.
 Enforces Rule #6 (SVG icons only), Rule #7 (Zero-cliché editorial design, CLS=0),
 Rule #8 (Custom modals, backdrop-filter blur) and @media (prefers-reduced-motion).
@@ -266,7 +266,7 @@ def render_html_preview() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AXION Motion & Micro-Interactions Catalog</title>
+  <title>Workspace OS Motion & Micro-Interactions Catalog</title>
   <style>
     :root {{
       --bg: #09090b;
@@ -363,7 +363,7 @@ def render_html_preview() -> str:
 </head>
 <body>
   <div class="container">
-    <h1>AXION Motion & Micro-Interactions Catalog</h1>
+    <h1>Workspace OS Motion & Micro-Interactions Catalog</h1>
     <p class="subtitle">Catálogo de micro-transições CSS puras com curvas cubic-bezier refinadas e guards de acessibilidade.</p>
     {''.join(sections)}
   </div>
@@ -410,7 +410,7 @@ def main():
 
     if args.list:
         print("\n═════════════════════════════════════════════════════════════════════")
-        print("         AXION UI MOTION & MICRO-INTERACTIONS RECIPES                ")
+        print("         Workspace OS UI MOTION & MICRO-INTERACTIONS RECIPES                ")
         print("═════════════════════════════════════════════════════════════════════")
         for key, r in RECIPES.items():
             print(f"  • {key.ljust(20)} : {r['title']}")

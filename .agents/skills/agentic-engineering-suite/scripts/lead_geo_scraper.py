@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 lead_geo_scraper.py — Geospatial Intelligence & Lead Extraction Engine
-Part of agentic-engineering-suite skill — AXION Enterprise
+Part of agentic-engineering-suite skill — Workspace OS
 Combines OpenStreetMap Geocoding & POI search, Local Scraper Support (gosom)
 and Zero-Token Social Media Regex Enrichment.
 Zero external dependencies: Runs exclusively on Python 3 standard library.
@@ -28,7 +28,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-UA = "AXION-LeadGeoScraper/1.0 (https://example.com; dev@example.com)"
+UA = "workspace-service/1.0 (https://example.com; dev@example.com)"
 
 SOCIAL_PATTERNS = {
     "instagram": re.compile(r"https?://(?:www\.)?instagram\.com/([A-Za-z0-9_.]+)", re.I),

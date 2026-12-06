@@ -40,7 +40,7 @@ Autonomous coding agents often fall into **Blind Retry Loops**: when an executio
 
 ### Case 4: Remote Docker build over Tailscale SSH
 - **Failure Mode**: A remote `docker build -f services/api/Dockerfile ... <absolute-release-context>` resolves the Dockerfile path against the SSH shell working directory and fails with `lstat services: no such file or directory`.
-- **Remedy**: Resolve both inputs explicitly on the remote host: `-f /opt/axion/isabela/releases/<release>/services/api/Dockerfile` and context `/opt/axion/isabela/releases/<release>`. Confirm the allowlisted release files exist before rebuilding.
+- **Remedy**: Resolve both inputs explicitly on the remote host: `-f /opt/workspace/ExampleClient/releases/<release>/services/api/Dockerfile` and context `/opt/workspace/ExampleClient/releases/<release>`. Confirm the allowlisted release files exist before rebuilding.
 
 ### Case 5: Disposable container smoke teardown
 - **Failure Mode**: `docker stop` returns while a `--rm` container is still being removed, so an immediate `docker ps -a` assertion can fail even though a later read shows no container.

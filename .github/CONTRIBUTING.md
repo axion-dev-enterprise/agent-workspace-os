@@ -1,6 +1,6 @@
-# Diretrizes de Contribuição — AXION Enterprise
+# Diretrizes de Contribuição — Workspace OS
 
-Bem-vindo ao repositório AXION! Agradecemos o interesse em contribuir para o ecossistema de engenharia e agentes autônomos.
+Bem-vindo ao repositório Workspace OS! Agradecemos o interesse em contribuir para o ecossistema de engenharia e agentes autônomos.
 
 ---
 
@@ -9,8 +9,8 @@ Bem-vindo ao repositório AXION! Agradecemos o interesse em contribuir para o ec
 1. **Branch de Trabalho**:
    - Todo desenvolvimento deve ocorrer em branches de funcionalidade (`feat/<nome>`, `fix/<nome>`).
    - É expressamente proibido comitar diretamente na branch `main`.
-2. **Branch Operacional (`axion`) vs. Whitelabel (`main`)**:
-   - O desenvolvimento local ocorre na branch corporativa `axion`.
+2. **Branch Operacional (`workspace`) vs. Whitelabel (`main`)**:
+   - O desenvolvimento local ocorre na branch corporativa `workspace`.
    - A promoção para a branch pública `main` deve ser realizada exclusivamente via `python scripts/export_whitelabel_release.py`.
 
 ---

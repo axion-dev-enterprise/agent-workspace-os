@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tentacles Autonomous Engine — AXION Enterprise
+Tentacles Autonomous Engine — Workspace OS
 Extends the cognitive agent into a proactive, sentient background daemon:
 1. Auto-Start Pulse: Proactive executive greeting on system boot/recovery.
 2. Mesh Network Sentinel: Periodic WireGuard/Tailnet node health and latency audit.
@@ -37,7 +37,7 @@ from bot_engine import task_queue
 
 STATE_FILE = WORKSPACE_ROOT / "workspace" / "memory" / "tentacles_state.json"
 SUBSCRIBERS_PATH = WORKSPACE_ROOT / "workspace" / "telegram_subscribers.json"
-BACKUP_ROOT = Path(r"E:\backups\axion_enterprise")
+BACKUP_ROOT = Path(r"E:\backups\workspace_enterprise")
 
 # Thresholds & SLAs (Hysteresis & Anti-Fatigue Governance)
 DISK_C_WARN_PCT = 15.0
@@ -121,9 +121,9 @@ def on_startup(send_fn):
     e_status = f"{e_disk.get('free_gb')} GB livres" if e_disk.get("exists") else "Não montado"
     
     startup_msg = (
-        "🚀 <b>AXION Co-Pilot Online & Autônomo</b>\n"
+        "🚀 <b>Workspace OS Co-Pilot Online & Autônomo</b>\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "O agente cognitivo da AXION Enterprise foi inicializado e está operando sob gestão permanente <b>PM2</b>.\n\n"
+        "O agente cognitivo da Workspace OS foi inicializado e está operando sob gestão permanente <b>PM2</b>.\n\n"
         "📊 <b>Diagnóstico de Partida:</b>\n"
         f"• 💻 <b>RAM:</b> <code>{ram.get('free_gb', 0)} GB livres ({ram.get('percent_used', 0)}% em uso)</code>\n"
         f"• 💾 <b>Disco C:</b> <code>{c_disk.get('free_gb', 0)} GB ({c_disk.get('percent_free', 0)}% livre)</code>\n"
@@ -153,7 +153,7 @@ def on_startup(send_fn):
 # ==========================================
 TAILNET_TARGET_NODES = [
     {"name": "Traefik Gateway & API", "ip": "100.64.0.1", "port": 22},
-    {"name": "PostgreSQL & Flow Engine", "ip": "100.64.0.2", "port": 22}
+    {"name": "PostgreSQL & Flow Engine", "ip": "100.64.0.1", "port": 22}
 ]
 
 def check_node_connectivity(ip: str, port: int = 22, timeout: float = 3.0) -> tuple[bool, float]:
@@ -281,9 +281,9 @@ def sweep_storage_disks(send_fn):
 KEY_DOMAINS_TO_PROBE = [
     "example.com",
     "api.example.com",
-    "axionflow.my",
-    "yannascimentoads.com",
-    "axion-flow-gamma.vercel.app"
+    "workspaceflow.my",
+    "example-ads.com",
+    "workspace-service.vercel.app"
 ]
 
 def check_domain_ssl_days(domain: str) -> tuple[int, str]:
@@ -405,7 +405,7 @@ def sweep_workspace_tasks(send_fn):
             link_line = f"\n• <b>Link / Evidência:</b> <code>{url_m.group(0)}</code>" if url_m else ""
             
             completion_msg = (
-                f"🚀 <b>[AXION ENTREGA EXECUTIVA]</b>\n"
+                f"🚀 <b>[Workspace OS ENTREGA EXECUTIVA]</b>\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━\n"
                 f"• <b>Projeto/Tarefa:</b> <b>{html.escape(t.get('title', 'Tarefa Autônoma'))}</b>\n"
                 f"• <b>ID:</b> <code>{task_id}</code>\n"
@@ -445,7 +445,7 @@ def check_daily_briefing(send_fn):
         completed_tasks = task_queue.list_tasks(status="completed")
         
         briefing_msg = (
-            f"☀️ <b>Briefing Operacional Matinal — AXION Enterprise</b>\n"
+            f"☀️ <b>Briefing Operacional Matinal — Workspace OS</b>\n"
             f"<i>{now.strftime('%d/%m/%Y %H:%M')} | Co-piloto Autônomo</i>\n"
             f"━━━━━━━━━━━━━━━━━━━━━━\n"
             f"Bom dia, Operador! Aqui está o resumo proativo da nossa infraestrutura:\n\n"
@@ -649,6 +649,6 @@ def _tentacles_worker(send_fn):
 
 def start_tentacles_daemon(send_fn):
     """Spawns the background tentacles orchestrator thread"""
-    t = threading.Thread(target=_tentacles_worker, args=(send_fn,), daemon=True, name="AXION-Tentacles-Worker")
+    t = threading.Thread(target=_tentacles_worker, args=(send_fn,), daemon=True, name="workspace-service")
     t.start()
     log("[✓] Thread do Tentacles Orchestrator iniciada com sucesso.")

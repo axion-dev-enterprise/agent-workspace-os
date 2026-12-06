@@ -1,4 +1,4 @@
-# Documentação Central — AXION Enterprise
+# Documentação Central — Workspace OS
 
 Este diretório contém a documentação técnica, especificações de arquitetura, decisões (ADRs) e regras de execução do ecossistema.
 

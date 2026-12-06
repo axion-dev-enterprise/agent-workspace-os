@@ -33,10 +33,10 @@ Todo agente atuando no workspace DEVE carregar e respeitar os seguintes document
 
 ### 1.2 Arquitetura Dual: Ambiente Operacional Local vs. Distribuição Pública Whitelabel
 - O ecossistema adota a estratégia canônica **Downstream Enterprise Branch vs. Upstream Public Branch**:
-  - **Branch Operacional Local (`axion`)**: É a branch padrão de trabalho local em `{{WORKSPACE_ROOT}}`. Contém identificadores reais da infraestrutura, endpoints produtivos, relatórios de topologia em `docs/` e scripts operacionais de sustentação.
+  - **Branch Operacional Local (`workspace`)**: É a branch padrão de trabalho local em `{{WORKSPACE_ROOT}}`. Contém identificadores reais da infraestrutura, endpoints produtivos, relatórios de topologia em `docs/` e scripts operacionais de sustentação.
   - **Branch de Distribuição Pública (`main`)**: Rastreia `origin/main` no GitHub. Deve permanecer **estritamente whitelabel**, template-first e limpa de segredos, IPs privados ou inventários confidenciais.
 - **Exportação e Sincronização**: Para promover alterações para o repositório público, o agente DEVE utilizar obrigatoriamente o utilitário `python scripts/export_whitelabel_release.py`, que executa a sanitização determinística por regex, purga arquivos internos e valida ausência de vazamentos via `python scripts/validate_whitelabel.py`.
-- **Trava Pré-Push Mandatória**: É expressamente PROIBIDO desativar ou contornar o hook `.git/hooks/pre-push`, que bloqueia envios acidentais da branch `axion` para o remote público `origin`.
+- **Trava Pré-Push Mandatória**: É expressamente PROIBIDO desativar ou contornar o hook `.git/hooks/pre-push`, que bloqueia envios acidentais da branch `workspace` para o remote público `origin`.
 
 ---
 
@@ -284,7 +284,7 @@ Todo e qualquer commit, deploy ou operação Git DEVE utilizar obrigatoriamente 
 <!-- SKILLS_REGISTRY_END -->
 
 ### Regra #13A: Critérios Mandatórios para Criação de Skills e Regras (The Meta-Rule & Anti-Silo Mandate)
-Toda e qualquer skill ou regra adicionada ao ecossistema AXION DEVE obedecer rigorosamente aos 5 mandamentos canônicos de engenharia:
+Toda e qualquer skill ou regra adicionada ao ecossistema Workspace OS DEVE obedecer rigorosamente aos 5 mandamentos canônicos de engenharia:
 1. **O Portão da Densidade Técnica (Anti-Stub Gate / Zero Placeholders)**:
    - É terminantemente PROIBIDO criar skills "placeholder", cascas vazias ou documentos com menos de 35 linhas de conteúdo contendo apenas tópicos teóricos (ex: apenas listar definições conceituais sem exemplos executáveis).
    - Toda skill DEVE conter instruções operacionais acionáveis, comandos de terminal prontos, matriz de antipadrões reais e portão de verificação empírica. Se for apenas uma anotação conceitual, pertence a `docs/notes/`, jamais ao catálogo global `.agents/skills/`.
@@ -361,7 +361,7 @@ Toda e qualquer skill ou regra adicionada ao ecossistema AXION DEVE obedecer rig
   - Tentar força bruta ou adivinhar códigos/senhas.
 - **Coleta Obrigatória do WhatsApp do Cliente**: O agente DEVE solicitar imediatamente ao operador ou recuperar nos metadados do projeto/lead o número de **WhatsApp do cliente responsável** (no formato canônico E.164: `55 + DDD + Número`).
 - **Disparo Formal, Seguro e com Prazo de Expiração (SLA)**: O agente DEVE disparar uma mensagem padronizada e segura para o cliente via canal interno do WhatsApp Bridge (`/send-internal`), informando:
-  1. Identificação corporativa da AXION Enterprise e nome do projeto.
+  1. Identificação corporativa da Workspace OS e nome do projeto.
   2. O item específico necessário (ex: "Código OTP de 6 dígitos enviado por SMS").
   3. A justificativa clara do porquê o código é necessário.
   4. Janela de expiração rigorosa (SLA padrão de 10 a 15 minutos).
@@ -370,7 +370,7 @@ Toda e qualquer skill ou regra adicionada ao ecossistema AXION DEVE obedecer rig
 - **Retomada Autônoma do Pipeline**: O módulo `client_approval` monitora a chegada da resposta do cliente no histórico de conversas do WhatsApp. Assim que o código/aprovação for recebido e validado, o status em `memory/cowork/pending_approvals.json` transiciona para `approved`, o CEO é informado e o agente retoma automaticamente o pipeline técnico.
 
 ### Regra #22: Disponibilidade e Orquestração das CLIs dos Agentes Desktop (Codex, Antigravity e OpenCode) via WhatsApp e Brain Server (Desktop Agent CLIs Integration Guard)
-- **Topologia de Acesso Universal**: O ecossistema corporativo da AXION disponibiliza no host Windows acesso de primeira classe e execução não-bloqueante às 3 CLIs dos agentes desktop:
+- **Topologia de Acesso Universal**: O ecossistema corporativo da Workspace OS disponibiliza no host Windows acesso de primeira classe e execução não-bloqueante às 3 CLIs dos agentes desktop:
   1. **Google Antigravity CLI (`agy` / `antigravity`)**: Binário `agy.exe` em `~/.local/agy/bin/agy.exe` e wrapper `antigravity.cmd`. Opera no modo não-interativo com `--print "<prompt>" --dangerously-skip-permissions`.
   2. **OpenAI Codex CLI (`codex`)**: Binário `codex.exe` e wrapper `codex.cmd` (com bypass de stdin `<nul`). Opera no modo não-interativo com `codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never "<prompt>"`.
   3. **OpenCode CLI (`opencode`)**: Binário `opencode.cmd` (npm `opencode-ai`). Opera no modo não-interativo com `opencode run --auto "<prompt>"` utilizando por padrão o modelo neural integrado `opencode/mimo-v2.6-flash-free`.
@@ -383,7 +383,7 @@ Toda e qualquer skill ou regra adicionada ao ecossistema AXION DEVE obedecer rig
 - **Auditoria Automática**: Toda execução finalizada com sucesso via CLI desktop registra automaticamente o evento no sentinela `desktop_watcher` para emissão de relatório ao CEO.
 
 ### Regra #23: Execução Autônoma Compulsória, Transparência de Passos e Proibição de Tarefas Incompletas (Mandatory Task Completion & Step Observability Guard)
-- **Execução Autônoma Até o Fim (Compulsory Completion)**: Todo agente atuando no ecossistema da AXION (WhatsApp, Telegram, Brain Server, orquestradores e subagentes) DEVE conduzir tarefas solicitadas até a sua finalização conclusiva absoluta, independentemente de erros intermediários ou imprevistos.
+- **Execução Autônoma Até o Fim (Compulsory Completion)**: Todo agente atuando no ecossistema da Workspace OS (WhatsApp, Telegram, Brain Server, orquestradores e subagentes) DEVE conduzir tarefas solicitadas até a sua finalização conclusiva absoluta, independentemente de erros intermediários ou imprevistos.
 - **Proibição Estrita de Evasivas e Perguntas de Permissão ("Se quiser eu faço")**:
   - É expressamente PROIBIDO responder com ofertas condicionais ou transferências de responsabilidade ao usuário como *"se quiser eu posso verificar X"*, *"quer que eu investigue mais a fundo?"* ou *"é só mandar"*, quando a ação envolve diagnósticos técnicos, leituras de arquivos, auditoria de portas, checagem de chaves SSH ou inspeção de código que já estão dentro do escopo operacional do agente.
   - O agente possui autorização prévia e o DEVER de esgotar autonomamente todos os caminhos técnicos alternativos plausíveis antes de encerrar o turno. Se um caminho falhar (ex: credencial não encontrada no vault ou porta SSH padrão recusada), o agente DEVE prosseguir no mesmo turno inspecionando chaves locais (`.ssh/`), portas alternativas (`known_hosts`), configurações ou documentação correlata.

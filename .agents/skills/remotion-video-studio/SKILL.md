@@ -31,7 +31,7 @@ export const RemotionRoot: React.FC = () => {
       width={1920}
       height={1080}
       defaultProps={{
-        title: 'Bem-vindo ao AXION',
+        title: 'Bem-vindo ao Workspace OS',
         themeColor: '#00f0ff',
       }}
     />

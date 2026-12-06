@@ -82,7 +82,7 @@ def get_next_adr_id() -> str:
     next_idx = max(indices, default=0) + 1
     return f"{next_idx:04d}"
 
-def scaffold_adr(title: str, deciders: str = "Agente IA & Operador AXION", scope: str = "Workspace / Infraestrutura", status: str = "Accepted") -> Path:
+def scaffold_adr(title: str, deciders: str = "Agente IA & Operador Workspace OS", scope: str = "Workspace / Infraestrutura", status: str = "Accepted") -> Path:
     adr_id = get_next_adr_id()
     date_str = datetime.now().strftime("%Y-%m-%d")
     
@@ -113,7 +113,7 @@ def main():
     parser.add_argument("title", help="Title of the architectural decision (e.g., 'Uso de Cloudflare Zero Trust para Backends')")
     parser.add_argument("--scope", "-s", default="Workspace / Infraestrutura", help="Decision scope")
     parser.add_argument("--status", default="Accepted", choices=["Proposed", "Accepted", "Rejected", "Deprecated", "Superseded"])
-    parser.add_argument("--deciders", "-d", default="Agente IA & Operador AXION", help="Deciders list")
+    parser.add_argument("--deciders", "-d", default="Agente IA & Operador Workspace OS", help="Deciders list")
     
     args = parser.parse_args()
     

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 audit_skills.py — Operational Skills Ecosystem Auditor
-AXION Enterprise / Agentic AI Foundation Standards
+Workspace OS / Agentic AI Foundation Standards
 
 Audits all skills in .agents/skills/ for:
 1. Valid YAML frontmatter (name, description).
@@ -129,7 +129,7 @@ def load_domain_map() -> dict:
     return {}
 
 def main():
-    parser = argparse.ArgumentParser(description="Auditor Geral de Skills — AXION Enterprise")
+    parser = argparse.ArgumentParser(description="Auditor Geral de Skills — Workspace OS")
     parser.add_argument("--filter", help="Filtra por substring no nome da skill")
     parser.add_argument("--json", action="store_true", help="Saída em formato JSON")
     args = parser.parse_args()

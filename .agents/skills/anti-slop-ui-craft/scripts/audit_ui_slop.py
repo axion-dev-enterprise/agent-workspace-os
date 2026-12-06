@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Canonical AI Slop UI Auditor -- AXION Enterprise
+Canonical AI Slop UI Auditor -- Workspace OS
 Scans frontend codebases (React, Vite, Next.js, HTML) for known AI UI/UX anti-patterns:
 - Radioactive text gradients and glowing blur-3xl blobs
 - Prohibited copywriting buzzwords ("Supercharge", "Unleash", etc.)

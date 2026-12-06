@@ -1,5 +1,5 @@
 """
-AXION Enterprise Vault Loader
+Workspace OS Vault Loader
 =============================
 Carregador e gerenciador unificado de segredos e credenciais categorizadas.
 Varre a árvore `c:/workspace/vault/**/.env` e hidrata o `os.environ`
@@ -76,7 +76,7 @@ def mask_secret(value: str) -> str:
 def audit_vault():
     """Realiza uma auditoria visual de todas as categorias do Vault."""
     print("=" * 65)
-    print("       AXION ENTERPRISE VAULT — AUDITORIA DE SEGREDOS")
+    print("       Workspace OS VAULT — AUDITORIA DE SEGREDOS")
     print("=" * 65)
 
     if not VAULT_ROOT.exists():

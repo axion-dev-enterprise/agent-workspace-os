@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Client External Resource Approval & OTP Protocol — AXION Enterprise
+Client External Resource Approval & OTP Protocol — Workspace OS
 Standardized human-in-the-loop operational module for requesting external
 resources, 2FA/OTP tokens, credentials, and deploy sign-offs from project clients
 via WhatsApp, with simultaneous carbon-copy notification to CEO Executive Operator.
@@ -100,7 +100,7 @@ def _send_whatsapp_internal(to_phone: str, message: str, buttons: list = None) -
 def _notify_ceo_of_request(project_name: str, client_name: str, client_phone: str, resource_type: str, reason: str, timeout_minutes: int):
     """Dispatches proactive alert to CEO Executive Operator regarding external client request"""
     wa_ceo = (
-        f"📲 *[AXION Sentinel] Solicitação Externa de Recurso / OTP*\n"
+        f"📲 *[Workspace OS Sentinel] Solicitação Externa de Recurso / OTP*\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"• *Projeto:* {project_name}\n"
         f"• *Cliente:* {client_name} (`{client_phone}`)\n"
@@ -135,7 +135,7 @@ def request_client_resource_approval(
 
     # Formatted professional message for the client
     client_msg = (
-        f"🔒 *AXION Enterprise — Solicitação de Código de Segurança*\n"
+        f"🔒 *Workspace OS — Solicitação de Código de Segurança*\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"Olá, *{client_name}*!\n\n"
         f"Estamos realizando uma etapa técnica no seu projeto *{project_name}* e precisamos de uma validação de segurança:\n\n"
@@ -144,7 +144,7 @@ def request_client_resource_approval(
         f"⏱️ *Validade:* O código expira em *{timeout_minutes} minutos*.\n\n"
         f"👉 *Como responder:* Responda diretamente a esta mensagem com o *código recebido* (ou digite *AUTORIZADO* para aprovar a operação).\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"_AXION Enterprise Tecnologia & Automação Segura_"
+        f"_workspace Enterprise Tecnologia & Automação Segura_"
     )
 
     buttons = [
@@ -240,7 +240,7 @@ def check_client_approval_status(approval_id: str) -> dict:
 
             # Announce receipt to CEO
             ceo_alert = (
-                f"✅ *[AXION Sentinel] Código / Aprovação Recebida!*\n"
+                f"✅ *[Workspace OS Sentinel] Código / Aprovação Recebida!*\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━\n"
                 f"• *Projeto:* {target['project_name']}\n"
                 f"• *Cliente:* {target['client_name']} (`{client_phone}`)\n"
@@ -285,7 +285,7 @@ def submit_approval_code(approval_id: str, code: str) -> dict:
 
         # Notify CEO
         ceo_alert = (
-            f"✅ *[AXION Sentinel] Código / Aprovação Inserida com Sucesso*\n"
+            f"✅ *[Workspace OS Sentinel] Código / Aprovação Inserida com Sucesso*\n"
             f"━━━━━━━━━━━━━━━━━━━━━━\n"
             f"• *Projeto:* {target['project_name']}\n"
             f"• *Código Inserido:* `{code}`\n"

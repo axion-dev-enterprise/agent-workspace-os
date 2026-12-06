@@ -3,12 +3,12 @@ name: telegram-bot-ops
 description: >-
   Operational skill for Telegram Bot API engineering, BotFather profile and menu configuration,
   long polling vs webhook architecture, inline keyboards, callback query routing, HTML/MarkdownV2 formatting,
-  SRE infrastructure alerting, subscriber state management, and daemon service operation across AXION nodes.
+  SRE infrastructure alerting, subscriber state management, and daemon service operation across Workspace OS nodes.
 ---
 
-# Telegram Bot Ops Skill — AXION Enterprise
+# Telegram Bot Ops Skill — Workspace OS
 
-Guia canônico e operacional para criação, sustentação, monitoramento e automação de robôs e assistentes via **Telegram Bot API** na infraestrutura da **AXION Enterprise**.
+Guia canônico e operacional para criação, sustentação, monitoramento e automação de robôs e assistentes via **Telegram Bot API** na infraestrutura da **Workspace OS**.
 
 ---
 
@@ -46,12 +46,12 @@ def api_call(method: str, data: dict):
 
 # 1. Descrição Curta (exibida no perfil e compartilhamento)
 api_call("setMyShortDescription", {
-    "short_description": "Assistente Executivo e Operacional de Infraestrutura da AXION Enterprise."
+    "short_description": "Assistente Executivo e Operacional de Infraestrutura da Workspace OS."
 })
 
 # 2. Descrição Completa (exibida na tela inicial antes do /start)
 api_call("setMyDescription", {
-    "description": "Assistente Oficial da AXION Enterprise.\n\nMonitore a saúde dos servidores, rede mesh Tailnet, bancos de dados, backups em cold storage, certificados SSL e deploys Vercel em tempo real."
+    "description": "Assistente Oficial da Workspace OS.\n\nMonitore a saúde dos servidores, rede mesh Tailnet, bancos de dados, backups em cold storage, certificados SSL e deploys Vercel em tempo real."
 })
 
 # 3. Comandos do Menu de Autocomplete
@@ -78,7 +78,7 @@ Prefira **HTML** (`parse_mode="HTML"`) para evitar problemas de escape de caract
 <i>Texto em Itálico</i>
 <code>código_inline_ou_ip</code>
 <pre><code class="language-python"># Bloco de código
-print("AXION Enterprise")
+print("Workspace OS")
 </code></pre>
 <a href="https://example.com">Link Seguro</a>
 ```
@@ -116,7 +116,7 @@ api_call("answerCallbackQuery", {"callback_query_id": cb["id"]})
 
 ## 5. Padrão de Disparo Proativo de Alertas (SRE Broadcast)
 
-Watchdogs periódicos (como `AXION-Health-Watchdog` e `AXION-SSL-Domain-Sentinel`) podem disparar mensagens proativas para administradores cadastrados:
+Watchdogs periódicos (como `workspace-service` e `workspace-service`) podem disparar mensagens proativas para administradores cadastrados:
 
 ```python
 def broadcast_alert(message: str, severity: str = "WARNING"):
@@ -128,7 +128,7 @@ def broadcast_alert(message: str, severity: str = "WARNING"):
         subscribers = json.load(f)
         
     icon = "🚨" if severity == "CRITICAL" else "⚠️"
-    text = f"{icon} <b>ALERTA DE INFRAESTRUTURA AXION [{severity}]</b>\n\n{message}"
+    text = f"{icon} <b>ALERTA DE INFRAESTRUTURA Workspace OS [{severity}]</b>\n\n{message}"
     
     for cid_str, sub in subscribers.items():
         if sub.get("notifications_enabled", True):
@@ -144,23 +144,23 @@ def broadcast_alert(message: str, severity: str = "WARNING"):
 $action = New-ScheduledTaskAction -Execute "python.exe" -Argument "C:\workspace\scripts\telegram_assistant_bot.py" -WorkingDirectory "C:\workspace"
 $trigger = New-ScheduledTaskTrigger -AtLogon
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1)
-Register-ScheduledTask -TaskName "AXION-Telegram-Assistant" -Action $action -Trigger $trigger -Settings $settings -Description "AXION Enterprise - Daemon do Assistente Telegram @axion_assistant_bot" -Force
+Register-ScheduledTask -TaskName "workspace-service" -Action $action -Trigger $trigger -Settings $settings -Description "Workspace OS - Daemon do Assistente Telegram @workspace_assistant_bot" -Force
 ```
 
 ### 6.2 No Linux (Systemd Service)
 ```ini
 [Unit]
-Description=AXION Telegram Assistant Bot Daemon
+Description=Workspace OS Telegram Assistant Bot Daemon
 After=network.target
 
 [Service]
 Type=simple
-User=axion
-WorkingDirectory=/opt/axion
+User=workspace
+WorkingDirectory=/opt/workspace
 ExecStart=/usr/bin/python3 scripts/telegram_assistant_bot.py
 Restart=always
 RestartSec=5
-EnvironmentFile=/opt/axion/.env
+EnvironmentFile=/opt/workspace/.env
 
 [Install]
 WantedBy=multi-user.target

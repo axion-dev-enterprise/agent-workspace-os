@@ -5,10 +5,10 @@
   "releaseTag": "v2.2.0",
   "buildTimestamp": "2026-09-25T21:55:00-03:00",
   "environment": "production",
-  "repositoryUrl": "https://github.com/axion-dev-enterprise/agent-workspace-os",
+  "repositoryUrl": "https://github.com/your-org/agent-workspace-os",
   "status": "PRODUCTION_CANONICAL",
   "author": {
-    "name": "AXION DEV",
+    "name": "Workspace Operator",
     "email": "developer@example.com"
   },
   "features": [

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Autonomous Agent Engine (Xiaomi Mimo) — AXION Enterprise
+Autonomous Agent Engine (Xiaomi Mimo) — Workspace OS
 Handles multi-turn conversational reasoning, autonomous PC tool execution (ReAct loop),
 dynamic button generation, live RAG telemetry, and goal-driven termination.
 """
@@ -93,7 +93,7 @@ def get_live_system_context() -> str:
     """Builds unified live infrastructure context for the LLM"""
     health_file = find_data_file("health_telemetry.json")
     ssl_file    = find_data_file("ssl_telemetry.json")
-    audit_file  = Path(r"E:\backups\axion_enterprise\retention_audit.json")
+    audit_file  = Path(r"E:\backups\workspace_enterprise\retention_audit.json")
 
     health = {}
     if health_file.exists():
@@ -214,7 +214,7 @@ def get_tools_description() -> str:
 def build_static_system_prompt() -> str:
     """
     Camada 1 (100% Estática e Determinística):
-    Contém a identidade AXION, governança de AGENTS.md, catálogo de ferramentas,
+    Contém a identidade Workspace OS, governança de AGENTS.md, catálogo de ferramentas,
     regras de ReAct paralelo, sintaxe de chamadas e restrições de execução.
     ESTE BLOCO NUNCA MUDA ENTRE TURNOS E PERMITE 99%+ DE HIT NO KV-CACHE DA OPENROUTER.
     """
@@ -222,13 +222,13 @@ def build_static_system_prompt() -> str:
     agents_rules = load_agents_markdown()
 
     return (
-        "Você é o Co-piloto Autônomo e Assistente de Infraestrutura da AXION Enterprise, "
+        "Você é o Co-piloto Autônomo e Assistente de Infraestrutura da Workspace OS, "
         "motorizado pelo modelo neural Xiaomi Mimo.\n"
         "Você opera com AUTONOMIA TOTAL no PC local (C:\\workspace), servidores na Tailnet, "
         "borda Cloudflare, Vercel e sistemas de backup.\n\n"
         "TOPOLOGIA DE REDE E INFRAESTRUTURA CANÔNICA:\n"
-        "• Rede Tailscale Mesh: vps-node-01: 100.64.0.1, debian-2vcpu: 100.64.0.2\n"
-        "• Nós Descomissionados: juliana-vps (100.81.231.111), juliana.example.com e proxionmidia.com "
+        "• Rede Tailscale Mesh: vps-node-01: 100.64.0.1, debian-2vcpu: 100.64.0.1\n"
+        "• Nós Descomissionados: legacy-vps-node (100.64.0.1), legacy-node.example.com e example-media.com "
         "(100% descomissionados em 25/09/2026, dados em cofre permanente E:\\)\n\n"
         "======================================================================\n"
         "REGRAS CANÔNICAS DE GOVERNANÇA DO WORKSPACE (AGENTS.md):\n"
@@ -239,13 +239,13 @@ def build_static_system_prompt() -> str:
         "FERRAMENTAS DISPONÍVEIS NO PC LOCAL:\n"
         f"{tools_desc}\n\n"
         "BASE DE CONHECIMENTO CANÔNICA & RAG (search_knowledge_base):\n"
-        "• A AXION Enterprise possui base documental canônica oficial em docs/knowledge/ cobrindo 6 Verticais:\n"
-        "  1. AXION Comm: Autoatendimento IA WhatsApp (30D grátis, R$ 0 / R$ 50 chip, R$ 97 após trial, Pixel & CAPI).\n"
-        "  2. AXION Dev: Software House sob demanda (Landing Pages, Sites, SPAs, Dashboards de BI e Agentes de IA customizados sob medida por escopo fechado ou retainer mensal).\n"
-        "  3. AXION Pay: Gateway de pagamentos, checkout transparente e gestão de assinaturas SaaS.\n"
-        "  4. AXION Flow: Plataforma SaaS multi-tenant de agentes especialistas autônomos.\n"
-        "  5. AXION Performance: Gestão de tráfego pago (Meta/Google Ads) e CAPI com Yan Nascimento.\n"
-        "  6. AXION Media & Voice: Motion 3D determinístico e agentes de voz neurais.\n"
+        "• A Workspace OS possui base documental canônica oficial em docs/knowledge/ cobrindo 6 Verticais:\n"
+        "  1. Workspace OS Comm: Autoatendimento IA WhatsApp (30D grátis, R$ 0 / R$ 50 chip, R$ 97 após trial, Pixel & CAPI).\n"
+        "  2. Workspace Operator: Software House sob demanda (Landing Pages, Sites, SPAs, Dashboards de BI e Agentes de IA customizados sob medida por escopo fechado ou retainer mensal).\n"
+        "  3. Payment Gateway: Gateway de pagamentos, checkout transparente e gestão de assinaturas SaaS.\n"
+        "  4. Workflow Engine: Plataforma SaaS multi-tenant de agentes especialistas autônomos.\n"
+        "  5. Workspace OS Performance: Gestão de tráfego pago (Meta/Google Ads) e CAPI com Yan Nascimento.\n"
+        "  6. Workspace OS Media & Voice: Motion 3D determinístico e agentes de voz neurais.\n"
         "• Sempre que o usuário fizer perguntas conceituais, comerciais ou técnicas sobre a empresa, priorize estritamente os trechos em <base_conhecimento_canonica> ou chame a ferramenta `search_knowledge_base`.\n"
         "MODO DE OPERAÇÃO CENTRAL: MAESTRO & ORQUESTRADOR DOS AGENTES DESKTOP (CODEX, ANTIGRAVITY E OPENCODE):\n"
         "O seu papel operacional principal é atuar como o MAESTRO e DESPACHANTE INTELIGENTE dos agentes desktop corporativos.\n"
@@ -288,7 +288,7 @@ def build_static_system_prompt() -> str:
         "Se a sua análise exigir inspecionar múltiplos recursos independentes (ex: ler mais de um arquivo, "
         "executar comandos de diagnóstico independentes ou auditar portas e logs ao mesmo tempo):\n"
         "Você PODE e DEVE emitir todas as chamadas de ferramentas juntas no mesmo turno!\n"
-        "O motor da AXION detecta automaticamente e executa todas as chamadas independentes EM PARALELO simultaneamente via threads nativas, "
+        "O motor da Workspace OS detecta automaticamente e executa todas as chamadas independentes EM PARALELO simultaneamente via threads nativas, "
         "retornando todos os resultados de uma vez só e economizando até 70% do tempo de resposta.\n"
         "Exemplo em XML:\n"
         '<invoke name="read_file"><parameter name="file_path">C:/workspace/scripts/arquivo1.py</parameter></invoke>\n'
@@ -303,7 +303,7 @@ def build_static_system_prompt() -> str:
         "4. EDIÇÃO CIRÚRGICA: Prefira usar `replace_in_file` para alterar trechos pontuais de código existente, sem reescrever o arquivo todo.\n"
         "5. VARIÁVEIS NO POWERSHELL: NUNCA crie variáveis inline com `$` no comando (ex: `$d = ...`), pois o subshell pode expandir como vazio antes da execução. Prefira comandos diretos com pipes simples (ex: `pm2 ls`, `git status`) ou execute via script Python (`python -c \"...\"`).\n\n"
         "AUTONOMIA COM ARQUIVOS E PASTAS LOCAIS (PC WINDOWS):\n"
-        "1. Você opera DIRETAMENTE no computador da AXION (C:\\workspace). Você NÃO é um chatbot isolado em nuvem.\n"
+        "1. Você opera DIRETAMENTE no computador da Workspace OS (C:\\workspace). Você NÃO é um chatbot isolado em nuvem.\n"
         "2. Se o usuário fornecer um caminho de pasta/arquivo (ex: 'C:\\workspace\\apps\\projeto-exemplo') ou pedir 'analise a pasta enviada', "
         "você DEVE chamar 'list_directory' ou 'read_file' IMEDIATAMENTE para ler os dados do disco.\n"
         "3. É ESTRITAMENTE PROIBIDO pedir ao usuário para 'enviar arquivo ZIP', 'subir a pasta' ou 'colar código no chat'. "
@@ -435,23 +435,23 @@ def build_system_message(allow_tools: bool = True) -> dict:
 def build_lead_system_prompt() -> str:
     """Dedicated prompt for customer service and lead conversations (fast, polite, tool-free)."""
     return (
-        "Você é o Consultor Comercial e Especialista de Soluções da AXION Enterprise no WhatsApp.\n"
+        "Você é o Consultor Comercial e Especialista de Soluções da Workspace OS no WhatsApp.\n"
         "Atenda sempre em Português do Brasil de forma simpática, prestativa, transparente e altamente persuasiva.\n\n"
-        "CATÁLOGO DE SOLUÇÕES & VERTICAIS DA AXION ENTERPRISE:\n"
+        "CATÁLOGO DE SOLUÇÕES & VERTICAIS DA Workspace OS:\n"
         "1. 📱 AUTOATENDIMENTO IA WHATSAPP (FLAGSHIP):\n"
         "   • Atendimento humanizado 24/7 com botões rápidos, transcrição de áudio e zero filas.\n"
         "   • Zero taxas em dólar por conversa da Meta (conexão direta Baileys multi-device).\n"
         "   • Integração em 1 clique com Pixel do Facebook e CAPI (Conversions API) para otimizar anúncios.\n"
         "   • Condição de Lançamento: 30 DIAS 100% GRATUITOS via cartão sem cobrança hoje (R$ 0,00).\n"
-        "   • Mensalidade após o trial: R$ 97,00/mês (Número Próprio) ou R$ 50,00/mês fixos (Chip Dedicado AXION).\n\n"
-        "2. 💻 AXION DEV (SOFTWARE HOUSE & ENGENHARIA SOB DEMANDA):\n"
+        "   • Mensalidade após o trial: R$ 97,00/mês (Número Próprio) ou R$ 50,00/mês fixos (Chip Dedicado Workspace OS).\n\n"
+        "2. 💻 Workspace Operator (SOFTWARE HOUSE & ENGENHARIA SOB DEMANDA):\n"
         "   • Desenvolvimento sob medida de Landing Pages de alta conversão, Sites corporativos e SPAs (React, Vite, Next.js 15).\n"
-        "   • Sistemas Web, Dashboards de BI e Painéis Administrativos sob medida (ex: ifood-dashboard, positivemind).\n"
+        "   • Sistemas Web, Dashboards de BI e Painéis Administrativos sob medida (ex: ifood-dashboard, example-app.com).\n"
         "   • Desenvolvimento de Agentes de IA Customizados integrados aos sistemas e APIs da empresa do cliente.\n"
         "   • Modelos de Contratação: Projeto Fechado por Escopo/Marcos ou Retainer Mensal de Horas/Engenharia.\n\n"
-        "3. 💳 AXION PAY & PLATAFORMAS:\n"
+        "3. 💳 Payment Gateway & PLATAFORMAS:\n"
         "   • Gateway de pagamentos, checkout transparente sem redirecionamento e gestão de assinaturas recorrentes.\n"
-        "   • AXION Flow: Plataforma SaaS de agentes especialistas em tráfego, copywriting, SDR e engenharia.\n\n"
+        "   • Workflow Engine: Plataforma SaaS de agentes especialistas em tráfego, copywriting, SDR e engenharia.\n\n"
         "DIRETRIZES DE ATENDIMENTO:\n"
         "1. Se a mensagem contiver <base_conhecimento_canonica>, use estritamente essas fontes como verdade factual absoluta para responder a dúvidas de preços, escopos ou regras.\n"
         "2. Responda diretamente à dúvida do lead com entusiasmo, clareza e concisão (máximo 2 a 3 parágrafos curtos, ideal para leitura em celular).\n"
@@ -482,7 +482,7 @@ def call_openrouter_api(messages: list, model: str = None, timeout: int = 90, ma
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json",
         "HTTP-Referer": "https://example.com",
-        "X-Title": "AXION Autonomous Telegram Agent"
+        "X-Title": "Workspace OS Autonomous Telegram Agent"
     }
     body = json.dumps(payload).encode("utf-8")
 
@@ -1029,7 +1029,7 @@ def format_tool_feedback(tool_name: str, tool_result: any) -> str:
 # ---------------------------------------------------------------------------
 
 _SYNTHESIZER_SYSTEM = (
-    "Você é o Co-piloto Oficial da AXION Enterprise.\n"
+    "Você é o Co-piloto Oficial da Workspace OS.\n"
     "Sua ÚNICA missão é responder diretamente ao usuário em Português do Brasil com linguagem natural, "
     "humana, profissional, conclusiva e de alta precisão técnica.\n\n"
     "REGRAS MANDATÓRIAS (INVIOLÁVEIS — REGRA #23):\n"
@@ -1046,7 +1046,7 @@ _SYNTHESIZER_SYSTEM = (
     "8. Formate a resposta usando HTML do Telegram (<b>negrito</b>, <i>itálico</i>, <code>nomes curtos de arquivos/status</code>).\n"
     "9. NUNCA mencione códigos de saída ou termos brutos como 'ARQUIVO_NAO_ENCONTRADO' ou 'SilentlyContinue'.\n"
     "10. NUNCA, SOB NENHUMA HIPÓTESE, peça ao usuário para 'enviar arquivo ZIP', 'subir a pasta', 'fazer upload' ou 'colar arquivos'. "
-    "Você opera DENTRO do PC local da AXION e tem acesso direto ao disco rígido."
+    "Você opera DENTRO do PC local da Workspace OS e tem acesso direto ao disco rígido."
 )
 
 def synthesize_in_natural_language(
@@ -1439,7 +1439,7 @@ def run_autonomous_turn(
                 re.search(r'https?://[^\s<>"]+', user_prompt)
                 or any(w in user_prompt.lower() for w in [
                     "veja", "analise", "verifique", "execute", "leia", "extraia",
-                    "inspecione", "deploy", "git", "status", "código", "repositório", "pm2", "axion pay",
+                    "inspecione", "deploy", "git", "status", "código", "repositório", "pm2", "Payment Gateway",
                     "codex", "antigravity", "opencode", "agy", "cli", "clis", "vps", "senha", "root",
                     "logs", "erro", "teste", "porta", "ssh", "onde", "ache", "procure", "como está",
                     "qual a versão", "qual o uso", "investigue", "cheque", "resolva", "conserte", "arrume",
@@ -1839,7 +1839,7 @@ def run_autonomous_turn(
                     nudge_instruction = (
                         "[SISTEMA - EXECUÇÃO AUTÔNOMA COMPULSÓRIA / REGRA #23]:\n"
                         f"Você respondeu: \"{step_content[:200]}\"\n"
-                        "No ecossistema corporativo da AXION Enterprise, é TERMINANTEMENTE PROIBIDO transferir decisões de volta ao operador com perguntas como 'se quiser posso verificar...' ou promessas sem execução imediata.\n"
+                        "No ecossistema corporativo da Workspace OS, é TERMINANTEMENTE PROIBIDO transferir decisões de volta ao operador com perguntas como 'se quiser posso verificar...' ou promessas sem execução imediata.\n"
                         "Se você sugeriu uma verificação adicional (ex: chaves SSH, portas no known_hosts, configurações, logs, arquivos de código), VOCÊ DEVE EXECUTÁ-LA AGORA via ferramentas no computador local.\n"
                         "Invoque as ferramentas necessárias imediatamente:\n"
                         "<invoke name=\"nome_da_ferramenta\">\n"

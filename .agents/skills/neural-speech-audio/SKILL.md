@@ -75,7 +75,7 @@ python .agents/skills/neural-speech-audio/scripts/speech_pipeline.py --normalize
 python .agents/skills/neural-speech-audio/scripts/speech_pipeline.py --info audio.wav
 
 # Sintetizar texto para voz via ElevenLabs API
-python .agents/skills/neural-speech-audio/scripts/speech_pipeline.py --tts "Ola, bem-vindo ao AXION" --voice-id <ID> --out fala.mp3
+python .agents/skills/neural-speech-audio/scripts/speech_pipeline.py --tts "Ola, bem-vindo ao Workspace OS" --voice-id <ID> --out fala.mp3
 ```
 
 ---

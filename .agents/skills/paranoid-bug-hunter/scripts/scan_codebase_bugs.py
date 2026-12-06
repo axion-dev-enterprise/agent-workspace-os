@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Paranoid Codebase Bug Hunter Scanner -- AXION Enterprise
+Paranoid Codebase Bug Hunter Scanner -- Workspace OS
 Universal, cross-stack static analysis engine for adversarial bug hunting.
 Designed to be 100% reusable across any application, backend, frontend, microservice, or database.
 

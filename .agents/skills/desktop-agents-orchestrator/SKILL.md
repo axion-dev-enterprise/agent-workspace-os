@@ -3,12 +3,12 @@ name: desktop-agents-orchestrator
 description: >-
   Orquestração executiva e despacho inteligente de tarefas para os agentes desktop
   (OpenAI Codex, Google Antigravity e OpenCode), balanceamento por modelo neural,
-  controle de quotas de uso, failover automático e modo Maestro no ecossistema AXION.
+  controle de quotas de uso, failover automático e modo Maestro no ecossistema Workspace OS.
 ---
 
-# Desktop Agents Orchestrator & Maestro Dispatcher Skill — AXION Enterprise
+# Desktop Agents Orchestrator & Maestro Dispatcher Skill — Workspace OS
 
-Guia canônico e operacional para o funcionamento do modo Maestro do ecossistema AXION. Estabelece a governança de delegação e despacho de tarefas para os 3 agentes desktop de engenharia no host Windows (`codex`, `antigravity`, `opencode`), considerando afinidade técnica, modelos neurais, limites de rate limit (429), quotas de uso e tolerância a falhas.
+Guia canônico e operacional para o funcionamento do modo Maestro do ecossistema Workspace OS. Estabelece a governança de delegação e despacho de tarefas para os 3 agentes desktop de engenharia no host Windows (`codex`, `antigravity`, `opencode`), considerando afinidade técnica, modelos neurais, limites de rate limit (429), quotas de uso e tolerância a falhas.
 
 ---
 

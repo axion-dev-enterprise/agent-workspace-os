@@ -1,7 +1,7 @@
 """
 Motor 1: Descoberta e Scoring de Perfis Técnicos
 ================================================
-Analisa perfis do X/Twitter candidatos a monitoramento técnico no ecossistema AXION.
+Analisa perfis do X/Twitter candidatos a monitoramento técnico no ecossistema Workspace OS.
 Métricas avaliadas:
 - Legibilidade e clareza da comunicação técnica
 - Densidade de informação útil (código, papers, repositórios, arquitetura de agentes)

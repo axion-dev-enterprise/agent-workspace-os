@@ -50,14 +50,14 @@ def main():
     p1 = {
         "to": TARGET_JID,
         "message": (
-            "🤖 *DEMO RECURSOS AXION ENTERPRISE (1/4)*\n\n"
+            "🤖 *DEMO RECURSOS Workspace OS (1/4)*\n\n"
             "Olá! Segue uma demonstração completa dos novos recursos nativos do nosso motor WhatsApp.\n\n"
             "👇 *Teste os botões de ação abaixo (inclusive o de copiar código com 1 toque):*"
         ),
         "buttons": [
             {"type": "reply", "text": "⚡ Ativar Co-piloto", "query": "/status"},
-            {"type": "url", "text": "🌐 Visitar Portal", "url": "https://axionenterprise.com"},
-            {"type": "copy", "text": "📋 Copiar Chave PIX", "copyCode": "00020126580014br.gov.bcb.pix0136axion-hub-enterprise-pix-key5204000053039865802BR5925AXION ENTERPRISE TECH6009SAO PAULO62070503***6304E2CA"},
+            {"type": "url", "text": "🌐 Visitar Portal", "url": "https://workspaceenterprise.com"},
+            {"type": "copy", "text": "📋 Copiar Chave PIX", "copyCode": "00020126580014br.gov.bcb.pix0136workspace-hub-enterprise-pix-key5204000053039865802BR5925workspace ENTERPRISE TECH6009SAO PAULO62070503***6304E2CA"},
             {"type": "call", "text": "📞 Ligar Suporte", "phoneNumber": f"+{TARGET_NUMBER}"}
         ]
     }
@@ -67,32 +67,32 @@ def main():
     # 2. Carrossel Multi-Cards Estilo Meta AI (carouselMessage)
     p2 = {
         "to": TARGET_JID,
-        "message": "🎠 *DEMO RECURSOS AXION (2/4) — CARROSSEL INTERATIVO*",
+        "message": "🎠 *DEMO RECURSOS Workspace OS (2/4) — CARROSSEL INTERATIVO*",
         "footer": "Deslize para o lado para ver todos os cards ➔",
         "carousel": [
             {
                 "title": "🧠 Agentes Autônomos de IA",
                 "body": "Desenvolvimento de inteligência artificial operacional com tomada de decisões e integração de APIs 24/7.",
-                "footer": "AXION Intelligence",
+                "footer": "Workspace OS Intelligence",
                 "buttons": [
                     {"type": "reply", "text": "💡 Conhecer IA", "query": "Me explique sobre os Agentes de IA"},
-                    {"type": "url", "text": "📄 Ver Docs", "url": "https://axionenterprise.com/ai"}
+                    {"type": "url", "text": "📄 Ver Docs", "url": "https://workspaceenterprise.com/ai"}
                 ]
             },
             {
                 "title": "⚡ Engenharia Full-Stack & Cloud",
                 "body": "Aplicações escaláveis de alta performance com Next.js, FastAPI, microsserviços e bancos vetoriais.",
-                "footer": "AXION Engineering",
+                "footer": "Workspace OS Engineering",
                 "buttons": [
-                    {"type": "reply", "text": "🚀 Ver Stack", "query": "Quais tecnologias a AXION domina?"}
+                    {"type": "reply", "text": "🚀 Ver Stack", "query": "Quais tecnologias a Workspace OS domina?"}
                 ]
             },
             {
                 "title": "🛡️ Segurança & Observabilidade",
                 "body": "Auditoria de segurança, SSL Sentinel, telemetria contínua e sentinelas autônomas em tempo real.",
-                "footer": "AXION Sentinel",
+                "footer": "Workspace OS Sentinel",
                 "buttons": [
-                    {"type": "copy", "text": "📋 Copiar Token Demo", "copyCode": "AXION-SECURITY-TOKEN-DEMO-2026"}
+                    {"type": "copy", "text": "📋 Copiar Token Demo", "copyCode": "workspace-service"}
                 ]
             }
         ]
@@ -104,13 +104,13 @@ def main():
     p3 = {
         "to": TARGET_JID,
         "message": (
-            "📋 *DEMO RECURSOS AXION (3/4) — MENU EM GAVETA / LISTA*\n\n"
+            "📋 *DEMO RECURSOS Workspace OS (3/4) — MENU EM GAVETA / LISTA*\n\n"
             "Toque no botão abaixo para abrir a gaveta interativa com opções organizadas por categoria:"
         ),
         "list": {
             "title": "Central de Serviços",
             "buttonText": "Abrir Menu de Serviços 📂",
-            "footer": "AXION Enterprise Core",
+            "footer": "Workspace OS Core",
             "sections": [
                 {
                     "title": "🛠️ Operações & Infraestrutura",
@@ -137,7 +137,7 @@ def main():
     p4 = {
         "to": TARGET_JID,
         "poll": {
-            "name": "📊 DEMO AXION (4/4): Qual dessas tecnologias mais te chamou atenção?",
+            "name": "📊 DEMO Workspace OS (4/4): Qual dessas tecnologias mais te chamou atenção?",
             "values": [
                 "1. Botão de Copiar PIX / Código 📋",
                 "2. Carrossel Estilo Meta AI 🎠",

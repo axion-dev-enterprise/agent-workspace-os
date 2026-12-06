@@ -93,7 +93,7 @@ export const useUiStore = create<UiState>()(
       setActiveTab: (tab) => set({ activeTab: tab }),
     }),
     {
-      name: 'axion-ui-storage',
+      name: 'workspace-service',
       storage: createJSONStorage(() => localStorage),
     }
   )

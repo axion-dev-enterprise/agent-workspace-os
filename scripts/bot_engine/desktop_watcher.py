@@ -200,7 +200,7 @@ def notify_ceo(task_info: dict, send_fn=None):
 
     # 1. WhatsApp Format (Markdown) - Formato Executivo de Alto Valor
     wa_msg = (
-        f"🚀 *[AXION ENTREGA EXECUTIVA]*\n"
+        f"🚀 *[Workspace OS ENTREGA EXECUTIVA]*\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"• *Projeto/Tarefa:* *{task_title}*\n"
         f"• *Agente Responsável:* {agent_name} (`{task_id}`)\n"
@@ -220,7 +220,7 @@ def notify_ceo(task_info: dict, send_fn=None):
 
     # 2. Telegram Format (HTML) - Formato Executivo de Alto Valor
     tg_msg = (
-        f"🚀 <b>[AXION ENTREGA EXECUTIVA]</b>\n"
+        f"🚀 <b>[Workspace OS ENTREGA EXECUTIVA]</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"• <b>Projeto/Tarefa:</b> <b>{html.escape(task_title)}</b>\n"
         f"• <b>Agente Responsável:</b> {agent_name} (<code>{task_id}</code>)\n"
@@ -239,7 +239,7 @@ def notify_ceo(task_info: dict, send_fn=None):
     )
 
     # Dispatch to both channels (bypass in test mode to protect CEO against test spam)
-    if os.environ.get("AXION_TEST_MODE") == "1" or os.environ.get("CI") == "1":
+    if os.environ.get("WORKSPACE_TEST_MODE") == "1" or os.environ.get("CI") == "1":
         wa_ok = True
         tg_ok = True
     else:

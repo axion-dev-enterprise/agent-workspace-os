@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Telemetry Service — Agent Workspace OS
-Compliant with axion-telemetry-ops & RFC 7807.
+Compliant with workspace-service & RFC 7807.
 Features:
 - Global Trace ID generation (UUID v4) and propagation
 - Metric tracking: latency (ms), prompt/completion tokens, status, model, client

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Desktop Agents Orchestrator Battery -- AXION Enterprise
+Desktop Agents Orchestrator Battery -- Workspace OS
 Comprehensive test suite verifying Rule #25 and desktop agents orchestration:
 - Task specialization & semantic affinity routing (Codex, Antigravity, OpenCode)
 - Quota ledger tracking, rate-limit cooldowns, and status transitions
@@ -30,7 +30,7 @@ class TestDesktopOrchestratorBattery(unittest.TestCase):
 
     def setUp(self):
         # Use test environment isolation where appropriate
-        os.environ["AXION_TEST_MODE"] = "1"
+        os.environ["WORKSPACE_TEST_MODE"] = "1"
         self._reset_ledger()
 
     def tearDown(self):

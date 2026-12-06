@@ -3,12 +3,12 @@ name: postgresql-dba-maintenance
 description: >-
   Operational DBA skill for PostgreSQL 15/16 database administration, maintenance, vacuum analyze,
   index bloat mitigation, autovacuum tuning, query performance analysis (EXPLAIN ANALYZE), connection pooling
-  with PgBouncer, physical and logical backups (pg_dump, WAL archiving), and point-in-time recovery across AXION nodes.
+  with PgBouncer, physical and logical backups (pg_dump, WAL archiving), and point-in-time recovery across Workspace OS nodes.
 ---
 
-# PostgreSQL DBA Maintenance Skill — AXION Enterprise
+# PostgreSQL DBA Maintenance Skill — Workspace OS
 
-Guia canônico e operacional para administração de bancos de dados PostgreSQL em ambientes de produção da **AXION Enterprise**. Cobre rotinas preventivas de manutenção, recuperação de espaço, otimização de consultas e resiliência de dados.
+Guia canônico e operacional para administração de bancos de dados PostgreSQL em ambientes de produção da **Workspace OS**. Cobre rotinas preventivas de manutenção, recuperação de espaço, otimização de consultas e resiliência de dados.
 
 ---
 
@@ -119,10 +119,10 @@ LIMIT 50;
 ### 5.1 Dump Lógico Criptografado e Comprimido (pg_dump)
 ```bash
 # Dump com integridade garantida e compressão gzip máxima
-pg_dump -h 127.0.0.1 -U axion -d main_db --no-owner --no-acl | gzip -9 > /backup/main_db_$(date +%F).sql.gz
+pg_dump -h 127.0.0.1 -U workspace -d main_db --no-owner --no-acl | gzip -9 > /backup/main_db_$(date +%F).sql.gz
 
 # Restauração limpa
-gunzip -c /backup/main_db_2026-09-25.sql.gz | psql -h 127.0.0.1 -U axion -d main_db
+gunzip -c /backup/main_db_2026-09-25.sql.gz | psql -h 127.0.0.1 -U workspace -d main_db
 ```
 
 ### 5.2 Validação de Integridade Pós-Restore

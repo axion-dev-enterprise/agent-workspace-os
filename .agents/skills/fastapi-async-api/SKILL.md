@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
     if db_pool:
         await db_pool.close()
 
-app = FastAPI(title="AXION Core Service", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Workspace OS Core Service", version="1.0.0", lifespan=lifespan)
 ```
 
 ---

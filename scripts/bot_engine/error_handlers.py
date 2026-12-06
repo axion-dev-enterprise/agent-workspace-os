@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Error Handling, Global Catchers & Resilience Engine
+Workspace OS Error Handling, Global Catchers & Resilience Engine
 Provides sys/threading excepthooks, circuit breakers, safe decorators,
 and exponential backoff retry mechanisms for production resilience.
 """

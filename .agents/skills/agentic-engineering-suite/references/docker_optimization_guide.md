@@ -79,7 +79,7 @@ CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000
 A skill disponibiliza o utilitário `scripts/docker_slimmer.py` para automatizar auditorias e geração de templates:
 ```bash
 # Auditar um Dockerfile existente
-python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py services/axion-flow/Dockerfile
+python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py services/workspace-service/Dockerfile
 
 # Gerar template otimizado para Node.js
 python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py --generate node my-service/

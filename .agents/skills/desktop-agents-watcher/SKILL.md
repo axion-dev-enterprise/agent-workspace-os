@@ -42,7 +42,7 @@ Todo alerta de conclusão de tarefa deve seguir estritamente o layout executivo 
 
 ### 3.1 Formato WhatsApp (Markdown)
 ```markdown
-🖥️ *[AXION Desktop Agents Watcher] Tarefa Finalizada!*
+🖥️ *[Workspace OS Desktop Agents Watcher] Tarefa Finalizada!*
 ━━━━━━━━━━━━━━━━━━━━━━
 • *Agente:* Antigravity (ou Codex / OpenCode)
 • *Tarefa:* Refatoração do Motor RAG FTS5 (`task_179045`)
@@ -56,7 +56,7 @@ _Notificação proativa executiva enviada ao CEO Executive Operator._
 
 ### 3.2 Formato Telegram (HTML)
 ```html
-🖥️ <b>[AXION Desktop Agents Watcher] Tarefa Finalizada!</b>
+🖥️ <b>[Workspace OS Desktop Agents Watcher] Tarefa Finalizada!</b>
 ━━━━━━━━━━━━━━━━━━━━━━
 • <b>Agente:</b> Antigravity
 • <b>Tarefa:</b> Refatoração do Motor RAG FTS5 (<code>task_179045</code>)
@@ -85,7 +85,7 @@ from bot_engine import desktop_watcher
 desktop_watcher.record_desktop_task_completion(
     agent="codex",
     task_id="task_deploy_landing_spapharma",
-    title="Build & Deploy da Landing Page SpaPharma",
+    title="Build & Deploy da Landing Page ExampleStore",
     status="completed",
     result="Build Next.js concluído e deploy na Vercel ativo em produção."
 )

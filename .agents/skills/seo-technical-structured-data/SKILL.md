@@ -20,7 +20,7 @@ Sempre injete dados estruturados no formato JSON-LD dentro da tag `<head>` para 
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "AXION Cloud Console",
+  "name": "Workspace OS Cloud Console",
   "operatingSystem": "All",
   "applicationCategory": "BusinessApplication",
   "offers": {
@@ -30,7 +30,7 @@ Sempre injete dados estruturados no formato JSON-LD dentro da tag `<head>` para 
   },
   "publisher": {
     "@type": "Organization",
-    "name": "AXION Enterprise",
+    "name": "Workspace OS",
     "url": "https://example.com"
   }
 }
@@ -81,7 +81,7 @@ Sempre injete dados estruturados no formato JSON-LD dentro da tag `<head>` para 
 Garante previews profissionais ao colar links no Slack, WhatsApp, Twitter/X e LinkedIn:
 ```html
 <meta property="og:type" content="website" />
-<meta property="og:title" content="AXION Enterprise — Autonomous Agent Workspace OS" />
+<meta property="og:title" content="Workspace OS — Autonomous Agent Workspace OS" />
 <meta property="og:description" content="Infraestrutura corporativa de alta performance para orquestração de IA autônoma." />
 <meta property="og:image" content="https://example.com/og-banner.png" />
 <meta property="og:image:width" content="1200" />

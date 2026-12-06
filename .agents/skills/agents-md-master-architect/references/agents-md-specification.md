@@ -89,7 +89,7 @@ raiz/
 
 ---
 
-## 5. A Lei de Ouro da Governança AXION: O Combate ao Inchaço (*Anti-Bloat*)
+## 5. A Lei de Ouro da Governança Workspace OS: O Combate ao Inchaço (*Anti-Bloat*)
 
 Em modelos de IA contemporâneos, colocar 100KB de texto corrido em um arquivo raiz degrada a atenção do modelo (*attention dilution*) e consome tokens desnecessariamente.
 

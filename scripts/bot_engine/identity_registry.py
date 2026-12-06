@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Identity & Permissions Registry
+Workspace OS Identity & Permissions Registry
 Centralized lookup engine for phone numbers, JIDs, LIDs, and Telegram IDs.
 Resolves permissions, contextual prompts, and execution tiers in O(1).
 Auto-reloads on file modification with zero downtime.

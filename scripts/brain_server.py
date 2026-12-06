@@ -309,9 +309,9 @@ def tg_html_to_whatsapp(text: str) -> str:
     return html.unescape(text).strip()
 
 def _format_help_html(is_admin=True) -> str:
-    """Renders the executive guide for the AXION autonomous co-pilot."""
+    """Renders the executive guide for the Workspace OS autonomous co-pilot."""
     return (
-        "<b>📖 CO-PILOTO AUTÔNOMO AXION — GUIA EXECUTIVO & OPERACIONAL</b>\n"
+        "<b>📖 CO-PILOTO AUTÔNOMO Workspace OS — GUIA EXECUTIVO & OPERACIONAL</b>\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         "⚡ <b>Motor Principal:</b> Xiaomi Mimo 2.6 Pro (Single-Pass & Streaming)\n"
         "🖥️ <b>Orquestração Desktop:</b> Codex ⚡ | Antigravity 🧠 | OpenCode 🚀\n"
@@ -620,7 +620,7 @@ def _process_chat_request(request_id, chat_id, message, username, first_name,
     # Direct command: /desktop or /agentes
     if cmd_token in ['/desktop', '/agentes', '/orchestrator']:
         lines = [
-            "<b>🖥️ PAINEL DE AGENTES DESKTOP — AXION ORCHESTRATOR</b>",
+            "<b>🖥️ PAINEL DE AGENTES DESKTOP — Workspace OS ORCHESTRATOR</b>",
             "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
         ]
         try:
@@ -747,7 +747,7 @@ def _process_chat_request(request_id, chat_id, message, username, first_name,
     if cmd_token == '/start':
         msg_out = (
             f"Olá, <b>{first_name}</b>! 👋\n\n"
-            "Sou o <b>Co-piloto Autônomo AXION</b>, motorizado pelo <b>Xiaomi Mimo</b>.\n\n"
+            "Sou o <b>Co-piloto Autônomo Workspace OS</b>, motorizado pelo <b>Xiaomi Mimo</b>.\n\n"
             "⚡ <b>Modo:</b> Arquitetura Brain/Multi-Channel (Telegram & WhatsApp)\n"
             "🧠 <b>Brain API:</b> <code>http://127.0.0.1:8765</code>\n\n"
             "Basta me enviar qualquer pedido em texto livre!"
@@ -848,8 +848,8 @@ def _process_chat_request(request_id, chat_id, message, username, first_name,
         elif is_lead:
             effective_message = (
                 "[CANAL WHATSAPP - MODO ATENDIMENTO E QUALIFICAÇÃO DE LEAD]:\n"
-                "O usuário é um potencial cliente ou contato comercial em atendimento via WhatsApp corporativo da AXION Enterprise. "
-                "Você atua como Consultor de Soluções e Inteligência Artificial da AXION. "
+                "O usuário é um potencial cliente ou contato comercial em atendimento via WhatsApp corporativo da Workspace OS. "
+                "Você atua como Consultor de Soluções e Inteligência Artificial da Workspace OS. "
                 "Atenda em Português do Brasil de forma simpática, profissional, concisa e acolhedora. "
                 "Tire dúvidas sobre nossos serviços de tecnologia, software, IA e automação. "
                 "É TERMINANTEMENTE PROIBIDO executar comandos de terminal, taskkill ou expor códigos e dados de servidores internos. "
@@ -1088,7 +1088,7 @@ def _format_telemetry_html(res: dict) -> str:
     e_str = f"<code>{e_free} GB livres</code> (de {e_total} GB)" if e_exists else "Não montado"
 
     lines = [
-        '📊 <b>Telemetria do Sistema — AXION Enterprise</b>\n━━━━━━━━━━━━━━━━━━━━━━',
+        '📊 <b>Telemetria do Sistema — Workspace OS</b>\n━━━━━━━━━━━━━━━━━━━━━━',
         f'🧠 <b>RAM:</b> <code>{ram_free} GB livres</code> de {ram_total} GB (<b>{ram_pct}%</b> em uso)',
         f'💾 <b>Disco C:</b> <code>{c_free} GB livres</code> de {c_total} GB (<b>{c_pct}%</b> livre)',
         f'🗄️ <b>Cofre E:</b> {e_str}',
@@ -1246,7 +1246,7 @@ def _process_callback(chat_id, query_text=None, action=None, username='', action
             status_data = desktop_watcher.get_desktop_watcher_status()
             notified = status_data.get("recent_alerts", [])
             lines = [
-                '🖥️ <b>Painel de Agentes Desktop — AXION Enterprise</b>',
+                '🖥️ <b>Painel de Agentes Desktop — Workspace OS</b>',
                 '━━━━━━━━━━━━━━━━━━━━━━',
                 '• <b>Antigravity:</b> 🟢 Ativo (Sessões & Background Tasks)',
                 '• <b>Codex:</b> 🟢 Ativo (Workspaces & Active Tasks)',
@@ -1608,7 +1608,7 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
                 self._send_json(res)
             elif path in ('/api/whatsapp/start', '/api/whatsapp/restart'):
                 try:
-                    subprocess.run(['pm2', 'restart', 'axion-whatsapp-bridge'], capture_output=True, timeout=5)
+                    subprocess.run(['pm2', 'restart', 'workspace-service'], capture_output=True, timeout=5)
                     self._send_json({'ok': True, 'message': 'WhatsApp Bridge reiniciado via PM2.'})
                 except Exception as e:
                     self._send_json({'ok': False, 'error': str(e)})
@@ -1904,7 +1904,7 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
                     import importlib.util
                     from pathlib import Path
                     otp_file = WORKSPACE_ROOT / "services" / "agent-email" / "otp_client.py"
-                    spec = importlib.util.spec_from_file_location("axion_otp_client", otp_file)
+                    spec = importlib.util.spec_from_file_location("workspace_otp_client", otp_file)
                     otp_mod = importlib.util.module_from_spec(spec)
                     spec.loader.exec_module(otp_mod)
                     query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
@@ -1919,7 +1919,7 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
                     import importlib.util
                     from pathlib import Path
                     otp_file = WORKSPACE_ROOT / "services" / "agent-email" / "otp_client.py"
-                    spec = importlib.util.spec_from_file_location("axion_otp_client", otp_file)
+                    spec = importlib.util.spec_from_file_location("workspace_otp_client", otp_file)
                     otp_mod = importlib.util.module_from_spec(spec)
                     spec.loader.exec_module(otp_mod)
                     self._send_json(otp_mod.get_recent_emails())
@@ -1980,9 +1980,9 @@ def main():
     # Start HTTP server
     brain_host = os.environ.get('BRAIN_HOST', '0.0.0.0')
     brain_port = int(os.environ.get('BRAIN_PORT', '8765'))
-    axion_env = os.environ.get('AXION_ENV', 'prod')
+    workspace_env = os.environ.get('WORKSPACE_ENV', 'prod')
     server = ThreadingHTTPServer((brain_host, brain_port), BrainHandler)
-    print(f'[Brain] AXION Brain API & Web Setup [{axion_env.upper()}] em http://{brain_host}:{brain_port}')
+    print(f'[Brain] Workspace OS Brain API & Web Setup [{workspace_env.upper()}] em http://{brain_host}:{brain_port}')
     server.serve_forever()
 
 if __name__ == '__main__':

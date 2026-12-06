@@ -46,7 +46,7 @@ A Anthropic demonstrou que modelos de linguagem de última geração (Claude) al
 ### 2.1 Estrutura de Diretórios
 
 ```
-axion\
+workspace\
 └── skills\
     └── claude-nine-loops-reasoning\
         ├── SKILL.md
@@ -83,15 +83,15 @@ axion\
 ```powershell
 # SEMPRE: usar pathlib, nunca string concatenation
 # CORRETO (Python):
-#   base = Path(r"C:\axion\skills\claude-nine-loops-reasoning")
+#   base = Path(r"C:\workspace\skills\claude-nine-loops-reasoning")
 #   config_path = base / "config" / "loops_config.json"
 
 # CORRETO (PowerShell):
-#   $SkillRoot = Join-Path $env:AXION_HOME "skills\claude-nine-loops-reasoning"
+#   $SkillRoot = Join-Path $env:WORKSPACE_HOME "skills\claude-nine-loops-reasoning"
 #   $ConfigPath = Join-Path $SkillRoot "config\loops_config.json"
 
 # PROIBIDO:
-#   path = "C:\axion\skills\" + skill_name + "\config\loops_config.json"
+#   path = "C:\workspace\skills\" + skill_name + "\config\loops_config.json"
 ```
 
 ### 2.4 Configuração de Ambiente

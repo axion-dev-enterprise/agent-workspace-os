@@ -1,19 +1,19 @@
 ---
 name: agent-email-social-intelligence
 description: >
-  Sistema de comunicação multicanal para agentes AXION. Cobre:
+  Sistema de comunicação multicanal para agentes Workspace OS. Cobre:
   (1) Cliente de e-mail IMAP/SMTP para agentes (Proton Bridge, Gmail, Google Workspace);
   (2) Registro de presença digital do agente em redes/plataformas;
-  (3) Monitor de inteligência de conteúdo — GitHub Trending, HackerNews, RSS feeds AXION-curated.
+  (3) Monitor de inteligência de conteúdo — GitHub Trending, HackerNews, RSS feeds workspace-service.
   Use quando configurar caixas de e-mail de agentes, enviar alertas por e-mail,
-  monitorar feeds de conteúdo relevantes ou gerenciar a identidade digital do ecossistema AXION.
+  monitorar feeds de conteúdo relevantes ou gerenciar a identidade digital do ecossistema Workspace OS.
 ---
 
 # Skill: Agent Email, Social & Content Intelligence
 
 ## Visão Geral
 
-Esta skill cobre três subsistemas integrados de comunicação e inteligência para agentes AXION:
+Esta skill cobre três subsistemas integrados de comunicação e inteligência para agentes Workspace OS:
 
 1. **Sistema de E-mail** — cliente IMAP/SMTP para agentes enviarem e receberem e-mails
 2. **Presença Digital** — registro canônico de contas, bots e redes onde o agente está presente
@@ -77,7 +77,7 @@ mgr = AgentEmailManager()
 
 # Enviar alerta
 mgr.send_agent_email(
-    agent="axion-security",
+    agent="workspace-service",
     to="Operator@example.com",
     subject="[ALERTA] SSL expirando em 7 dias",
     body="api.example.com expira em 2026-10-03",
@@ -91,9 +91,9 @@ messages = mgr.poll_inbox()
 
 | Mailbox ID | Display | Tags |
 |-----------|---------|------|
-| `axion-core` | AXION Core Agent | ops, infra, alerts |
-| `axion-monitor` | AXION Content Monitor | content, feeds, intelligence |
-| `axion-security` | AXION Security Agent | pentest, osint, alerts |
+| `workspace-service` | Workspace OS Core Agent | ops, infra, alerts |
+| `workspace-service` | Workspace OS Content Monitor | content, feeds, intelligence |
+| `workspace-service` | Workspace OS Security Agent | pentest, osint, alerts |
 
 ### Storage
 - `memory/email/inbox.jsonl` — histórico de mensagens recebidas
@@ -144,7 +144,7 @@ messages = mgr.poll_inbox()
 | Next.js Releases | Atom/GitHub | 10 |
 | Tailscale Blog | RSS | 10 |
 
-### Keywords AXION (45 total)
+### Keywords Workspace OS (45 total)
 Stack: cloudflare, workers, d1, r2, nextjs, fastapi, nestjs, tailwind...
 Infra: docker, kubernetes, k3s, tailscale, vercel, github actions...
 AI: gemini, langchain, langgraph, rag, vector, llm, agent, mcp...
@@ -170,8 +170,8 @@ python scripts/content_intelligence_monitor.py
 
 | Task | Schedule | Runner |
 |------|----------|--------|
-| `AXION-Content-Intelligence` | Daily 08:00 | Task Scheduler / SYSTEM |
-| `AXION-Agent-Email-Poll` | Every hour | Task Scheduler / SYSTEM |
+| `workspace-service` | Daily 08:00 | Task Scheduler / SYSTEM |
+| `workspace-service` | Every hour | Task Scheduler / SYSTEM |
 
 ---
 
@@ -185,7 +185,7 @@ python scripts/content_intelligence_monitor.py
 
 1. Acesse [developer.x.com/en/portal/dashboard](https://developer.x.com/en/portal/dashboard)
 2. Sign in com qualquer conta Twitter/X
-3. **Create Project** → nomeie (ex: `AXION Monitor`)
+3. **Create Project** → nomeie (ex: `Workspace OS Monitor`)
 4. **Add App** → copie o **Bearer Token**
 5. Adicione ao `c:\workspace\.env`:
    ```env
@@ -212,7 +212,7 @@ python services/agent-social/twitter_x_monitor.py
 ```
 
 ### Storage
-`memory/intelligence/twitter_hits.jsonl` — hits com keywords AXION
+`memory/intelligence/twitter_hits.jsonl` — hits com keywords Workspace OS
 
 ---
 
@@ -224,10 +224,10 @@ python services/agent-social/twitter_x_monitor.py
 
 ### Setup (requer conta Instagram separada)
 
-1. Crie uma conta Instagram específica para monitoramento (ex: `axion.monitor.bot`)
+1. Crie uma conta Instagram específica para monitoramento (ex: `workspace.monitor.bot`)
 2. Adicione ao `c:\workspace\.env`:
    ```env
-   IG_USERNAME=axion.monitor.bot
+   IG_USERNAME=workspace.monitor.bot
    IG_PASSWORD=sua_senha
    ```
 3. Na primeira execução, a sessão é salva em `memory/intelligence/instagram_session/`
@@ -250,7 +250,7 @@ python services/agent-social/instagram_monitor.py
 ```
 
 ### Storage
-- `memory/intelligence/instagram_hits.jsonl` — posts com keywords AXION
+- `memory/intelligence/instagram_hits.jsonl` — posts com keywords Workspace OS
 - `memory/intelligence/instagram_all.jsonl` — todos os posts novos
 - `memory/intelligence/instagram_session/` — sessão persistida
 

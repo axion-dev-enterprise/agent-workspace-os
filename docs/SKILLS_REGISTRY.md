@@ -1,9 +1,9 @@
-# Registro Canônico de Skills Operacionais — AXION Enterprise
+# Registro Canônico de Skills Operacionais — Workspace OS
 
 > **Última Sincronização Automática**: 2026-10-11  
 > **Padrão de Especificação**: Antigravity / Cursor / Claude Code / MCP Standard (`SKILL.md` com YAML Frontmatter)  
 > **Local do Workspace**: `C:\workspace\.agents\skills/`  
-> **Local Global do Sistema**: `C:\Users\AXION\.gemini\antigravity\skills/`  
+> **Local Global do Sistema**: `C:\Users\<USER>\.gemini\antigravity\skills/`  
 > **Total de Skills Ativas**: 70  
 
 ---
@@ -81,7 +81,7 @@
 | **`web-vitals-performance`** | Frontend & Mobile | Otimização de Core Web Vitals (LCP, INP, CLS), auditoria Lighthouse 100/100 e code-splitting | [`web-vitals-performance/SKILL.md`](file:///C:/workspace/.agents/skills/web-vitals-performance/SKILL.md) |
 | **`whatsapp-baileys-bot-ops`** | Comunicação & Mensageria | Arquitetura Baileys WhatsApp bot, reconexões resilientes, auth state e dispatch de webhooks | [`whatsapp-baileys-bot-ops/SKILL.md`](file:///C:/workspace/.agents/skills/whatsapp-baileys-bot-ops/SKILL.md) |
 | **`windows-hardware-performance-tuning`** | Sistemas & Performance | Tuning de kernel, NDIS Realtek, AMD GPU ULPS/FlipQueueSize, CPU High Performance, DisablePagingExecutive e I/O | [`windows-hardware-performance-tuning/SKILL.md`](file:///C:/workspace/.agents/skills/windows-hardware-performance-tuning/SKILL.md) |
-| **`zero-bypass-auth-governance`** | Geral / Utilitário | Governança de segurança mandatória para autenticação e controle de acesso no ecossistema AXION. Proíbe terminantemente rotas de bypass, botões de login direto sem validação, emissão de tokens mockados ou atalhos em interfaces e APIs. Exige validação criptográfica (Google OAuth 2.0 / TOTP 2FA / hash seguro), conferência obrigatória em banco de dados (PostgreSQL dashboard_users e merchant_accounts) e fail-closed com HTTP 503 quando credenciais estiverem ausentes. | [`zero-bypass-auth-governance/SKILL.md`](file:///C:/workspace/.agents/skills/zero-bypass-auth-governance/SKILL.md) |
+| **`zero-bypass-auth-governance`** | Geral / Utilitário | Governança de segurança mandatória para autenticação e controle de acesso no ecossistema Workspace OS. Proíbe terminantemente rotas de bypass, botões de login direto sem validação, emissão de tokens mockados ou atalhos em interfaces e APIs. Exige validação criptográfica (Google OAuth 2.0 / TOTP 2FA / hash seguro), conferência obrigatória em banco de dados (PostgreSQL dashboard_users e merchant_accounts) e fail-closed com HTTP 503 quando credenciais estiverem ausentes. | [`zero-bypass-auth-governance/SKILL.md`](file:///C:/workspace/.agents/skills/zero-bypass-auth-governance/SKILL.md) |
 
 ---
 

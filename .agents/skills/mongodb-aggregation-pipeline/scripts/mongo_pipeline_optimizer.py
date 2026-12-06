@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-MongoDB Aggregation Pipeline Optimizer & Static Linter -- AXION Enterprise
+MongoDB Aggregation Pipeline Optimizer & Static Linter -- Workspace OS
 Analyzes MongoDB aggregation pipelines for performance bottlenecks, stage ordering,
 unbounded array explosions, and memory overflow hazards.
 

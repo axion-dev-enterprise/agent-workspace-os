@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Remotion CLI Helper -- AXION Enterprise
+Remotion CLI Helper -- Workspace OS
 Inspects, previews, and renders Remotion programmatic videos.
 Runs on Python 3 standard library.
 """

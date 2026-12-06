@@ -1,6 +1,6 @@
 /**
- * WhatsApp Client Bridge — AXION Enterprise (v3.0)
- * Integrated with AXION Brain Server, Baileys Multi-Device Pairing,
+ * WhatsApp Client Bridge — Workspace OS (v3.0)
+ * Integrated with Workspace OS Brain Server, Baileys Multi-Device Pairing,
  * Team/Roles Management, Automatic Lead Intake, and Meta Anti-Ban Protection.
  */
 
@@ -353,7 +353,7 @@ async function sendWhatsAppText(remoteJid, text, options = {}) {
           body: {
             text: c.body || c.text || ''
           },
-          footer: c.footer ? { text: c.footer } : { text: 'AXION Solutions' },
+          footer: c.footer ? { text: c.footer } : { text: 'Workspace OS Solutions' },
           nativeFlowMessage: {
             buttons: (c.buttons || []).map(b => {
               const bText = String(b.text || b.displayText || 'Ver Mais').trim().slice(0, 25);
@@ -379,7 +379,7 @@ async function sendWhatsAppText(remoteJid, text, options = {}) {
 
         const carouselPayload = {
           interactiveMessage: {
-            body: { text: text || '✨ *Destaques AXION Enterprise*' },
+            body: { text: text || '✨ *Destaques Workspace OS*' },
             footer: { text: options.footer || 'Deslize horizontalmente para navegar nos cards' },
             carouselMessage: {
               cards,
@@ -417,7 +417,7 @@ async function sendWhatsAppText(remoteJid, text, options = {}) {
         const listPayload = {
           interactiveMessage: {
             body: { text: text || list.title || '📋 *Selecione uma opção:*' },
-            footer: { text: list.footer || 'AXION Enterprise' },
+            footer: { text: list.footer || 'Workspace OS' },
             nativeFlowMessage: {
               buttons: [
                 {
@@ -481,7 +481,7 @@ async function sendWhatsAppText(remoteJid, text, options = {}) {
         });
 
         const interactivePayload = generateCombinedButtons(text, nativeButtons, {
-          footer: options.footer || 'AXION Enterprise Co-pilot'
+          footer: options.footer || 'Workspace OS Co-pilot'
         });
 
         const msg = generateWAMessageFromContent(remoteJid, {
@@ -774,7 +774,7 @@ async function initBaileys() {
 
         // If pushName matches the bot account's profile name and comes from a LID, it is the operator typing on Web/Desktop
         const botName = (sock?.user?.name || '').trim();
-        const isOperatorName = pushName && (pushName === 'Axion Comm' || (botName && pushName.toLowerCase() === botName.toLowerCase()));
+        const isOperatorName = pushName && (pushName === 'workspace Comm' || (botName && pushName.toLowerCase() === botName.toLowerCase()));
         if (isOperatorName && remoteJid.endsWith('@lid') && cleanNumber !== ADMIN_LID) {
           console.log(`[WHATSAPP SELF-IGNORE] Ignorando mensagem do operador no WhatsApp Web (LID: ${cleanNumber}, PushName: ${pushName})`);
           continue;
@@ -886,7 +886,7 @@ async function initBaileys() {
 
           // B. Notificação proativa para o CEO Executive Operator
           const ceoMsg = [
-            '✅ *[AXION Sentinel] Código / Aprovação Recebida em Tempo Real!*',
+            '✅ *[Workspace OS Sentinel] Código / Aprovação Recebida em Tempo Real!*',
             '━━━━━━━━━━━━━━━━━━━━━━',
             `• *Projeto:* ${target.project_name}`,
             `• *Cliente:* ${target.client_name || 'Cliente'} (\`${cleanNumber}\`)`,
@@ -933,7 +933,7 @@ async function initBaileys() {
 
           if (cmd === '/help' || cmd === '/ajuda' || cmd === '/menu') {
             const helpLines = [
-              '📖 *CO-PILOTO AUTÔNOMO AXION — GUIA EXECUTIVO & OPERACIONAL*',
+              '📖 *CO-PILOTO AUTÔNOMO Workspace OS — GUIA EXECUTIVO & OPERACIONAL*',
               '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
               '⚡ *Motor Principal:* Xiaomi Mimo 2.6 Pro (Single-Pass & Streaming)',
               '🖥️ *Orquestração Desktop:* Codex ⚡ | Antigravity 🧠 | OpenCode 🚀',
@@ -1031,7 +1031,7 @@ async function initBaileys() {
 
           if (cmd === '/equipe' || cmd === '/membros') {
             const team = getTeam();
-            const lines = ['👥 *EQUIPE CORPORATIVA AXION*', '━━━━━━━━━━━━━━━━━━━━━━'];
+            const lines = ['👥 *EQUIPE CORPORATIVA Workspace OS*', '━━━━━━━━━━━━━━━━━━━━━━'];
             for (const [p, u] of Object.entries(team)) {
               lines.push(`• *${u.name}* (${u.role})\n  📱 \`${p}\``);
             }
@@ -1179,7 +1179,7 @@ async function initBaileys() {
           }
         }
 
-        // 3. Forward to AXION Brain Server
+        // 3. Forward to Workspace OS Brain Server
         try {
           const brainPayload = {
             chat_id: remoteJid,

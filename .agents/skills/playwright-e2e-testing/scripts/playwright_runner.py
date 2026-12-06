@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Playwright E2E Test Suite Runner & Reporter -- AXION Enterprise
+Playwright E2E Test Suite Runner & Reporter -- Workspace OS
 Executes Playwright tests with standardized flags, trace collection on failure,
 and clean console output parsing.
 

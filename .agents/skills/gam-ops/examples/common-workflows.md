@@ -10,16 +10,16 @@ Procedimento sequencial completo para criação e configuração de conta:
 
 ```powershell
 # 1. Criar o usuário na OU correta
-gam create user joao.silva@example.com firstname "João" lastname "Silva" password "AxionStart#2026" changepassword on org "/Engenharia"
+gam create user joao.silva@example.com firstname "João" lastname "Silva" password "workspaceStart#2026" changepassword on org "/Engenharia"
 
 # 2. Adicionar aos grupos corporativos essenciais
 gam update group dev@example.com add member user joao.silva@example.com
 
-# 3. Dar acesso ao Shared Drive da AXION
+# 3. Dar acesso ao Shared Drive da Workspace OS
 gam add drivefileacl id 0AARPf88V8uuyUk9PVA role fileOrganizer user joao.silva@example.com
 
 # 4. Definir assinatura institucional padronizada
-gam user joao.silva@example.com signature html "<b>João Silva</b><br>Engenharia de Software | AXION Enterprise<br>https://example.com"
+gam user joao.silva@example.com signature html "<b>João Silva</b><br>Engenharia de Software | Workspace OS<br>https://example.com"
 ```
 
 ---

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Execution Watcher — Autonomous Agent Observability & Scoring Engine
+Workspace OS Execution Watcher — Autonomous Agent Observability & Scoring Engine
 Monitors every agent execution, scores it, persists to disk, and provides
 real-time reporting and anomaly detection.
 """
@@ -573,7 +573,7 @@ def _daemon_loop(broadcast_fn=None) -> None:
                     
                     details_str = "\n".join(details_lines) if details_lines else f"• {new_count} anomalia(s) registrada(s)."
                     alert_msg = (
-                        f"⚠️ <b>[AXION WATCHER] Anomalia Detectada</b> — {ts}\n"
+                        f"⚠️ <b>[Workspace OS WATCHER] Anomalia Detectada</b> — {ts}\n"
                         f"━━━━━━━━━━━━━━━━━━━━━━\n"
                         f"{details_str}\n\n"
                         f"• <b>Total Histórico:</b> <code>{current_anomalies}</code>\n"
@@ -652,7 +652,7 @@ def start_watcher_daemon(broadcast_fn=None) -> threading.Thread:
     t = threading.Thread(
         target=_daemon_loop,
         args=(broadcast_fn,),
-        name="axion-watcher-daemon",
+        name="workspace-service",
         daemon=True,
     )
     t.start()
