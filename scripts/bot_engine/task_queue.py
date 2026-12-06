@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Workspace Task Queue Manager — AXION Enterprise
+Workspace Task Queue Manager — Workspace OS
 Injects, inspects, executes and updates tasks in canonical workspace memory.
 Synchronizes workspace/memory/active_tasks.json and memory/cowork/active_tasks.json.
 """

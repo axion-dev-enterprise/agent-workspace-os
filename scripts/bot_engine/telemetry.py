@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Telemetry & Observability Engine
+Workspace OS Telemetry & Observability Engine
 Collects structured operational events, system metrics, tool runtimes,
-API latencies, and persistent error diagnostics across the AXION platform.
+API latencies, and persistent error diagnostics across the Workspace OS platform.
 """
 
 import os
@@ -338,7 +338,7 @@ def format_telemetry_html() -> str:
     recent_errs = get_recent_errors(limit=3)
 
     lines = [
-        f"{icon} <b>TELEMETRIA & SAÚDE OPERACIONAL — AXION</b>",
+        f"{icon} <b>TELEMETRIA & SAÚDE OPERACIONAL — Workspace OS</b>",
         "━━━━━━━━━━━━━━━━━━━━━━━━━",
         f"⏱ <b>Uptime:</b> <code>{summary['uptime_seconds']:.0f}s</code> | <b>Estado:</b> <code>{st}</code>",
         f"📥 <b>Requisições:</b> {req['total']} (Sucesso: <b>{req['success_rate_pct']}%</b>)",

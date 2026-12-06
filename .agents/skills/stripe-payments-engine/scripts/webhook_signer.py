@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Payment Webhook Cryptographic Signer & Dispatcher -- AXION Enterprise
+Payment Webhook Cryptographic Signer & Dispatcher -- Workspace OS
 Generates valid HMAC-SHA256 signatures for Stripe and generic payment webhooks.
 Tests webhook endpoints locally without needing external adquirente / Stripe CLI.
 

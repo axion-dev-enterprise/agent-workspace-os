@@ -50,7 +50,7 @@
     "OPENROUTER_API_KEY_FLOW": {
       "type": "string",
       "required": true,
-      "description": "OpenRouter exclusivo para a plataforma AXION Flow e tentáculos de agentes Flow ($50/mês)",
+      "description": "OpenRouter exclusivo para a plataforma Workflow Engine e tentáculos de agentes Flow ($50/mês)",
       "scope": "flow-inference",
       "monthly_limit_usd": 50
     }

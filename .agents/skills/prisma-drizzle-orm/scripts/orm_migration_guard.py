@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-ORM Migration & Zero-Downtime SQL Auditor -- AXION Enterprise
+ORM Migration & Zero-Downtime SQL Auditor -- Workspace OS
 Scans Prisma and Drizzle SQL migration files for destructive operations,
 table-locking locks, and zero-downtime violations before production deployment.
 

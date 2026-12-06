@@ -15,7 +15,7 @@ if sys.platform == 'win32':
 workspace = Path(r"C:\workspace")
 
 print("=" * 80)
-print("             VARREDURA EXAUSTIVA DE ERROS NO ECOSSISTEMA AXION")
+print("             VARREDURA EXAUSTIVA DE ERROS NO ECOSSISTEMA Workspace OS")
 print("=" * 80)
 
 # 1. Requests com erro

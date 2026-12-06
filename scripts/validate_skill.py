@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Canonical Skill Validator -- AXION Enterprise
+Canonical Skill Validator -- Workspace OS
 Enforces Rule #13A (The Meta-Rule for Skills & Rules Creation):
 - Anti-Stub Gate (Minimum technical density >= 40 lines)
 - Valid YAML Frontmatter (name and description)

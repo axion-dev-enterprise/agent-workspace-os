@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Hit Cache & Prompt Optimization Engine
+Workspace OS Hit Cache & Prompt Optimization Engine
 Implements the Cache-Aside pattern with TTL Jitter, deterministic key normalization,
 and thread-safe in-memory cache backed by disk persistence.
 Reduces LLM latency from ~4000ms to < 2ms for repetitive queries.
@@ -158,8 +158,8 @@ class HitCacheEngine:
 hit_cache = HitCacheEngine()
 
 if __name__ == "__main__":
-    k1 = hit_cache.normalize_key("Quais os planos da AXION?", context_scope="faq")
-    k2 = hit_cache.normalize_key("  quais os planos da axion?  ", context_scope="faq")
+    k1 = hit_cache.normalize_key("Quais os planos da Workspace OS?", context_scope="faq")
+    k2 = hit_cache.normalize_key("  quais os planos da workspace?  ", context_scope="faq")
     print(f"Key 1: '{k1}'")
     print(f"Key 2: '{k2}'")
     assert k1 == k2, "Keys should match after normalization!"

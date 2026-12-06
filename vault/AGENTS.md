@@ -100,4 +100,4 @@ load_vault()  # Injeta recursivamente todas as credenciais ativas em os.environ
 ---
 
 ## 5. Precedência de Governança
-Este documento deriva de [C:\workspace\AGENTS.md](file:///c:/workspace/AGENTS.md) e das regras corporativas de segurança AXION. Em caso de conflito, as regras de Zero Credential Logging e Pre-Commit Guard prevalecem irrestritamente.
+Este documento deriva de [C:\workspace\AGENTS.md](file:///c:/workspace/AGENTS.md) e das regras corporativas de segurança Workspace OS. Em caso de conflito, as regras de Zero Credential Logging e Pre-Commit Guard prevalecem irrestritamente.

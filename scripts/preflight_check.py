@@ -208,7 +208,7 @@ def check_auth_statuses():
             pass
     cf_config = os.path.expanduser("~/.wrangler/config/default.toml")
     cf_logged = bool(cf_token) or os.path.exists(cf_config)
-    cf_detail = "Token ativo (AXION)" if cf_token else ("Config local presente" if os.path.exists(cf_config) else "Token ausente (CLOUDFLARE_API_TOKEN)")
+    cf_detail = "Token ativo (Workspace OS)" if cf_token else ("Config local presente" if os.path.exists(cf_config) else "Token ausente (CLOUDFLARE_API_TOKEN)")
     statuses["cloudflare"] = {"authenticated": cf_logged, "details": cf_detail}
 
     return statuses

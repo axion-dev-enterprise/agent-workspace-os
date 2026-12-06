@@ -8,13 +8,13 @@ description: >-
 
 # Google Cloud Platform (GCP) Operations Skill
 
-Skill operacional para administração de projetos, serviços serverless, gestão de segredos e políticas organizacionais no Google Cloud Platform para a **AXION Enterprise**.
+Skill operacional para administração de projetos, serviços serverless, gestão de segredos e políticas organizacionais no Google Cloud Platform para a **Workspace OS**.
 
 ---
 
 ## 1. Projetos & Identificadores Centrais
 
-- **Projeto GAM Primário**: `gam-project-w1te0`
+- **Projeto GAM Primário**: `your-gcp-project-id`
 - **Organização**: `example.com`
 - **Região Canônica Padrão**: `southamerica-east1` (São Paulo, Brasil) ou `us-central1`
 
@@ -28,7 +28,7 @@ Skill operacional para administração de projetos, serviços serverless, gestã
 gcloud projects list
 
 # Definir o projeto padrão da sessão
-gcloud config set project gam-project-w1te0
+gcloud config set project your-gcp-project-id
 
 # Autenticar nova sessão admin
 gcloud auth login Operator@example.com
@@ -37,13 +37,13 @@ gcloud auth login Operator@example.com
 ### 2.2 Secret Manager (Armazenamento Seguro de Tokens)
 ```powershell
 # Criar um novo segredo
-gcloud secrets create AXION_MASTER_KEY --replication-policy="automatic"
+gcloud secrets create WORKSPACE_MASTER_KEY --replication-policy="automatic"
 
 # Adicionar versão/valor do segredo
-"valor_secreto_aqui" | gcloud secrets versions add AXION_MASTER_KEY --data-file=-
+"valor_secreto_aqui" | gcloud secrets versions add WORKSPACE_MASTER_KEY --data-file=-
 
 # Acessar valor do segredo
-gcloud secrets versions access latest --secret="AXION_MASTER_KEY"
+gcloud secrets versions access latest --secret="WORKSPACE_MASTER_KEY"
 ```
 
 ### 2.3 Cloud Run (Deploy de Microserviços Serverless)
@@ -52,8 +52,8 @@ gcloud secrets versions access latest --secret="AXION_MASTER_KEY"
 gcloud run services list
 
 # Deploy de container a partir do Artifact Registry
-gcloud run deploy axion-main-api `
-  --image southamerica-east1-docker.pkg.dev/gam-project-w1te0/axion-repo/api:latest `
+gcloud run deploy workspace-service `
+  --image southamerica-east1-docker.pkg.dev/your-gcp-project-id/workspace-service/api:latest `
   --region southamerica-east1 `
   --platform managed `
   --allow-unauthenticated `
@@ -67,7 +67,7 @@ gcloud run deploy axion-main-api `
 gcloud storage buckets list
 
 # Fazer upload de diretório sincronizado
-gcloud storage rsync -r ./backups gs://axion-enterprise-backups/
+gcloud storage rsync -r ./backups gs://workspace-service/
 ```
 
 ---
@@ -82,5 +82,5 @@ Como observado na ativação do GAM, a organização possui restrições de segu
 Para desativar uma restrição em um projeto específico:
 ```powershell
 # Regra personalizada com enforce = false no projeto
-gcloud org-policies set-policy policy.yaml --project=gam-project-w1te0
+gcloud org-policies set-policy policy.yaml --project=your-gcp-project-id
 ```

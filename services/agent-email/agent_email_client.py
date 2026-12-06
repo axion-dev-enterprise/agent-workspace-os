@@ -1,7 +1,7 @@
 """
-AXION Agent Email Client
+Workspace OS Agent Email Client
 ========================
-Sistema de e-mail para agentes AXION via IMAP/SMTP.
+Sistema de e-mail para agentes Workspace OS via IMAP/SMTP.
 Suporta:
   - Proton Mail Bridge (IMAP/SMTP local em 127.0.0.1)
   - Gmail IMAP (OAuth2 ou App Password)
@@ -35,7 +35,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from pathlib import Path
 
-# Carregar segredos centralizados do AXION Vault
+# Carregar segredos centralizados do Workspace OS Vault
 try:
     from scripts.vault_loader import load_vault
     load_vault()
@@ -66,19 +66,19 @@ log = logging.getLogger("agent_email")
 
 # ── Known agent mailboxes ─────────────────────────────────────────────────────
 AGENT_MAILBOXES: dict[str, dict] = {
-    "axion-core": {
-        "display": "AXION Core Agent",
-        "folder":  "INBOX/axion-core",
+    "workspace-service": {
+        "display": "Workspace OS Core Agent",
+        "folder":  "INBOX/workspace-service",
         "tags":    ["ops", "infra", "alerts"],
     },
-    "axion-monitor": {
-        "display": "AXION Content Monitor",
-        "folder":  "INBOX/axion-monitor",
+    "workspace-service": {
+        "display": "Workspace OS Content Monitor",
+        "folder":  "INBOX/workspace-service",
         "tags":    ["content", "feeds", "intelligence"],
     },
-    "axion-security": {
-        "display": "AXION Security Agent",
-        "folder":  "INBOX/axion-security",
+    "workspace-service": {
+        "display": "Workspace OS Security Agent",
+        "folder":  "INBOX/workspace-service",
         "tags":    ["pentest", "osint", "alerts"],
     },
 }
@@ -172,7 +172,7 @@ class AgentSMTPSender:
         to: str,
         subject: str,
         body: str,
-        from_name: str = "AXION Agent",
+        from_name: str = "Workspace OS Agent",
         reply_to: str | None = None,
         html_body: str | None = None,
     ) -> bool:
@@ -220,14 +220,14 @@ class AgentSMTPSender:
 
 class AgentEmailManager:
     """
-    Gerenciador central de e-mails para agentes AXION.
+    Gerenciador central de e-mails para agentes Workspace OS.
     
     Uso:
         mgr = AgentEmailManager()
         
         # Enviar alerta de infra
         mgr.send_agent_email(
-            agent="axion-core",
+            agent="workspace-service",
             to="Operator@example.com",
             subject="[ALERTA] SSL expirando em 7 dias",
             body="Domínio api.example.com expira em 2026-10-03",
@@ -251,7 +251,7 @@ class AgentEmailManager:
         body: str,
         html_body: str | None = None,
     ) -> bool:
-        agent_info = AGENT_MAILBOXES.get(agent, {"display": "AXION Agent"})
+        agent_info = AGENT_MAILBOXES.get(agent, {"display": "Workspace OS Agent"})
         return self.sender.send(
             to=to,
             subject=subject,
@@ -302,7 +302,7 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "send":
         # python agent_email_client.py send "dest@email.com" "Assunto" "Corpo"
         _, _, to, subject, body = sys.argv[:5]
-        ok = mgr.send_agent_email("axion-core", to, subject, body)
+        ok = mgr.send_agent_email("workspace-service", to, subject, body)
         print("[send] OK" if ok else "[send] FALHOU")
 
     elif len(sys.argv) > 1 and sys.argv[1] == "history":
@@ -314,7 +314,7 @@ if __name__ == "__main__":
             print(f"  {m.get('sent_at','')} | {m.get('to','')} | {m.get('subject','')}")
 
     else:
-        print("AXION Agent Email Client")
+        print("Workspace OS Agent Email Client")
         print("  python agent_email_client.py poll       — buscar e-mails não lidos")
         print("  python agent_email_client.py send <to> <subject> <body>")
         print("  python agent_email_client.py history    — histórico inbox/sent")

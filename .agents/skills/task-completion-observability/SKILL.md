@@ -2,10 +2,10 @@
 name: task-completion-observability
 description: >-
   Diretrizes mandatórias para execução autônoma integral, proibição de tarefas incompletas ou evasivas
-  ('se quiser eu faço'), transparência obrigatória de passos e conclusão garantida no ecossistema AXION.
+  ('se quiser eu faço'), transparência obrigatória de passos e conclusão garantida no ecossistema Workspace OS.
 ---
 
-# Task Completion & Step Observability Skill — AXION Enterprise
+# Task Completion & Step Observability Skill — Workspace OS
 
 Guia canônico e operacional para garantir que todo agente de IA (WhatsApp, Telegram, Brain Server, CLIs e subagentes) execute demandas até a finalização conclusiva absoluta, proibindo transferências evasivas de responsabilidade e garantindo visibilidade total de cada passo técnico executado.
 

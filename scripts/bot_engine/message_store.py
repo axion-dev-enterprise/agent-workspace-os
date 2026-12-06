@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Local Message Persistence Store — AXION Enterprise
+Local Message Persistence Store — Workspace OS
 Persists all incoming and outgoing Telegram messages locally in JSONL format,
 and synchronizes conversation events with daily markdown logs.
 """
@@ -32,7 +32,7 @@ def normalize_chat_id(chat_id: int | str) -> str:
     cid_str = str(chat_id).strip()
     clean_digits = "".join(c for c in cid_str if c.isdigit())
     
-    # 1. Mapeamento do Administrador / Equipe AXION (whatsapp_team.json)
+    # 1. Mapeamento do Administrador / Equipe Workspace OS (whatsapp_team.json)
     team_file = WORKSPACE_ROOT / "workspace" / "whatsapp_team.json"
     if team_file.exists():
         try:

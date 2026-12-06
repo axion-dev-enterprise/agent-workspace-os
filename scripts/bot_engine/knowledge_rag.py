@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Ultra-Low-Latency In-Memory Knowledge RAG Engine
+Workspace OS Ultra-Low-Latency In-Memory Knowledge RAG Engine
 ======================================================
 Motor RAG local-first de altíssimo desempenho (< 3ms) baseado em SQLite FTS5 (BM25).
 Indexa de forma determinística os documentos canônicos em `docs/knowledge/` por seções
@@ -376,8 +376,8 @@ def benchmark_rag(queries: Optional[List[str]] = None) -> Dict[str, Any]:
         "quanto custa criar um site sob demanda",
         "qual o valor da mensalidade do whatsapp",
         "como funciona o teste gratis de 30 dias",
-        "o que e o axion pay e checkout transparente",
-        "quem e o ceo e autoridade da axion",
+        "o que e o Payment Gateway e checkout transparente",
+        "quem e o ceo e autoridade da workspace",
         "quais as portas e servicos no pm2",
         "como evitar banimento no whatsapp e regras de opt in",
         "vocês fazem gestao de trafego pago e pixel capi"
@@ -413,7 +413,7 @@ def benchmark_rag(queries: Optional[List[str]] = None) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    print("=== TESTE & BENCHMARK DO MOTOR RAG AXION ===")
+    print("=== TESTE & BENCHMARK DO MOTOR RAG Workspace OS ===")
     t_start = time.perf_counter()
     eng = get_rag_engine()
     indexed_chunks = eng.total_chunks

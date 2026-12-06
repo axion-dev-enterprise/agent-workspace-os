@@ -42,8 +42,8 @@ nvidia-smi
 # Esperado: GPU com CUDA 11.8+ e VRAM >= 8GB
 
 # Criar ambiente virtual isolado
-python -m venv .venv-axion-finetune
-.\.venv-axion-finetune\Scripts\Activate.ps1
+python -m venv .venv-workspace-service
+.\.venv-workspace-service\Scripts\Activate.ps1
 
 # Instalar dependências com versões pinadas (reprodutibilidade)
 pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
@@ -67,8 +67,8 @@ pip install wandb==0.18.7
 ### 2.3 Estrutura de Diretórios Recomendada
 
 ```
-C:\axion-projects\fine-tuning\
-├── .venv-axion-finetune\
+C:\workspace-service\fine-tuning\
+├── .venv-workspace-service\
 ├── configs\
 │   └── lora_config.yaml
 ├── data\
@@ -93,7 +93,7 @@ C:\axion-projects\fine-tuning\
 
 ```python
 """
-AXION Enterprise - Dataset Preparation for LLM Fine-Tuning
+Workspace OS - Dataset Preparation for LLM Fine-Tuning
 Gera dataset JSONL formatado para treinamento com TRL/PEFT.
 """
 
@@ -206,7 +206,7 @@ if __name__ == "__main__":
 
 ```python
 """
-AXION Enterprise - QLoRA Fine-Tuning Pipeline
+Workspace OS - QLoRA Fine-Tuning Pipeline
 Treinamento eficiente de adaptadores LoRA sobre modelos abertos quantizados 4-bit.
 """
 
@@ -354,4 +354,4 @@ def get_training_arguments() -> TrainingArguments:
         max_grad_norm=0.3,
         seed=SEED,
         report_to="wandb",
-        run_name="axion-qlora-f
+        run_name="workspace-service

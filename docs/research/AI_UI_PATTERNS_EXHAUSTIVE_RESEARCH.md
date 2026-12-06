@@ -272,7 +272,7 @@ Para imunizar qualquer agente LLM contra a geração de AI Slop, a comunidade co
 
 ---
 
-## 11. Diretrizes de Engenharia para Agentes AXION
+## 11. Diretrizes de Engenharia para Agentes Workspace OS
 
 Ao gerar ou refatorar qualquer interface neste workspace, o agente DEVE seguir obrigatoriamente:
 1. **Regra #6 do AGENTS.md:** Proibição total de emojis de sistema em elementos de interface (utilizar exclusivamente SVGs vetoriais inline).

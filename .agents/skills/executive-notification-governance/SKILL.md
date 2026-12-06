@@ -60,7 +60,7 @@ Flutuações naturais da memória RAM e CPU do host Windows (working set de brow
 Toda entrega de tarefa autônoma ou relatório despachado ao CEO via Telegram ou WhatsApp deve obedecer rigorosamente à estrutura corporativa:
 
 ```html
-🚀 <b>[AXION ENTREGA EXECUTIVA]</b>
+🚀 <b>[Workspace OS ENTREGA EXECUTIVA]</b>
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📁 <b>Projeto / Contexto:</b> {nome_do_projeto}
 🤖 <b>Agente Responsável:</b> {nome_do_agente_ou_cli}

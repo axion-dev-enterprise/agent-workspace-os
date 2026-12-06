@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Desktop Agents Orchestrator & Quota-Aware Dispatcher -- AXION Enterprise
+Desktop Agents Orchestrator & Quota-Aware Dispatcher -- Workspace OS
 Orchestrates incoming tasks to the optimal desktop agent CLI (OpenAI Codex,
 Google Antigravity, or OpenCode) based on task specialization, neural model tier,
 rate limits, usage quotas, process load, and automatic failover.
@@ -568,6 +568,6 @@ def get_orchestrator_dashboard() -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    print("=== AXION Desktop Agents Orchestrator Self-Test ===")
+    print("=== Workspace OS Desktop Agents Orchestrator Self-Test ===")
     dash = get_orchestrator_dashboard()
     print(json.dumps(dash, indent=2, ensure_ascii=False))

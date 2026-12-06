@@ -3,12 +3,12 @@ name: cron-scheduled-tasks
 description: >-
   Operational skill for Cron Jobs, Windows Task Scheduler, Linux Systemd Timers, Cloudflare Cron Triggers,
   and GitHub Actions Scheduled Workflows. Use when authoring, deploying, inspecting, automating, or debugging
-  periodic background jobs, maintenance routines, self-healing watchdogs, and backup schedules across AXION nodes.
+  periodic background jobs, maintenance routines, self-healing watchdogs, and backup schedules across Workspace OS nodes.
 ---
 
-# Cron & Scheduled Tasks Skill — AXION Enterprise
+# Cron & Scheduled Tasks Skill — Workspace OS
 
-Guia canônico e operacional para automação de tarefas periódicas, daemons de monitoramento e rotinas de manutenção em toda a infraestrutura híbrida da **AXION Enterprise** (Windows Workstation, Linux VPS, Cloudflare Edge e GitHub Actions).
+Guia canônico e operacional para automação de tarefas periódicas, daemons de monitoramento e rotinas de manutenção em toda a infraestrutura híbrida da **Workspace OS** (Windows Workstation, Linux VPS, Cloudflare Edge e GitHub Actions).
 
 ---
 
@@ -49,7 +49,7 @@ $settings = New-ScheduledTaskSettingsSet `
 
 # 4. Registrar a Tarefa (Forçar sobrescrita idempotente)
 Register-ScheduledTask `
-    -TaskName "AXION-Health-Watchdog" `
+    -TaskName "workspace-service" `
     -Action $action `
     -Trigger $trigger `
     -Settings $settings `
@@ -58,17 +58,17 @@ Register-ScheduledTask `
 
 ### 2.2 Comandos de Gerenciamento & Diagnóstico
 ```powershell
-# Listar tarefas com prefixo AXION
-Get-ScheduledTask -TaskName "AXION-*" | Select-Object TaskName, State
+# Listar tarefas com prefixo Workspace OS
+Get-ScheduledTask -TaskName "Workspace OS-*" | Select-Object TaskName, State
 
 # Disparar execução manual imediata
-Start-ScheduledTask -TaskName "AXION-Enterprise-Backup"
+Start-ScheduledTask -TaskName "workspace-service"
 
 # Obter histórico do último resultado e horário de execução
-Get-ScheduledTaskInfo -TaskName "AXION-Health-Watchdog"
+Get-ScheduledTaskInfo -TaskName "workspace-service"
 
 # Remover tarefa agendada
-Unregister-ScheduledTask -TaskName "AXION-Antiga" -Confirm:$false
+Unregister-ScheduledTask -TaskName "workspace-service" -Confirm:$false
 ```
 
 ---
@@ -77,10 +77,10 @@ Unregister-ScheduledTask -TaskName "AXION-Antiga" -Confirm:$false
 
 O Debian 13 utiliza **Systemd Timers** em substituição ao clássico crontab para maior controle de dependências, cgroups e logs no `journalctl`.
 
-### 3.1 Padrão de Serviço (`/etc/systemd/system/axion-vacuum.service`)
+### 3.1 Padrão de Serviço (`/etc/systemd/system/workspace-service.service`)
 ```ini
 [Unit]
-Description=AXION PostgreSQL Vacuum & Maintenance Service
+Description=Workspace OS PostgreSQL Vacuum & Maintenance Service
 After=docker.service
 
 [Service]
@@ -92,10 +92,10 @@ StandardOutput=journal
 StandardError=journal
 ```
 
-### 3.2 Padrão de Timer (`/etc/systemd/system/axion-vacuum.timer`)
+### 3.2 Padrão de Timer (`/etc/systemd/system/workspace-service.timer`)
 ```ini
 [Unit]
-Description=Run AXION PostgreSQL Vacuum weekly on Sunday at 02:00 AM
+Description=Run Workspace OS PostgreSQL Vacuum weekly on Sunday at 02:00 AM
 
 [Timer]
 OnCalendar=Sun *-*-* 02:00:00
@@ -112,13 +112,13 @@ WantedBy=timers.target
 systemctl daemon-reload
 
 # Habilitar e iniciar o timer
-systemctl enable --now axion-vacuum.timer
+systemctl enable --now workspace-service.timer
 
 # Verificar status e próximo disparo
-systemctl list-timers --all | grep axion
+systemctl list-timers --all | grep workspace
 
 # Inspecionar logs da última execução
-journalctl -u axion-vacuum.service -n 50 --no-pager
+journalctl -u workspace-service.service -n 50 --no-pager
 ```
 
 ---
@@ -127,7 +127,7 @@ journalctl -u axion-vacuum.service -n 50 --no-pager
 
 ### 4.1 Configuração no `wrangler.toml`
 ```toml
-name = "axion-kv-cleanup-worker"
+name = "workspace-service"
 main = "src/index.ts"
 compatibility_date = "2026-09-25"
 
@@ -141,7 +141,7 @@ crons = ["0 */6 * * *"]
 export default {
   // Chamada HTTP padrão
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    return new Response("AXION Scheduled Worker Active");
+    return new Response("Workspace OS Scheduled Worker Active");
   },
 
   // Handler agendado executado pelo Cron Trigger

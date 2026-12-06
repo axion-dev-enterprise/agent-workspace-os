@@ -1,7 +1,7 @@
 """
 Motor 3: Fábrica Autônoma de Skills & MCPs
 ==========================================
-Transforma insights técnicos validados em ativos operacionais reais para o ecossistema AXION:
+Transforma insights técnicos validados em ativos operacionais reais para o ecossistema Workspace OS:
 1. Skills Operacionais Canônicas (.agents/skills/<skill-slug>/SKILL.md)
 2. Conectores / Servidores MCP (Model Context Protocol)
 3. Scripts operacionais de suporte em services/ ou packages/
@@ -58,7 +58,7 @@ def generate_skill_markdown(insight: dict) -> str | None:
     category = insight.get("category", "AI & Engenharia de Agentes")
 
     prompt = (
-        f"Gere um arquivo SKILL.md de altíssima qualidade técnica para o ecossistema AXION Enterprise.\n"
+        f"Gere um arquivo SKILL.md de altíssima qualidade técnica para o ecossistema Workspace OS.\n"
         f"Nome da Skill: {skill_name}\n"
         f"Categoria: {category}\n"
         f"Fato/Inovação Validada: {headline}\n"
@@ -83,7 +83,7 @@ def generate_skill_markdown(insight: dict) -> str | None:
     payload = {
         "model": OPENROUTER_MODEL,
         "messages": [
-            {"role": "system", "content": "Você é o Master Architect de governança e engenharia de software da AXION Enterprise."},
+            {"role": "system", "content": "Você é o Master Architect de governança e engenharia de software da Workspace OS."},
             {"role": "user", "content": prompt}
         ],
         "max_tokens": 3500,
@@ -111,7 +111,7 @@ def generate_skill_markdown(insight: dict) -> str | None:
 def generate_mcp_server_module(skill_slug: str, tools_spec: list[dict]) -> str | None:
     """Gera um servidor/conector MCP autônomo em Python no padrão JSON-RPC / FastMCP."""
     code_template = f'''"""
-AXION MCP Server: {skill_slug}
+Workspace OS MCP Server: {skill_slug}
 =======================================
 Servidor de ferramentas autônomas baseado no Model Context Protocol (MCP).
 Garante execução segura, tipada e com verificação empírica.

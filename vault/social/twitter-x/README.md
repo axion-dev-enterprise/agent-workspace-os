@@ -1,7 +1,7 @@
 # Twitter / X Vault & Credenciais 🐦
 
 ## 1. Finalidade
-Permitir que agentes AXION leiam inteligência do X e publiquem posts autônomos.
+Permitir que agentes Workspace OS leiam inteligência do X e publiquem posts autônomos.
 
 ## 2. Como Obter ou Renovar
 1. Acesse o [X Developer Portal](https://developer.x.com/en/portal/dashboard).

@@ -48,7 +48,7 @@ Texto: "Do protótipo ao infinito."
 [11.5s - 15.0s] PLANO 4: LOCKUP INSTITUCIONAL
 Visual: Nós convergem para a marca em relevo 3D metálico com rim light brilhante.
 Áudio: Impacto suave + cauda de reverb + fade out.
-Texto: AXION — CONSTRUA O PRÓXIMO
+Texto: Workspace OS — CONSTRUA O PRÓXIMO
 ```
 
 ### Roteiro 2: "The Monolith" (Autoridade Corporativa & Solidez)
@@ -74,7 +74,7 @@ Texto: "Sua fundação digital inabalável."
 [12.0s - 15.0s] PLANO 4: MARCA
 Visual: Logotipo em relevo com acabamento espelhado de estúdio.
 Áudio: Acorde final sustentado em fade.
-Texto: AXION ENTERPRISE
+Texto: Workspace OS
 ```
 
 ---

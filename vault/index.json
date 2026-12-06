@@ -1,8 +1,7 @@
 {
   "version": "1.0.0",
-  "name": "AXION Enterprise Secrets Vault",
-  "description": "Repositório centralizado, categorizado e seguro de credenciais, chaves de API e tokens de autenticação para o ecossistema de agentes AXION.",
-  "updated_at": "2026-10-10T20:00:00Z",
+  "name": "Agent Workspace OS Secrets Vault",
+  "description": "Centralized, categorized secrets directory template for autonomous AI agents. All .env files under vault/ are ignored by Git.",
   "governance": {
     "policy": "Zero Credential Logging & Strict Isolation",
     "git_status": "All .env files under vault/ are strictly ignored by .gitignore",
@@ -10,64 +9,38 @@
   },
   "categories": [
     {
-      "id": "social",
-      "name": "Redes Sociais & Mensageria",
-      "path": "vault/social",
-      "platforms": [
-        "twitter-x",
-        "instagram",
-        "telegram",
-        "whatsapp"
-      ]
-    },
-    {
       "id": "ai",
-      "name": "Inteligência Artificial & LLMs",
+      "name": "AI & LLM Providers",
       "path": "vault/ai",
       "platforms": [
-        "llm-providers",
-        "isabela-clients",
-        "elevenlabs"
+        "llm-providers"
       ]
     },
     {
       "id": "cloud",
-      "name": "Cloud & Infraestrutura Edge",
+      "name": "Cloud & Edge Infrastructure",
       "path": "vault/cloud",
       "platforms": [
-        "cloudflare",
-        "vercel",
-        "shopify",
-        "spaceship-vps",
-        "isabela-clients"
+        "cloudflare"
       ]
     },
     {
       "id": "communication",
-      "name": "Comunicação & E-mail",
+      "name": "Communication & Email",
       "path": "vault/communication",
       "platforms": [
         "email"
       ]
     },
     {
-      "id": "security",
-      "name": "Segurança, VPN & Mesh",
-      "path": "vault/security",
+      "id": "social",
+      "name": "Social & Messaging Channels",
+      "path": "vault/social",
       "platforms": [
-        "proton",
-        "tailscale",
-        "auth-center-core",
-        "juliana-legacy-vps"
-      ]
-    },
-    {
-      "id": "payments",
-      "name": "Pagamentos & Credenciais de Teste",
-      "path": "vault/payments",
-      "platforms": [
-        "axion-staging",
-        "isabela-staging"
+        "telegram",
+        "whatsapp",
+        "instagram",
+        "twitter-x"
       ]
     }
   ]

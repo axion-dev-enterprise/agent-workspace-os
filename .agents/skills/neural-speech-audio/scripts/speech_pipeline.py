@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Neural Speech & Audio CLI Pipeline -- AXION Enterprise
+Neural Speech & Audio CLI Pipeline -- Workspace OS
 Utility for inspecting, normalizing, and synthesizing neural speech.
 Runs on Python 3 standard library.
 """

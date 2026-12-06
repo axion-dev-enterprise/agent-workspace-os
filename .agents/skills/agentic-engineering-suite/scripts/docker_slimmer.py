@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 docker_slimmer.py — Automated Dockerfile & Container Slimming Engine
-Part of agentic-engineering-suite skill — AXION Enterprise
+Part of agentic-engineering-suite skill — Workspace OS
 Reduces image sizes by up to 90% using Multi-Stage Builds, Minimal Bases and .dockerignore audits.
 Zero external dependencies: Runs exclusively on Python 3 standard library.
 """
@@ -229,7 +229,7 @@ def main():
         return
 
     print("═════════════════════════════════════════════════════════════════════")
-    print("           AXION DOCKER CONTAINER SLIMMER & AUDITOR                 ")
+    print("           Workspace OS DOCKER CONTAINER SLIMMER & AUDITOR                 ")
     print("═════════════════════════════════════════════════════════════════════")
     print(f"Alvo     : {report['file']}")
     print(f"Pontuação: {report['score']}/100")

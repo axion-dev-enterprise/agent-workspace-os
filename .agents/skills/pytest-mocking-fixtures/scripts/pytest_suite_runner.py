@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pytest Suite Runner & Coverage Gate -- AXION Enterprise
+Pytest Suite Runner & Coverage Gate -- Workspace OS
 Executes pytest with strict coverage thresholds, short tracebacks,
 and clean formatted terminal output.
 

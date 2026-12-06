@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Redis Operations, Redlock & Diagnostics CLI -- AXION Enterprise
+Redis Operations, Redlock & Diagnostics CLI -- Workspace OS
 Pure Python 3 standard library Redis utility using raw socket RESP (REdis Serialization Protocol).
 Zero dependencies (no redis-py required).
 

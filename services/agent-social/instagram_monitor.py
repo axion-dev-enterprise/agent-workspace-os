@@ -1,7 +1,7 @@
 """
-AXION Instagram Monitor
+Workspace OS Instagram Monitor
 ========================
-Monitor de conteúdo do Instagram para o ecossistema AXION.
+Monitor de conteúdo do Instagram para o ecossistema Workspace OS.
 
 ESTADO ATUAL DO ECOSSISTEMA (2024-2026):
   - O Instagram tornou TODOS os perfis inacessíveis sem login desde 2023
@@ -25,9 +25,9 @@ MODO 3 — Mock/Demo (sem credenciais):
   Execute: python instagram_monitor.py --mock
 
 COMO CONFIGURAR (instaloader com login):
-  1. Crie uma conta Instagram específica para monitoring (ex: axion.monitor.bot)
+  1. Crie uma conta Instagram específica para monitoring (ex: workspace.monitor.bot)
   2. Adicione ao c:\\workspace\\.env:
-       IG_USERNAME=axion.monitor.bot
+       IG_USERNAME=workspace.monitor.bot
        IG_PASSWORD=sua_senha
   3. Execute: python instagram_monitor.py
   4. Na primeira execução, pode ser solicitado código 2FA (apenas uma vez)
@@ -46,7 +46,7 @@ WORKSPACE_ROOT = Path("c:/workspace")
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 
-# Carregar segredos centralizados do AXION Vault
+# Carregar segredos centralizados do Workspace OS Vault
 try:
     from scripts.vault_loader import load_vault
     load_vault()
@@ -71,7 +71,7 @@ INSTAGRAM_PROFILES = [
     "vercel",
 ]
 
-AXION_KEYWORDS = [
+WORKSPACE_KEYWORDS = [
     "cloudflare", "workers", "nextjs", "fastapi", "docker",
     "kubernetes", "tailscale", "agent", "llm", "ai",
     "python", "typescript", "proton", "security", "pentest",
@@ -111,7 +111,7 @@ def save_cache(seen: set):
 
 def scan_keywords(text: str) -> list[str]:
     t = (text or "").lower()
-    return [kw for kw in AXION_KEYWORDS if kw in t]
+    return [kw for kw in WORKSPACE_KEYWORDS if kw in t]
 
 
 # ══════════════════════════════════════════════════════════════════════════════

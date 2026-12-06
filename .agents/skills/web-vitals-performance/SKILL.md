@@ -21,7 +21,7 @@ Mede quando o maior bloco visível na viewport (imagem de hero, banner ou títul
   ```
 - **Compressão de Próxima Geração**: Converta todas as imagens estáticas para WebP ou AVIF, reduzindo o payload em 60-80% em relação a JPEG/PNG.
 
-### 1.2 Cumulative Layout Shift (CLS < 0.1, Meta AXION = 0.0)
+### 1.2 Cumulative Layout Shift (CLS < 0.1, Meta Workspace OS = 0.0)
 Mede a instabilidade visual de elementos se movendo na tela durante o carregamento:
 - **Reserva Explícita de Espaço**: Todo `<img>`, `<video>` e `<iframe>` DEVE declarar dimensões em atributos ou CSS:
   ```html

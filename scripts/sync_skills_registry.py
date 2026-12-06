@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Canonical Skills Registry Synchronizer — AXION Enterprise
+Canonical Skills Registry Synchronizer — Workspace OS
 Scans .agents/skills/ for all SKILL.md definitions, extracts metadata,
 and automatically synchronizes:
 1. docs/SKILLS_REGISTRY.md (Full documentation catalog)
@@ -42,7 +42,7 @@ DOMAIN_MAP = {
     "fastapi-async-api": ("Backend & APIs", "APIs assíncronas em Python com Pydantic v2, dependency injection, background tasks e OpenAPI"),
     "nestjs-modular-backend": ("Backend & APIs", "Arquitetura modular corporativa em TypeScript com NestJS, Guards, Interceptors e DTOs"),
     "graphql-apollo-federation": ("Backend & APIs", "Design de esquemas GraphQL, resolvers tipados, caching e Apollo Federation em microserviços"),
-    "axion-payments-engine": ("Backend & APIs", "Cobranças exclusivamente via AXION Pay: charges Pix, cartão, links, assinaturas recorrentes, chaves de merchant com escopos, webhook HMAC-SHA256 sobre corpo bruto e evidência em staging"),
+    "workspace-service": ("Backend & APIs", "Cobranças exclusivamente via Payment Gateway: charges Pix, cartão, links, assinaturas recorrentes, chaves de merchant com escopos, webhook HMAC-SHA256 sobre corpo bruto e evidência em staging"),
     "grpc-protobuf-microservices": ("Backend & APIs", "Comunicação inter-serviços de alta taxa de transferência com gRPC e Protocol Buffers"),
 
     # 3. Databases & Caching
@@ -166,12 +166,12 @@ def update_skills_registry_md(skills):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     
     md_lines = [
-        "# Registro Canônico de Skills Operacionais — AXION Enterprise",
+        "# Registro Canônico de Skills Operacionais — Workspace OS",
         "",
         f"> **Última Sincronização Automática**: {now}  ",
         "> **Padrão de Especificação**: Antigravity / Cursor / Claude Code / MCP Standard (`SKILL.md` com YAML Frontmatter)  ",
         "> **Local do Workspace**: `C:\\workspace\\.agents\\skills/`  ",
-        "> **Local Global do Sistema**: `C:\\Users\\AXION\\.gemini\\antigravity\\skills/`  ",
+        "> **Local Global do Sistema**: `C:\\Users\\<USER>\\.gemini\\antigravity\\skills/`  ",
         f"> **Total de Skills Ativas**: {len(skills)}  ",
         "",
         "---",
@@ -272,7 +272,7 @@ def mirror_to_global_skills(skills):
     print(f"[OK] Espelhadas {mirrored_count} skills globalmente em: {GLOBAL_SKILLS_DIR}")
 
 def main():
-    print("=== Sincronizador Canônico de Skills AXION ===")
+    print("=== Sincronizador Canônico de Skills Workspace OS ===")
     skills = scan_skills()
     print(f"[*] Encontradas {len(skills)} skills operacionais em {SKILLS_DIR}")
     

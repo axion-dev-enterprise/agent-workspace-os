@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Autonomous Tool Execution Engine on the PC — AXION Enterprise
+Autonomous Tool Execution Engine on the PC — Workspace OS
 Provides full autonomous access to Windows OS, PowerShell, workspace files,
 telemetry sentinels, backups, and task injection without external dependencies.
 """
@@ -780,7 +780,7 @@ def vercel_deploy(project_name: str, html_content: str = "", project_dir: str = 
     """Creates a project with HTML content and deploys it to Vercel, returning the live URL.
     
     Args:
-        project_name: Name of the project (e.g. 'alice-garden')
+        project_name: Name of the project (e.g. 'example-web-app')
         html_content: Full HTML content for index.html (if empty, uses existing dir)
         project_dir: Absolute path to project dir (if not provided, creates under C:\\workspace)
     """
@@ -1009,7 +1009,7 @@ TOOL_DEFINITIONS = {
         "parameters": {}
     },
     "run_ssl_sentinel": {
-        "description": "Audita os 16 certificados SSL e domínios da AXION",
+        "description": "Audita os 16 certificados SSL e domínios da Workspace OS",
         "parameters": {}
     },
     "run_backup": {
@@ -1033,13 +1033,13 @@ TOOL_DEFINITIONS = {
     "vercel_deploy": {
         "description": "Cria um projeto web com HTML e faz deploy no Vercel, retornando a URL pública. Use SEMPRE quando o usuário pedir para hospedar/publicar/deploiar um site.",
         "parameters": {
-            "project_name": "string (nome do projeto, ex: 'alice-garden')",
+            "project_name": "string (nome do projeto, ex: 'example-web-app')",
             "html_content": "string (conteúdo HTML completo do index.html — inclua TODO o HTML aqui)",
             "project_dir": "string opcional (caminho absoluto do projeto se já existir)"
         }
     },
     "get_content_intelligence": {
-        "description": "Retorna o último relatório do Content Intelligence Monitor com novidades de tecnologia, GitHub Trending, Hacker News e RSS do ecossistema AXION.",
+        "description": "Retorna o último relatório do Content Intelligence Monitor com novidades de tecnologia, GitHub Trending, Hacker News e RSS do ecossistema Workspace OS.",
         "parameters": {}
     },
     "get_social_intelligence": {
@@ -1114,7 +1114,7 @@ TOOL_DEFINITIONS = {
         }
     },
     "search_knowledge_base": {
-        "description": "Consulta a base de conhecimento canônica da AXION Enterprise sobre planos, preços (WhatsApp R$ 0 trial, R$ 97/mês, R$ 50 chip), verticais de desenvolvimento (sites, sistemas, agentes sob demanda), AXION Pay, infraestrutura e governança.",
+        "description": "Consulta a base de conhecimento canônica da Workspace OS sobre planos, preços (WhatsApp R$ 0 trial, R$ 97/mês, R$ 50 chip), verticais de desenvolvimento (sites, sistemas, agentes sob demanda), Payment Gateway, infraestrutura e governança.",
         "parameters": {
             "query": "string obrigatório (termo de pesquisa ou dúvida sobre produtos, serviços ou regras)",
             "limit": "int opcional (quantidade máxima de trechos, padrão 2)",
@@ -1130,7 +1130,7 @@ TOOL_DEFINITIONS = {
     "request_client_resource_approval": {
         "description": "Solicita aprovação direta ou código OTP/2FA via WhatsApp para o cliente do projeto informado, com cópia carbono para o CEO Executive Operator e registro de auditoria.",
         "parameters": {
-            "project_name": "string obrigatório (nome do projeto ou cliente, ex: 'SpaPharma Loja Virtual')",
+            "project_name": "string obrigatório (nome do projeto ou cliente, ex: 'ExampleStore Loja Virtual')",
             "client_phone": "string obrigatório (número de WhatsApp do cliente com DDI e DDD, ex: '5511999998888')",
             "resource_type": "string obrigatório (tipo de recurso, ex: 'OTP SMS', '2FA Authenticator', 'Aprovação de Deploy')",
             "reason": "string obrigatório (motivo detalhado da solicitação para o cliente)",
@@ -1704,7 +1704,7 @@ def fetch_url(url: str, max_chars: int = 15000) -> dict:
         req = urllib.request.Request(
             clean_url,
             headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 AXION-Agent/2.0",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 workspace-service/2.0",
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,text/plain,*/*;q=0.8"
             }
         )
@@ -1950,8 +1950,8 @@ def get_desktop_clis_status(force_fresh: bool = False) -> dict:
             "command": "codex",
             "installed": False,
             "version": None,
-            "binary_path": r"C:\Users\AXION\AppData\Local\OpenAI\Codex\bin\9691020b546a15b2\codex.exe",
-            "wrapper_path": r"C:\Users\AXION\AppData\Local\agy\bin\codex.cmd",
+            "binary_path": r"C:\Users\<USER>\AppData\Local\OpenAI\Codex\bin\9691020b546a15b2\codex.exe",
+            "wrapper_path": r"C:\Users\<USER>\AppData\Local\agy\bin\codex.cmd",
             "running_processes": 0,
             "ready": False
         },
@@ -1961,8 +1961,8 @@ def get_desktop_clis_status(force_fresh: bool = False) -> dict:
             "aliases": ["agy", "antigravity"],
             "installed": False,
             "version": None,
-            "binary_path": r"C:\Users\AXION\AppData\Local\agy\bin\agy.exe",
-            "wrapper_path": r"C:\Users\AXION\AppData\Local\agy\bin\antigravity.cmd",
+            "binary_path": r"C:\Users\<USER>\AppData\Local\agy\bin\agy.exe",
+            "wrapper_path": r"C:\Users\<USER>\AppData\Local\agy\bin\antigravity.cmd",
             "running_processes": 0,
             "ready": False
         },
@@ -1971,7 +1971,7 @@ def get_desktop_clis_status(force_fresh: bool = False) -> dict:
             "command": "opencode",
             "installed": False,
             "version": None,
-            "binary_path": r"C:\Users\AXION\AppData\Local\Microsoft\WinGet\Packages\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\node-v24.19.0-win-x64\opencode.cmd",
+            "binary_path": r"C:\Users\<USER>\AppData\Local\Microsoft\WinGet\Packages\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\node-v24.19.0-win-x64\opencode.cmd",
             "default_model": "opencode/mimo-v2.6-flash-free",
             "running_processes": 0,
             "ready": False
@@ -2020,7 +2020,7 @@ def get_desktop_clis_status(force_fresh: bool = False) -> dict:
         pass
 
     summary_lines = [
-        "🖥️ *[AXION Desktop CLIs] Inventário e Status Operacional*",
+        "🖥️ *[Workspace OS Desktop CLIs] Inventário e Status Operacional*",
         "━━━━━━━━━━━━━━━━━━━━━━",
         f"• *OpenAI Codex:* {'✅ ' + str(clis['codex']['version']) if clis['codex']['ready'] else '❌ Não detectado'} (Processos ativos: {clis['codex']['running_processes']})",
         f"• *Google Antigravity (`agy`):* {'✅ ' + str(clis['antigravity']['version']) if clis['antigravity']['ready'] else '❌ Não detectado'} (Processos ativos: {clis['antigravity']['running_processes']})",
@@ -2049,7 +2049,7 @@ def fetch_email_otp(recipient: str = "dev@example.com", timeout_seconds: int = 4
         import importlib.util
         from pathlib import Path
         otp_file = Path("c:/workspace/services/agent-email/otp_client.py")
-        spec = importlib.util.spec_from_file_location("axion_otp_client", otp_file)
+        spec = importlib.util.spec_from_file_location("workspace_otp_client", otp_file)
         otp_mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(otp_mod)
         res = otp_mod.get_latest_email_otp(recipient=recipient, timeout_seconds=timeout_seconds)

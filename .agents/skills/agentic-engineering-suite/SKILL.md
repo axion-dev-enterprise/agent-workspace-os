@@ -6,7 +6,7 @@ description: >-
 
 # Agentic Engineering Suite — Operational Skill
 
-Skill operacional canônica que consolida ferramentas modernas e padrões de engenharia de ponta para agentes autônomos no ecossistema AXION. Cobre cinco pilares fundamentais:
+Skill operacional canônica que consolida ferramentas modernas e padrões de engenharia de ponta para agentes autônomos no ecossistema Workspace OS. Cobre cinco pilares fundamentais:
 1. **Inteligência Geoespacial & Extração de Leads Locais**: Geocodificação OSM Nominatim resiliente, extração de POIs e enriquecimento social com zero custo em tokens LLM.
 2. **Otimização Extrema de Containers Docker**: Redução de ~90% em imagens através de Multi-Stage Builds, bases mínimas (`alpine`/`distroless`) e governança de `.dockerignore`.
 3. **Motion, Micro-Interações & Design Editorial**: Biblioteca de transições CSS puras (Transitions.dev/Godly) com curvas cúbicas refinadas, guarda de acessibilidade `prefers-reduced-motion` e zero CLS.
@@ -19,7 +19,7 @@ Skill operacional canônica que consolida ferramentas modernas e padrões de eng
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   AGENTIC ENGINEERING SUITE (AXION)                    │
+│                   AGENTIC ENGINEERING SUITE (Workspace OS)                    │
 ├───────────────────┬───────────────────┬────────────────────────────────┤
 │ 1. LEADS & GEO    │ 2. DOCKER SLIM    │ 3. MOTION & UI                 │
 │ • Nominatim OSM   │ • Multi-Stage     │ • Transitions.dev Recipes      │
@@ -71,7 +71,7 @@ python .agents/skills/agentic-engineering-suite/scripts/system_agent_preflight.p
 Analisa Dockerfiles em busca de causas de bloat (imagens base pesadas, ausência de multi-stage, falta de `.dockerignore`) e gera templates otimizados.
 ```bash
 # Auditar um Dockerfile existente
-python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py services/axion-flow/Dockerfile
+python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py services/workspace-service/Dockerfile
 
 # Gerar Dockerfile multi-stage otimizado e .dockerignore para Node.js
 python .agents/skills/agentic-engineering-suite/scripts/docker_slimmer.py --generate node ./apps/nova-app

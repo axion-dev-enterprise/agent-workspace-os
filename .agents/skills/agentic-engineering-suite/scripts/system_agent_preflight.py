@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 system_agent_preflight.py — Hardware, Runtimes and Agent Environment Preflight Auditor
-Part of agentic-engineering-suite skill — AXION Enterprise
+Part of agentic-engineering-suite skill — Workspace OS
 Zero external dependencies: Runs exclusively on Python 3 standard library.
 """
 
@@ -197,7 +197,7 @@ def main():
         return
 
     print("═════════════════════════════════════════════════════════════════════")
-    print("      AXION AGENTIC PREFLIGHT & HARDWARE CAPABILITY AUDITOR         ")
+    print("      Workspace OS AGENTIC PREFLIGHT & HARDWARE CAPABILITY AUDITOR         ")
     print("═════════════════════════════════════════════════════════════════════")
 
     # Hardware

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Canonical Skill Generator & Installer — AXION Enterprise
+Canonical Skill Generator & Installer — Workspace OS
 Installs 30 high-utility, production-grade skills into:
 1. Workspace: C:\\workspace\\.agents\\skills\\
-2. Global: C:\\Users\\AXION\\.gemini\\antigravity\\skills\\
+2. Global: C:\\Users\\<USER>\\.gemini\\antigravity\\skills\\
 """
 
 import os
@@ -34,7 +34,7 @@ from fastapi import FastAPI, Depends, HTTPException, status
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import Annotated
 
-app = FastAPI(title="AXION Microservice API", version="1.0.0")
+app = FastAPI(title="Workspace OS Microservice API", version="1.0.0")
 
 class UserCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -108,24 +108,24 @@ Skill operacional para APIs GraphQL declarativas, seguras contra problemas de N+
 """
     },
 
-    "axion-payments-engine": {
+    "workspace-service": {
         "domain": "Backend & APIs",
-        "scope": "Cobranças exclusivamente via AXION Pay: charges Pix, cartão, links, assinaturas recorrentes, chaves de merchant e webhook HMAC-SHA256",
-        "description": "Operational skill for billing exclusively through AXION Pay: charges, subscriptions, merchant API keys, HMAC-SHA256 webhook ingestion over raw body, entitlement state machine and staging verification. Direct gateways (Stripe/Woovi/OpenPix) are prohibited.",
-        "content": """# AXION Payments Engine Skill
+        "scope": "Cobranças exclusivamente via Payment Gateway: charges Pix, cartão, links, assinaturas recorrentes, chaves de merchant e webhook HMAC-SHA256",
+        "description": "Operational skill for billing exclusively through Payment Gateway: charges, subscriptions, merchant API keys, HMAC-SHA256 webhook ingestion over raw body, entitlement state machine and staging verification. Direct gateways (Stripe/Woovi/OpenPix) are prohibited.",
+        "content": """# Workspace OS Payments Engine Skill
 
-Skill operacional para cobrança, recorrência e notificação no ecossistema: **todo pagamento entra e sai pela AXION Pay**. Integrar Stripe, Woovi ou OpenPix diretamente é proibido (guarda no CI: `services/axion-flow/tests/no-direct-payment-integrations.test.js`).
+Skill operacional para cobrança, recorrência e notificação no ecossistema: **todo pagamento entra e sai pela Payment Gateway**. Integrar Stripe, Woovi ou OpenPix diretamente é proibido (guarda no CI: `services/workspace-service/tests/no-direct-payment-integrations.test.js`).
 
 ## 1. Regras de Ouro
 1. **Gateway único**: cobrança via `POST /v1/charges` (Pix, `value` em centavos) ou `POST /v1/subscriptions` (`amountCents`, `interval`, `trialDays`) com `Authorization: Bearer <chave de merchant>` e **`Idempotency-Key`** obrigatório em toda mutação (`409` = deduplicação, não erro a tratar como falha).
-2. **Webhook só com HMAC**: envelope `{id, event, timestamp, data}`, cabeçalho `X-Axion-Signature: t=<unix>,v1=<hex>` onde `hex = HMAC-SHA256(secret, "<unix>." + rawBody)` e `X-Axion-Event-Id` igual ao campo `id`. Validar janela de ±300s e HMAC **sobre o corpo bruto** antes de persistir; assinatura inválida → `401` RFC 7807, replay do mesmo `event_id` → `200`, evento novo → `202`.
-3. **Segredo no vault**: `whsec_...` e chaves (`axp_*`, `AXION_API_KEYS`) vivem em `vault/payments/<plataforma>/.env` — nunca em `.env` solto, log ou commit.
+2. **Webhook só com HMAC**: envelope `{id, event, timestamp, data}`, cabeçalho `X-workspace-service: t=<unix>,v1=<hex>` onde `hex = HMAC-SHA256(secret, "<unix>." + rawBody)` e `X-workspace-service` igual ao campo `id`. Validar janela de ±300s e HMAC **sobre o corpo bruto** antes de persistir; assinatura inválida → `401` RFC 7807, replay do mesmo `event_id` → `200`, evento novo → `202`.
+3. **Segredo no vault**: `whsec_...` e chaves (`axp_*`, `WORKSPACE_API_KEYS`) vivem em `vault/payments/<plataforma>/.env` — nunca em `.env` solto, log ou commit.
 
 ## 2. Validador de Webhook Canônico (Node.js)
 ```typescript
 import crypto from "node:crypto";
 
-export function verifyAxionPayWebhook(rawBody: Buffer, signatureHeader: string, eventId: string, secret: string) {
+export function verifyworkspacePayWebhook(rawBody: Buffer, signatureHeader: string, eventId: string, secret: string) {
   const match = /t=(\\d+),v1=([0-9a-f]{64})/.exec(signatureHeader ?? "");
   if (!match || !eventId) throw new Error("assinatura ou event id ausente");
   const [, ts, received] = match;
@@ -513,7 +513,7 @@ Skill operacional para ingestão de dados da web, navegação automatizada e par
         "description": "Operational skill for technical SEO optimization, Schema.org JSON-LD structured data, OpenGraph cards, canonical tags, and search engine indexing.",
         "content": """# Technical SEO & Structured Data Skill
 
-Skill operacional para posicionamento orgânico de ponta e indexação no Google para todas as landing pages e apps da AXION.
+Skill operacional para posicionamento orgânico de ponta e indexação no Google para todas as landing pages e apps da Workspace OS.
 
 ## 1. Itens Obrigatórios em Todas as Páginas
 1. **JSON-LD Schema**: Incluir esquema `Organization`, `WebSite`, `Product` ou `Article` no `<head>`.

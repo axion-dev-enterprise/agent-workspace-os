@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Desktop Agents Orchestrator Audit Tool -- AXION Enterprise
+Desktop Agents Orchestrator Audit Tool -- Workspace OS
 Standalone script enforcing Rule #25:
 - Validates semantic affinity scoring across Codex, Antigravity, and OpenCode
 - Tests quota ledger persistence and cooldown triggers
@@ -27,7 +27,7 @@ except ImportError:
 
 
 def run_orchestrator_audit():
-    print("=== AXION Desktop Agents Orchestrator Audit ===")
+    print("=== Workspace OS Desktop Agents Orchestrator Audit ===")
 
     # Reset test ledger to clean ready state
     ledger = desktop_orchestrator.load_quota_ledger()

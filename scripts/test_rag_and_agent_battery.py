@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Bateria de Testes Integral — RAG Canônico, Agente Autônomo e Serviços AXION
+Bateria de Testes Integral — RAG Canônico, Agente Autônomo e Serviços Workspace OS
 =============================================================================
 Testa:
 1. Acurácia e latência de recuperação do RAG SQLite FTS5 (meta < 5ms).
@@ -67,19 +67,19 @@ def run_suite_1_rag_benchmarks():
             "expected_kw": "97"
         },
         {
-            "query": "quanto custa o chip dedicado fornecido pela axion",
+            "query": "quanto custa o chip dedicado fornecido pela workspace",
             "vertical": "all",
             "expected_kw": "50"
         },
         {
             "query": "desenvolvimento de landing page e site sob demanda",
             "vertical": "commercial",
-            "expected_kw": "AXION Dev"
+            "expected_kw": "Workspace Operator"
         },
         {
-            "query": "como funciona o gateway axion pay e checkout transparente",
+            "query": "como funciona o gateway Payment Gateway e checkout transparente",
             "vertical": "all",
-            "expected_kw": "AXION Pay"
+            "expected_kw": "Payment Gateway"
         },
         {
             "query": "quem e o ceo e autoridade maxima da empresa",
@@ -153,7 +153,7 @@ def run_suite_2_intent_gate():
     ]
     factual_cases = [
         "quanto custa um site?", "qual o preço do whatsapp?",
-        "como funciona a axion pay?", "quem é o fundador?",
+        "como funciona a Payment Gateway?", "quem é o fundador?",
         "quais as portas abertas no servidor?"
     ]
 
@@ -325,7 +325,7 @@ def run_suite_7_rbac_security():
 # =====================================================================
 def main():
     print("*" * 65)
-    print("   AXION ENTERPRISE — BATERIA DE TESTES INTEGRADA DO ECOSSISTEMA")
+    print("   Workspace OS — BATERIA DE TESTES INTEGRADA DO ECOSSISTEMA")
     print(f"   Data/Hora: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     print("*" * 65)
 

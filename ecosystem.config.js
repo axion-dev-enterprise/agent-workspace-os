@@ -8,7 +8,7 @@ const extraPath = isWin ? winGitPath + (process.env.PATH || '') : (process.env.P
 module.exports = {
   apps: [
     {
-      name: 'axion-brain-server',
+      name: 'workspace-service',
       script: 'scripts/brain_server.py',
       cwd: rootDir,
       interpreter: pyInterpreter,
@@ -27,7 +27,7 @@ module.exports = {
       log_date_format: 'YYYY-MM-DD HH:mm:ss'
     },
     {
-      name: 'axion-telegram-bot',
+      name: 'workspace-service',
       script: 'scripts/telegram_assistant_bot.py',
       cwd: rootDir,
       interpreter: pyInterpreter,
@@ -46,7 +46,7 @@ module.exports = {
       log_date_format: 'YYYY-MM-DD HH:mm:ss'
     },
     {
-      name: 'axion-whatsapp-bridge',
+      name: 'workspace-service',
       script: 'server.js',
       cwd: path.join(rootDir, 'scripts/whatsapp_bridge'),
       interpreter: 'node',

@@ -8,7 +8,7 @@ description: >-
 
 # Anti-Slop UI & Human Craftsmanship Skill
 
-Skill operacional canônica da **AXION Enterprise** para imunização contra interfaces genéricas geradas por IA (*AI Slop*), garantindo que qualquer aplicação ou página criada no ecossistema atinja os mais altos padrões de design editorial, conversão comercial, acessibilidade e engenharia de software humano (nível *Godly.design*, *Linear*, *Stripe Press*, *Deck Gallery*).
+Skill operacional canônica da **Workspace OS** para imunização contra interfaces genéricas geradas por IA (*AI Slop*), garantindo que qualquer aplicação ou página criada no ecossistema atinja os mais altos padrões de design editorial, conversão comercial, acessibilidade e engenharia de software humano (nível *Godly.design*, *Linear*, *Stripe Press*, *Deck Gallery*).
 
 ---
 
@@ -41,9 +41,9 @@ Antes de gerar qualquer tag HTML ou classe CSS, o agente DEVE mentalmente inferi
 └─────────────────────┴───────────────────┴─────────────────────────────────────┘
 ```
 
-- **Padrão AXION para Landing Pages Institucionais/Educacionais:**  
+- **Padrão Workspace OS para Landing Pages Institucionais/Educacionais:**  
   `DESIGN_VARIANCE: 7` | `MOTION_INTENSITY: 4` | `VISUAL_DENSITY: 5`
-- **Padrão AXION para Dashboards B2B / Engenharia:**  
+- **Padrão Workspace OS para Dashboards B2B / Engenharia:**  
   `DESIGN_VARIANCE: 3` | `MOTION_INTENSITY: 2` | `VISUAL_DENSITY: 8`
 
 ---

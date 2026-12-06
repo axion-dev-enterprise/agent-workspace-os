@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AXION Telegram Bot — Thin Client Bridge
+Workspace OS Telegram Bot — Thin Client Bridge
 Role: Receive Telegram updates and forward them to Brain Server at BRAIN_URL.
 The Brain handles ALL AI, tools, tasks, watcher, and sends responses directly to Telegram.
 """
@@ -272,11 +272,11 @@ def _format_intel_digest() -> str:
     dt = last.get("run_at", "")[:19].replace("T", " ")
 
     res = [
-        f"📡 <b>AXION Content Intelligence Monitor</b>",
+        f"📡 <b>Workspace OS Content Intelligence Monitor</b>",
         f"<i>Último ciclo: {dt} UTC</i>\n━━━━━━━━━━━━━━━━━━━━━━",
         f"📊 Total analisado: <code>{total} items</code>",
         f"🆕 Novos detectados: <code>{new_items}</code>",
-        f"🎯 Hits técnicos AXION: <code>{hits}</code>\n",
+        f"🎯 Hits técnicos Workspace OS: <code>{hits}</code>\n",
         f"<b>Top Descobertas:</b>"
     ]
     for h in last.get("top_hits", [])[:5]:
@@ -294,7 +294,7 @@ def _format_vault_status() -> str:
     try:
         from scripts.vault_loader import VAULT_ROOT, mask_secret
         modules = sorted(VAULT_ROOT.glob("*/*/index.json"))
-        res = ["🔐 <b>AXION Secrets Vault — Auditoria</b>\n━━━━━━━━━━━━━━━━━━━━━━"]
+        res = ["🔐 <b>Workspace OS Secrets Vault — Auditoria</b>\n━━━━━━━━━━━━━━━━━━━━━━"]
         for mod in modules:
             data = json.loads(mod.read_text(encoding="utf-8"))
             cat = data.get("category", "")
@@ -319,11 +319,11 @@ def _format_social_status() -> str:
         data = json.loads(presence_file.read_text(encoding="utf-8"))
         sp = data.get("social_presence", {})
         res = [
-            "🌐 <b>Presença Digital do Agente AXION</b>\n━━━━━━━━━━━━━━━━━━━━━━",
+            "🌐 <b>Presença Digital do Agente Workspace OS</b>\n━━━━━━━━━━━━━━━━━━━━━━",
             f"🐦 <b>Twitter/X:</b> {sp.get('twitter_x', {}).get('status', 'ACTIVE')} (Syndication Bypass)",
             f"📸 <b>Instagram:</b> {sp.get('instagram', {}).get('status', 'ACTIVE')} ({sp.get('instagram', {}).get('account', '@devbarreto')})",
             f"💬 <b>WhatsApp:</b> {sp.get('whatsapp', {}).get('status', 'ACTIVE')} (Baileys Bridge)",
-            f"✈️ <b>Telegram:</b> @axion_assistant_bot (Online)",
+            f"✈️ <b>Telegram:</b> @workspace_assistant_bot (Online)",
             f"🐙 <b>GitHub:</b> 25 repositórios rastreados",
             "━━━━━━━━━━━━━━━━━━━━━━\n<i>Dica: /twitter, /instagram, /intel</i>"
         ]
@@ -424,7 +424,7 @@ def handle_message(msg: dict):
     if first_token == '/start':
         send_message(chat_id, (
             f'Olá, <b>{first_name}</b>! 👋\n\n'
-            'Sou o <b>Co-piloto Autônomo AXION</b>, motorizado pelo <b>Xiaomi Mimo</b>.\n\n'
+            'Sou o <b>Co-piloto Autônomo Workspace OS</b>, motorizado pelo <b>Xiaomi Mimo</b>.\n\n'
             '⚡ <b>Modo:</b> Arquitetura Brain/Bot separados\n'
             '🧠 <b>Brain API:</b> <code>http://127.0.0.1:8765</code>\n\n'
             'Envie qualquer instrução em texto livre ou digite <code>/help</code> para comandos rápidos!'
@@ -471,7 +471,7 @@ def handle_message(msg: dict):
             e_str = f"<code>{e_free} GB livres</code> (de {e_total} GB)" if e_exists else "Não montado"
 
             lines = [
-                '📊 <b>Telemetria do Sistema — AXION Enterprise</b>\n━━━━━━━━━━━━━━━━━━━━━━',
+                '📊 <b>Telemetria do Sistema — Workspace OS</b>\n━━━━━━━━━━━━━━━━━━━━━━',
                 f'🧠 <b>RAM:</b> <code>{ram_free} GB livres</code> de {ram_total} GB (<b>{ram_pct}%</b> em uso)',
                 f'💾 <b>Disco C:</b> <code>{c_free} GB livres</code> de {c_total} GB (<b>{c_pct}%</b> livre)',
                 f'🗄️ <b>Cofre E:</b> {e_str}',
@@ -658,7 +658,7 @@ def handle_message(msg: dict):
             notified = telem.get('recent_alerts', [])
             total = telem.get('total_monitored_finished', 0)
             lines = [
-                '🖥️ <b>Painel de Agentes Desktop — AXION Enterprise</b>\n━━━━━━━━━━━━━━━━━━━━━━',
+                '🖥️ <b>Painel de Agentes Desktop — Workspace OS</b>\n━━━━━━━━━━━━━━━━━━━━━━',
                 '• <b>Antigravity:</b> 🟢 Ativo (Sessões & Background Tasks)',
                 '• <b>Codex:</b> 🟢 Ativo (Workspaces & Active Tasks)',
                 '• <b>OpenCode:</b> 🟢 Ativo (Active Tasks)',
@@ -704,7 +704,7 @@ def handle_message(msg: dict):
         recent_resolved = [a for a in approvals if a.get('status') == 'approved'][-3:]
 
         lines = [
-            '🔒 <b>Central de Aprovações & OTPs — AXION</b>\n━━━━━━━━━━━━━━━━━━━━━━',
+            '🔒 <b>Central de Aprovações & OTPs — Workspace OS</b>\n━━━━━━━━━━━━━━━━━━━━━━',
             f'• <b>Aprovações Pendentes:</b> <code>{len(pendings)}</code>',
             f'• <b>Total Registrado:</b> <code>{len(approvals)}</code>',
             '━━━━━━━━━━━━━━━━━━━━━━'
@@ -739,7 +739,7 @@ def handle_message(msg: dict):
     # /help — help guide
     if first_token in ['/help', '/ajuda']:
         help_text = (
-            "<b>📖 GUIA DO CO-PILOTO AUTÔNOMO — AXION</b>\n"
+            "<b>📖 GUIA DO CO-PILOTO AUTÔNOMO — Workspace OS</b>\n"
             "━━━━━━━━━━━━━━━━━━━━━━\n"
             "<b>Pipeline de IA & Automação:</b>\n"
             "• <code>/pipeline</code> — Executa o ciclo autônomo completo de IA\n"
@@ -877,7 +877,7 @@ def sync_bot_commands():
 # ==========================================
 def run_bot_polling():
     log('=' * 50)
-    log('   AXION TELEGRAM BOT — THIN CLIENT ATIVO')
+    log('   Workspace OS TELEGRAM BOT — THIN CLIENT ATIVO')
     log(f'   Brain API: {BRAIN_URL}')
     log('   Modo: Apenas roteamento Telegram → Brain')
     log('=' * 50)

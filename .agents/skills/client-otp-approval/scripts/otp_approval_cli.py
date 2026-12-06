@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 otp_approval_cli.py — CLI Operacional de Aprovação de Recursos & OTP de Clientes
-Part of client-otp-approval skill — AXION Enterprise
+Part of client-otp-approval skill — Workspace OS
 Permite listar aprovações pendentes, consultar status e simular requisições.
 Zero external dependencies: Runs exclusively on Python 3 standard library.
 """
@@ -47,7 +47,7 @@ def check_single_approval(request_id: str) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLI de Aprovação e Gestão de OTP/Recursos de Clientes (AXION)")
+    parser = argparse.ArgumentParser(description="CLI de Aprovação e Gestão de OTP/Recursos de Clientes (Workspace OS)")
     parser.add_argument("--list", action="store_true", help="Lista todas as aprovações registradas")
     parser.add_argument("--status", choices=["pending", "approved", "rejected", "expired"], help="Filtra por status")
     parser.add_argument("--check-id", help="Consulta status de um request_id específico")
@@ -63,7 +63,7 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print("\n═════════════════════════════════════════════════════════════════════")
-        print("       AXION CLIENT OTP & RESOURCE APPROVAL — AUDITORIA              ")
+        print("       Workspace OS CLIENT OTP & RESOURCE APPROVAL — AUDITORIA              ")
         print("═════════════════════════════════════════════════════════════════════")
         if isinstance(result, list):
             print(f"Total de Registros: {len(result)}")

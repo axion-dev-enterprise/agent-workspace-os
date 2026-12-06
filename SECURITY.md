@@ -1,4 +1,4 @@
-# Política de Segurança — AXION Enterprise
+# Política de Segurança — Workspace OS
 
 A segurança do ecossistema de software e dos agentes autônomos é prioridade máxima.
 

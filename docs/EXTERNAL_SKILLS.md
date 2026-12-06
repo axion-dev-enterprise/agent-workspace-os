@@ -28,4 +28,4 @@ Before invoking `agent-browser`, define an isolated named session and restrict n
 
 ## Application package provenance
 
-- `apps/isabela-platform/apps/web` adds `qrcode.react@4.2.0` from the npm registry; package metadata reports the ISC license. It renders certificate verification QR codes locally as SVG and sends no certificate data to an external QR service.
+- `apps/example-platform/apps/web` adds `qrcode.react@4.2.0` from the npm registry; package metadata reports the ISC license. It renders certificate verification QR codes locally as SVG and sends no certificate data to an external QR service.

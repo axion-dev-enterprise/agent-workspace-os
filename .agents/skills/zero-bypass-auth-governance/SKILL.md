@@ -2,7 +2,7 @@
 name: zero-bypass-auth-governance
 description: >-
   Governança de segurança mandatória para autenticação e controle de acesso no
-  ecossistema AXION. Proíbe terminantemente rotas de bypass, botões de login direto
+  ecossistema Workspace OS. Proíbe terminantemente rotas de bypass, botões de login direto
   sem validação, emissão de tokens mockados ou atalhos em interfaces e APIs.
   Exige validação criptográfica (Google OAuth 2.0 / TOTP 2FA / hash seguro),
   conferência obrigatória em banco de dados (PostgreSQL dashboard_users e
@@ -11,7 +11,7 @@ description: >-
 
 # Zero-Bypass Auth Governance — Master Security Skill
 
-Esta skill rege **todos os agentes, desenvolvedores e deploys** atuando no ecossistema AXION para qualquer camada de autenticação, emissão de sessões, controle de acesso e autorização (RBAC).
+Esta skill rege **todos os agentes, desenvolvedores e deploys** atuando no ecossistema Workspace OS para qualquer camada de autenticação, emissão de sessões, controle de acesso e autorização (RBAC).
 
 ---
 
@@ -45,9 +45,9 @@ Todo agente que implementar, refatorar ou manter rotas de autenticação DEVE se
 
 | Componente | Responsabilidade | Implementação |
 | :--- | :--- | :--- |
-| **`axion-auth-center`** | Central única de SSO e emissão de sessões wildcard | Node.js na porta 4000 (`auth.example.com`), Nginx TLS 1.3 |
-| **`axion-postgres`** | Fonte de verdade de usuários, perfis e contas merchant | PostgreSQL 16 (`axion_pay`), tabelas `dashboard_users` e `merchant_accounts` |
-| **Cookies de Sessão** | Autenticação cross-subdomain | `axion_session` (HttpOnly, Secure, Lax, Domain: `.example.com`) e `axion_token` |
+| **`workspace-service`** | Central única de SSO e emissão de sessões wildcard | Node.js na porta 4000 (`auth.example.com`), Nginx TLS 1.3 |
+| **`workspace-service`** | Fonte de verdade de usuários, perfis e contas merchant | PostgreSQL 16 (`workspace_pay`), tabelas `dashboard_users` e `merchant_accounts` |
+| **Cookies de Sessão** | Autenticação cross-subdomain | `workspace_session` (HttpOnly, Secure, Lax, Domain: `.example.com`) e `workspace_token` |
 | **Apps Consumidores** | Consomem cookies ou Bearer JWT | `pay.example.com`, `flow.example.com`, `hub.example.com` |
 
 ---
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS merchant_accounts (
 ### Matriz de Papéis (RBAC)
 - **`ceo` / `master_admin`**: `Operator@example.com`, `developer@example.com`
 - **`admin`**: Administradores com autorização na organização
-- **`merchant`**: Donos de contas de faturamento e operação no AXION Pay (`manadiario@example.com`)
+- **`merchant`**: Donos de contas de faturamento e operação no Payment Gateway (`manadiario@example.com`)
 - **`user` / `client`**: Usuários comuns do ecossistema
 
 ---

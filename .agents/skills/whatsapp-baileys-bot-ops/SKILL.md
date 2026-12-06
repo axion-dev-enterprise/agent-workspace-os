@@ -3,12 +3,12 @@ name: whatsapp-baileys-bot-ops
 description: >-
   Operational skill for WhatsApp bot engineering, Baileys socket lifecycle management, multi-device
   authentication state persistence, QR and pairing code generation, connection error handling (401, 428, 515),
-  webhook dispatching, rate limit defense, and high-availability keeper processes across AXION nodes.
+  webhook dispatching, rate limit defense, and high-availability keeper processes across Workspace OS nodes.
 ---
 
-# WhatsApp Baileys Bot Ops Skill — AXION Enterprise
+# WhatsApp Baileys Bot Ops Skill — Workspace OS
 
-Guia canônico e operacional para sustentação, resiliência e desenvolvimento de robôs e conectores de mensageria WhatsApp via biblioteca **Baileys (Multi-Device API)** em infraestrutura de contêineres na **AXION Enterprise**.
+Guia canônico e operacional para sustentação, resiliência e desenvolvimento de robôs e conectores de mensageria WhatsApp via biblioteca **Baileys (Multi-Device API)** em infraestrutura de contêineres na **Workspace OS**.
 
 ---
 
@@ -47,7 +47,7 @@ async function startWhatsAppBot() {
     connectTimeoutMs: 60000,
     defaultQueryTimeoutMs: 60000,
     keepAliveIntervalMs: 10000,
-    browser: ['AXION Enterprise', 'Chrome', '124.0.0.0'],
+    browser: ['Workspace OS', 'Chrome', '124.0.0.0'],
   });
 
   // Salvar credenciais sempre que atualizadas

@@ -91,7 +91,7 @@ curl -X PUT "http://localhost:6333/collections/knowledge_base/index" \
   "limit": 10,
   "filter": {
     "must": [
-      { "key": "tenant_id", "match": { "value": "tenant_axion_01" } },
+      { "key": "tenant_id", "match": { "value": "tenant_workspace_01" } },
       { "key": "visibility", "match": { "value": "public" } }
     ]
   },

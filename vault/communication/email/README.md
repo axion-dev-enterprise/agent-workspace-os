@@ -10,4 +10,4 @@ Permitir que agentes recebam mensagens de tarefas e enviem relatórios/alertas v
 
 ## 3. Serviços que Consomem Este Módulo
 - `services/agent-email/agent_email_client.py`
-- Tarefa agendada `AXION-Agent-Email-Poll`
+- Tarefa agendada `workspace-service`

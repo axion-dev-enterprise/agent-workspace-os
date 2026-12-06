@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Automated Test Battery: Executive Notification Governance — AXION Enterprise
+Automated Test Battery: Executive Notification Governance — Workspace OS
 Validates:
 1. Exact RAM usage calculation (no more '0 GB de 11.96 GB').
 2. Top memory consuming processes identification.

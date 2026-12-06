@@ -1,5 +1,5 @@
 """
-AXION AI Intelligence Pipeline
+Workspace OS AI Intelligence Pipeline
 ================================
 Pipeline autônomo para:
 1. Descoberta e Scoring de Perfis Técnicos (OpenRouter + Heurísticas)

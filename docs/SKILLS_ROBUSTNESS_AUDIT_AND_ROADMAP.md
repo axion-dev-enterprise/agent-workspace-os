@@ -41,10 +41,10 @@ Skills criadas apenas para preencher tabela, com 1 parágrafo introdutório e 3 
 
 ### Patologia 4: O Bloqueio em Marca/Fornecedor (Vendor Lock Siloed)
 - `stripe-payments-engine`: Focada só na Stripe, ignorando Pix, Asaas e Mercado Pago.
-  **Resolvido**: substituída por `axion-payments-engine` — gateway canônico único
-  (AXION Pay) com cobranças Pix/cartão/assinaturas, webhook HMAC-SHA256 e CLI
+  **Resolvido**: substituída por `workspace-service` — gateway canônico único
+  (Payment Gateway) com cobranças Pix/cartão/assinaturas, webhook HMAC-SHA256 e CLI
   próprio; providers diretos passaram a ser proibidos pela regra do operador e
-  reprovados no Quality Gate (`services/axion-flow/tests/no-direct-payment-integrations.test.js`).
+  reprovados no Quality Gate (`services/workspace-service/tests/no-direct-payment-integrations.test.js`).
 - `elevenlabs-tts-voiceover` (10 linhas) e `whisper-stt-neural-voice` (10 linhas): TTS e STT fatiados em 2 marcas comerciais de 10 linhas cada.
 - `whatsapp-baileys-bot-ops` e `telegram-bot-ops`: Separados por lib/plataforma em vez de uma arquitetura unificada de mensageria para agentes.
 
@@ -182,7 +182,7 @@ A recém-criada [`paranoid-bug-hunter`](file:///c:/workspace/.agents/skills/para
 7. **Receitas de Testes de Reprodução (`references/`):** Códigos prontos para testes de estresse, concorrência e simulação.
 8. **Checklist Pré-Mortem Mandatório:** Critérios de verificação antes de concluir a tarefa.
 
-Seguindo esse padrão ouro, o ecossistema AXION deixará de ter dezenas de stubs superficiais e passará a ter uma **suíte de ferramentas e manuais de engenharia de nível cirúrgico**.
+Seguindo esse padrão ouro, o ecossistema Workspace OS deixará de ter dezenas de stubs superficiais e passará a ter uma **suíte de ferramentas e manuais de engenharia de nível cirúrgico**.
 
 ---
 

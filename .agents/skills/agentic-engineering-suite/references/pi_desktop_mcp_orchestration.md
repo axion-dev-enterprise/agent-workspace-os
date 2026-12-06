@@ -23,7 +23,7 @@ O ambiente estrutura o trabalho do desenvolvedor em três ritmos complementares:
 
 2. **Modo Plan (Revisão Pre-Mortem & Blast Radius)**:
    - Mandatório para alterações arquiteturais e migrações críticas.
-   - Bloqueia mutações destrutivas até que o usuário aprove a lista detalhada de arquivos impactados e a estratégia de rollback (alinhado à Regra #9B do AXION).
+   - Bloqueia mutações destrutivas até que o usuário aprove a lista detalhada de arquivos impactados e a estratégia de rollback (alinhado à Regra #9B do Workspace OS).
 
 3. **Modo Goal (Bloqueio de Resultados de Longo Prazo)**:
    - Utilizado para sprints autônomas ou tarefas multi-etapas que demandam persistência de contexto através de múltiplas horas ou reinicializações do sistema.

@@ -15,7 +15,7 @@ import urllib.error
 from pathlib import Path
 
 # Protege contra disparos acidentais ao CEO durante os testes
-os.environ["AXION_TEST_MODE"] = "1"
+os.environ["WORKSPACE_TEST_MODE"] = "1"
 os.environ["CI"] = "1"
 
 SCRIPTS_DIR = Path(r"C:\workspace\scripts")

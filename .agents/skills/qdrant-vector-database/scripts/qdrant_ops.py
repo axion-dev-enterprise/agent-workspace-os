@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Qdrant Vector Database Diagnostics & Collection Manager -- AXION Enterprise
+Qdrant Vector Database Diagnostics & Collection Manager -- Workspace OS
 Pure Python 3 standard library utility for Qdrant REST API (default port 6333).
 Zero external dependencies (no qdrant-client required).
 

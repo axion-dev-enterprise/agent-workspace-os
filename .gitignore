@@ -54,23 +54,23 @@ desktop.ini
 .env*
 memory/
 memory_dev/
-apps/axion-pay/
-apps/axion-client-apps/
-apps/isabela-platform/
-apps/spapharma-tracking-app/
-services/axion-flow/
-services/axion-auth-center-core/
-services/spapharma-oauth-bridge/
+apps/workspace-service/
+apps/workspace-service/
+apps/example-platform/
+apps/example-tracking-app/
+services/workspace-service/
+services/workspace-service/
+services/example-oauth-bridge/
 services/agent-email/otp_client.py
-services/pilates*
-!services/pilates-geography-worker/
-!services/pilates-geography-worker/**
+services/example-worker*
+!services/example-geo-worker/
+!services/example-geo-worker/**
 docs/ISABELA_*
 docs/PARANOID_BUG_AUDIT.md
 references/
 reports/
-vault/ai/isabela-clients/
-vault/cloud/isabela-clients/
+vault/ai/example-clients/
+vault/cloud/example-clients/
 vault/cloud/spaceship-vps/
 vault/payments/
 vault/security/
@@ -98,19 +98,19 @@ scripts/list_flow_routes.py
 
 # Client application sources are operational-only; export_whitelabel_release.py
 # and validate_whitelabel.py explicitly purge these paths from the public release.
-!apps/isabela-platform/
-!apps/isabela-platform/**
-apps/isabela-platform/**/node_modules/
-apps/isabela-platform/**/dist/
-apps/isabela-platform/**/.wrangler/
-apps/isabela-platform/**/temp/
-apps/isabela-platform/**/.env*
-apps/isabela-platform/**/*.log
+!apps/example-platform/
+!apps/example-platform/**
+apps/example-platform/**/node_modules/
+apps/example-platform/**/dist/
+apps/example-platform/**/.wrangler/
+apps/example-platform/**/temp/
+apps/example-platform/**/.env*
+apps/example-platform/**/*.log
 
-# Keep non-secret Isabela payment schema/docs in the private operational branch.
+# Keep non-secret ExampleClient payment schema/docs in the private operational branch.
 !vault/payments/
-!vault/payments/isabela-staging/
-!vault/payments/isabela-staging/index.json
-!vault/payments/isabela-staging/README.md
-vault/payments/isabela-staging/.env
+!vault/payments/ExampleClient-staging/
+!vault/payments/ExampleClient-staging/index.json
+!vault/payments/ExampleClient-staging/README.md
+vault/payments/ExampleClient-staging/.env
 

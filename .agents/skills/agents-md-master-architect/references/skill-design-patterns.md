@@ -1,6 +1,6 @@
 # Padrões de Design para Construção de Skills Operacionais
 
-> **Guia de Engenharia para Agentes Autônomos — AXION Enterprise**  
+> **Guia de Engenharia para Agentes Autônomos — Workspace OS**  
 
 Este guia detalha como projetar skills que maximizam a precisão do agente, reduzem alucinações e economizam tokens.
 

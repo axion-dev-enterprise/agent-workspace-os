@@ -1,7 +1,7 @@
 """
-AXION Twitter/X Monitor
+Workspace OS Twitter/X Monitor
 ========================
-Monitor de conteúdo do Twitter/X para o ecossistema AXION.
+Monitor de conteúdo do Twitter/X para o ecossistema Workspace OS.
 
 ESTADO ATUAL DO ECOSSISTEMA (2026):
   - Nitter (mirrors open-source) requer login autenticado desde 2024 → instâncias públicas não funcionam
@@ -20,7 +20,7 @@ MODOS DISPONÍVEIS:
 COMO ATIVAR (Twitter API v2 Free):
   1. Acesse: https://developer.x.com/en/portal/dashboard
   2. Sign in com sua conta Twitter/X
-  3. Clique "Create Project" → nomeie (ex: "AXION Monitor")
+  3. Clique "Create Project" → nomeie (ex: "Workspace OS Monitor")
   4. Clique "Add App" → copie o Bearer Token
   5. Adicione ao c:\\workspace\\.env:
        X_BEARER_TOKEN=AAAAAAAAAAAAAAAAAAAAAxxxxx...
@@ -40,7 +40,7 @@ WORKSPACE_ROOT = Path("c:/workspace")
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 
-# Carregar segredos centralizados do AXION Vault
+# Carregar segredos centralizados do Workspace OS Vault
 try:
     from scripts.vault_loader import load_vault
     load_vault()
@@ -78,7 +78,7 @@ TWITTER_QUERIES = [
     "mcp model context protocol -is:retweet",
 ]
 
-AXION_KEYWORDS = [
+WORKSPACE_KEYWORDS = [
     "cloudflare", "workers", "nextjs", "fastapi", "docker",
     "kubernetes", "tailscale", "agent", "agents", "llm", "rag", "vector",
     "gemini", "langchain", "langgraph", "openai", "claude", "anthropic",
@@ -116,7 +116,7 @@ def save_cache(seen: set):
 
 def scan_keywords(text: str) -> list[str]:
     t = text.lower()
-    return [kw for kw in AXION_KEYWORDS if kw in t]
+    return [kw for kw in WORKSPACE_KEYWORDS if kw in t]
 
 
 # ══════════════════════════════════════════════════════════════════════════════

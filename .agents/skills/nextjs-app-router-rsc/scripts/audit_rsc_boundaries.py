@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Next.js RSC Boundary & Security Auditor -- AXION Enterprise
+Next.js RSC Boundary & Security Auditor -- Workspace OS
 Scans Next.js App Router source trees for:
 1. Unnecessary 'use client' directives on components without hooks or browser events (bundle bloat).
 2. Dangerous server-only/database imports inside client components (secret leaks).

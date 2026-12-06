@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Deterministic Intent Router & Fast Response Engine — AXION Enterprise
+Deterministic Intent Router & Fast Response Engine — Workspace OS
 Catches common user and lead intents (demo, pricing, support, services)
 returning instant, high-quality pre-formatted responses with quick action buttons.
 Zero LLM latency (< 2ms) and 100% immune to file crawling hallucinations.
@@ -42,13 +42,13 @@ _INTENT_RESPONSES = {
     },
     "pricing": {
         "text": (
-            "💰 *Condição Especial de Lançamento — AXION Autoatendimento IA*\n\n"
+            "💰 *Condição Especial de Lançamento — Workspace OS Autoatendimento IA*\n\n"
             "Liberamos o ecossistema completo com **30 DIAS 100% GRATUITOS** para você testar no seu negócio!\n\n"
             "🟢 *Opção 1 — Com seu Próprio WhatsApp:*\n"
             "• **R$ 0,00 nos primeiros 30 dias** (100% Free)\n"
             "• Conexão instantânea via QR Code\n"
             "• **Zero taxas da Meta:** Não precisa de API oficial nem paga por conversa\n\n"
-            "🔵 *Opção 2 — Com Número Dedicado AXION:*\n"
+            "🔵 *Opção 2 — Com Número Dedicado Workspace OS:*\n"
             "• **Apenas R$ 50,00 / mês** (custo exclusivo da linha/chip virtual)\n"
             "• Número novo e exclusivo pronto para uso imediato\n\n"
             "🎯 *Bônus Especial de Tráfego Pago:*\n"
@@ -101,7 +101,7 @@ _INTENT_PATTERNS = [
     # Suporte / Ajuda
     ("support", re.compile(r'\b(lead_support|suporte|ajuda|socorro|problema|bug|fora do ar|offline)\b', re.IGNORECASE)),
     # Serviços / O que faz
-    ("services", re.compile(r'\b(lead_services|servico|servicos|solucao|solucoes|o que voces fazem|o que a axion faz|portfolio|tecnologias)\b', re.IGNORECASE)),
+    ("services", re.compile(r'\b(lead_services|servico|servicos|solucao|solucoes|o que voces fazem|o que a workspace faz|portfolio|tecnologias)\b', re.IGNORECASE)),
 ]
 
 def match_fast_intent(raw_text: str) -> Optional[Tuple[str, str, List[Dict[str, Any]]]]:
@@ -138,7 +138,7 @@ if __name__ == "__main__":
         "Gostaria de agendar uma reunião",
         "Quanto custa o plano?",
         "Qual o suporte técnico de vocês?",
-        "O que a AXION faz?",
+        "O que a Workspace OS faz?",
         "Quero ver os backups do host"
     ]
     for tc in test_cases:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Dynamic Keyboard Generator and Callback Registry — AXION Enterprise
+Dynamic Keyboard Generator and Callback Registry — Workspace OS
 Parses AI-suggested buttons from LLM responses, ensures Telegram 64-byte callback_data safety,
 provides zero-expiration direct tokens, persistent disk storage across restarts, and instant visual feedback.
 """

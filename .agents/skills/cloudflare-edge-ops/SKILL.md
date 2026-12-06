@@ -9,13 +9,13 @@ description: >-
 
 # Cloudflare Edge Ops Skill
 
-Skill operacional para gerenciamento, automação e deploy de microserviços, workers, páginas e bancos de dados edge no ecossistema Cloudflare da **AXION Enterprise**.
+Skill operacional para gerenciamento, automação e deploy de microserviços, workers, páginas e bancos de dados edge no ecossistema Cloudflare da **Workspace OS**.
 
 ---
 
 ## 1. Identificadores & Ambiente
 
-- **Conta Cloudflare**: `AXION`
+- **Conta Cloudflare**: `Workspace OS`
 - **Account ID**: `your_cloudflare_account_id`
 - **Zona DNS Primária**: `example.com` (Zone ID: `73c333a9254c46fbe8522616f735d4fa`)
 - **CLI Principal**: `wrangler` (Node.js LTS v24.19.0)
@@ -78,22 +78,22 @@ wrangler pages deployment list --project-name=<project-name>
 
 ## 3. Padrão Canônico `wrangler.toml`
 
-Todo novo Worker do ecossistema AXION deve seguir o padrão determinístico:
+Todo novo Worker do ecossistema Workspace OS deve seguir o padrão determinístico:
 
 ```toml
-name = "axion-service-name"
+name = "workspace-service"
 main = "src/index.ts"
 compatibility_date = "2026-09-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "production"
-AXION_API_GATEWAY = "https://api.example.com"
+WORKSPACE_API_GATEWAY = "https://api.example.com"
 
 # Exemplo de binding D1
 [[d1_databases]]
 binding = "DB"
-database_name = "axion-core-db"
+database_name = "workspace-service"
 database_id = "<DATABASE_ID>"
 
 # Exemplo de binding KV

@@ -6,16 +6,16 @@ description: >-
   inspecting, managing aliases, or troubleshooting applications under team your-team-slug.
 ---
 
-# Vercel Deployment Ops Skill — AXION Enterprise
+# Vercel Deployment Ops Skill — Workspace OS
 
-Guia canônico e operacional para orquestração de projetos, deploys em produção, gestão de domínios, aliases e resolução de incidentes no ecossistema **Vercel** da **AXION Enterprise** (Team Scope: `your-team-slug`).
+Guia canônico e operacional para orquestração de projetos, deploys em produção, gestão de domínios, aliases e resolução de incidentes no ecossistema **Vercel** da **Workspace OS** (Team Scope: `your-team-slug`).
 
 ---
 
 ## 1. Contexto & Escopo Corporativo
 
 - **Equipe / Team Scope**: `your-team-slug`
-- **Conta Primária**: `axionenterprise777-1846` (`AXION DEV`)
+- **Conta Primária**: `workspaceenterprise777-1846` (`Workspace Operator`)
 - **CLI Instalada**: `vercel` v59.26.0 (Node.js LTS v24.19.0)
 - **Topologia de Produção**: 11 projetos ativos (Next.js 15, Vite/React, Tailwind SPAs e APIs serverless)
 

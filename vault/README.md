@@ -1,8 +1,8 @@
-# AXION Enterprise Secrets Vault 🔐
+# Workspace OS Secrets Vault 🔐
 
 ## 1. Visão Geral e Arquitetura
 
-O **AXION Vault** substitui o uso caótico de um único arquivo `.env` na raiz do projeto por uma arquitetura hierárquica, categorizada e auditável.
+O **Workspace OS Vault** substitui o uso caótico de um único arquivo `.env` na raiz do projeto por uma arquitetura hierárquica, categorizada e auditável.
 
 Cada plataforma ou subsistema possui seu próprio diretório isolado contendo três arquivos canônicos:
 - `.env` — Valores reais dos segredos e chaves de API (estritamente ignorados pelo Git via `.gitignore`).
@@ -27,8 +27,8 @@ vault/
 │   └── whatsapp/                  # .env, index.json, README.md
 │
 ├── ai/                            # Inteligência Artificial & LLMs
-│   ├── llm-providers/             # Providers AXION gerais e Flow
-│   └── isabela-clients/           # OpenRouter exclusivo para workloads de clientes
+│   ├── llm-providers/             # Providers Workspace OS gerais e Flow
+│   └── example-clients/           # OpenRouter exclusivo para workloads de clientes
 │
 ├── cloud/                         # Provedores de Nuvem & Serverless
 │   ├── cloudflare/                # API Tokens, Account ID, Workers, D1, R2
@@ -41,18 +41,18 @@ vault/
 │   ├── proton/                    # Proton VPN & Drive
 │   ├── tailscale/                 # Tailnet Auth Keys
 │   ├── auth-center-core/          # Auth Center JWT e papel DB least-privilege
-│   └── juliana-legacy-vps/        # Credencial recebida; validar chave SSH do host antes de usar
+│   └── legacy-vps-node/        # Credencial recebida; validar chave SSH do host antes de usar
 │
 └── payments/                      # Pagamentos & Credenciais de Teste
-    ├── axion-staging/             # API key de teste Pay e segredo HMAC do webhook Flow
-    └── isabela-staging/           # Credenciais MP/Stripe exclusivamente sandbox do pivô Isabela
+    ├── workspace-service/             # API key de teste Pay e segredo HMAC do webhook Flow
+    └── ExampleClient-staging/           # Credenciais MP/Stripe exclusivamente sandbox do pivô ExampleClient
 ```
 
 ---
 
 ## 3. Carregamento Automático em Tempo de Execução
 
-Todos os agentes, scripts e daemons do ecossistema AXION utilizam o carregador unificado:
+Todos os agentes, scripts e daemons do ecossistema Workspace OS utilizam o carregador unificado:
 
 ```python
 from scripts.vault_loader import load_vault
@@ -72,5 +72,5 @@ python scripts/vault_loader.py audit
 O comando exibe cada chave somente com o status (`CONFIGURADO` ou `PENDENTE`).
 Não imprime prefixos, sufixos, comprimentos ou qualquer fragmento do segredo.
 
-- `cloud/isabela-clients`: dedicated Isabela PostgreSQL owner/runtime; credentials only in platform .env.
+- `cloud/example-clients`: dedicated ExampleClient PostgreSQL owner/runtime; credentials only in platform .env.
 - `security/auth-center-core`: Auth Center runtime key and least-privilege database URL; only in its categorized `.env`.

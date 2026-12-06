@@ -6,7 +6,7 @@ description: >-
 
 # AGENTS.md Master Architect & Skill Craftsman
 
-Skill mestra (*Master Meta-Skill*) canônica para governança de agentes, arquitetura de contexto e fabricação de novas skills operacionais no ecossistema AXION. Implementa a especificação oficial aberta **[AGENTS.md](https://agents.md)** mantida pela **Agentic AI Foundation (Linux Foundation)** e adotada por mais de 60.000 repositórios no mundo (OpenAI Codex, Jules/Google, Gemini CLI, Cursor, Windsurf, Aider, Devin).
+Skill mestra (*Master Meta-Skill*) canônica para governança de agentes, arquitetura de contexto e fabricação de novas skills operacionais no ecossistema Workspace OS. Implementa a especificação oficial aberta **[AGENTS.md](https://agents.md)** mantida pela **Agentic AI Foundation (Linux Foundation)** e adotada por mais de 60.000 repositórios no mundo (OpenAI Codex, Jules/Google, Gemini CLI, Cursor, Windsurf, Aider, Devin).
 
 ---
 

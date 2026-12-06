@@ -19,7 +19,7 @@ print("             RELATÓRIO DE ANÁLISE PROFUNDA DE LOGS E TELEMETRIA")
 print("=" * 80)
 
 # 1. PM2 LOGS: BRAIN SERVER
-print("\n--- [1] PM2: axion-brain-server ---")
+print("\n--- [1] PM2: workspace-service ---")
 brain_out = WORKSPACE / "memory" / "brain" / "pm2_logs" / "out.log"
 brain_err = WORKSPACE / "memory" / "brain" / "pm2_logs" / "error.log"
 
@@ -41,7 +41,7 @@ if brain_err.exists():
         print("  ERR>", l)
 
 # 2. PM2 LOGS: TELEGRAM BOT
-print("\n--- [2] PM2: axion-telegram-bot ---")
+print("\n--- [2] PM2: workspace-service ---")
 tg_out = WORKSPACE / "memory" / "telegram" / "pm2_logs" / "out.log"
 tg_err = WORKSPACE / "memory" / "telegram" / "pm2_logs" / "error.log"
 
@@ -59,7 +59,7 @@ if tg_err.exists():
         print("  ERR>", l)
 
 # 3. PM2 LOGS: WHATSAPP BRIDGE
-print("\n--- [3] PM2: axion-whatsapp-bridge ---")
+print("\n--- [3] PM2: workspace-service ---")
 wa_out = WORKSPACE / "scripts" / "whatsapp_bridge" / "memory" / "whatsapp" / "pm2_logs" / "out.log"
 wa_err = WORKSPACE / "scripts" / "whatsapp_bridge" / "memory" / "whatsapp" / "pm2_logs" / "error.log"
 

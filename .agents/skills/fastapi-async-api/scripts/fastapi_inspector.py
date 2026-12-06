@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-FastAPI Route & Event Loop Blocking Auditor -- AXION Enterprise
+FastAPI Route & Event Loop Blocking Auditor -- Workspace OS
 Scans FastAPI source files for:
 1. Event loop blocking traps: Synchronous blocking calls (time.sleep, requests.get, subprocess.run) inside 'async def'.
 2. Missing response_model or status_code on route decorators.
