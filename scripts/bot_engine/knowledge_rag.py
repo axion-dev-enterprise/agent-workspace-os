@@ -18,7 +18,7 @@ import unicodedata
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_DIR = WORKSPACE_ROOT / "docs" / "knowledge"
 
 # Mapeamento de categorias de documentos

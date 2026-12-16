@@ -18,4 +18,4 @@ Agent Workspace OS can coordinate local tools and optional connectors. It does n
 
 v2.0.0 is a governance release. It does not harden the existing setup server or connector runtime. Keep those services on a trusted local machine and do not expose them to an untrusted network until a runtime hardening release has implemented and validated the controls in `AGENTS.md` and `DIRECTIVES.md`.
 
-For contributor requirements, read [AGENTS.md](AGENTS.md), [DIRECTIVES.md](DIRECTIVES.md), and [docs/REPOSITORY_PREFLIGHT.md](docs/REPOSITORY_PREFLIGHT.md).
+For contributor requirements, read [AGENTS.md](../AGENTS.md), [DIRECTIVES.md](../DIRECTIVES.md), and [docs/REPOSITORY_PREFLIGHT.md](REPOSITORY_PREFLIGHT.md).

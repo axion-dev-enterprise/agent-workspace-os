@@ -12,24 +12,19 @@ Skill operacional para gerenciamento de rede mesh privada, nós computacionais r
 
 ---
 
-## 1. Topologia da Tailnet (`your-tailnet.ts.net`)
+## 1. Topologia da Tailnet (template)
 
-- **Conta / Administrador**: `Operator@example.com`
-- **Domínio MagicDNS**: `your-tailnet.ts.net`
-- **Nó Local**: `desktop-1t1e46h` (`100.64.0.1` - Windows 10)
-- **DERP Primário**: São Paulo (11.9ms latency)
+> Preencha com a SUA tailnet. Nunca commite hostname, IP público ou IP de tailnet reais num repositório público.
 
-### 1.1 Tabela de Nós Conectados
-| Hostname | IP Tailscale | IP Público / Origem | OS | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **`poseidon`** (`desktop-1t1e46h`) | `100.64.0.1` | Localhost | Windows | 🟢 Online (Self) |
-| **`vps-node-01-core`** | `100.64.0.1` | `209.74.71.36` | Linux (Debian 13) | 🟢 Online (166ms direct) |
-| **`vps-node-01-clients`** | `100.64.0.1` | `209.74.86.49` | Linux (Debian 13) | 🟢 Online (167ms direct) |
-| **`vps-node-01-104-207-90-167`** | `100.64.0.1` | `203.0.113.10` | Linux | 🟢 Online (212ms) |
-| **`debian-2vcpu-amd-4gb-us-6tb9d`** | `100.64.0.1` | `203.0.113.10` | Linux | 🟢 Online (171ms) |
-| **`legacy-vps-node`** | `100.64.0.1` | `203.0.113.20` | Linux | 🟢 Online (7ms) |
-| **`ExampleDesktop-ai-studio-vps`** | `100.64.0.1` | - | Linux | 🔴 Offline |
-| **`ExampleDesktop-black-vps`** | `100.64.0.1` | - | Linux | 🔴 Offline |
+- **Conta / Administrador**: `voce@example.com`
+- **Domínio MagicDNS**: `sua-tailnet.ts.net`
+- **Nó Local**: `<seu-host>` (`100.x.x.x`)
+
+### 1.1 Tabela de Nós (exemplo)
+| Hostname | IP Tailscale | OS | Status |
+| :--- | :--- | :--- | :--- |
+| **`<seu-host>`** | `100.x.x.x` | Windows/Linux | Online |
+| **`<seu-vps>`** | `100.x.x.x` | Linux | Online |
 
 ---
 
@@ -41,7 +36,7 @@ Skill operacional para gerenciamento de rede mesh privada, nós computacionais r
 tailscale status
 
 # Testar conectividade direta WireGuard com um nó
-tailscale ping vps-node-01-104-207-90-167
+tailscale ping <seu-vps>
 tailscale ping legacy-vps-node
 
 # Verificar latência dos servidores DERP e roteamento UDP
@@ -52,7 +47,7 @@ tailscale netcheck
 Conectar a qualquer nó Linux sem necessidade de gerenciar ou expor portas SSH na internet aberta:
 ```powershell
 # Conectar diretamente ao VPS da Workspace OS
-tailscale ssh root@vps-node-01-104-207-90-167
+tailscale ssh root@<seu-vps>
 # Ou pelo IP Tailscale
 tailscale ssh root@100.64.0.1
 ```
@@ -61,7 +56,7 @@ tailscale ssh root@100.64.0.1
 Transferir arquivos diretamente e criptografados entre máquinas da tailnet:
 ```powershell
 # Enviar arquivo para o VPS
-tailscale file cp ./build.tar.gz vps-node-01-104-207-90-167:
+tailscale file cp ./build.tar.gz <seu-vps>:
 
 # Receber arquivos enviados no Windows
 tailscale file get .

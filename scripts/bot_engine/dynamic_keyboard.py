@@ -13,7 +13,7 @@ import re
 import uuid
 from pathlib import Path
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_FILE = WORKSPACE_ROOT / "memory" / "telegram" / "callbacks_registry.json"
 LEGACY_REGISTRY_FILE = WORKSPACE_ROOT / "workspace" / "memory" / "callbacks_registry.json"
 

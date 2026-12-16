@@ -9,7 +9,7 @@ import time
 import threading
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("C:/workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE_ROOT / "scripts"))
 
 from bot_engine import message_store
@@ -45,7 +45,7 @@ def test_etapa_2_expurgo_heuristicas():
     calls = parse_all_tool_calls(didactic)
     assert len(calls) == 0, f"Tutorial em markdown gerou tool_calls: {calls}"
 
-    raw_script = "get-content C:/workspace/package.json\npm2 restart all\n"
+    raw_script = "get-content <workspace>/package.json\npm2 restart all\n"
     calls_raw = parse_all_tool_calls(raw_script)
     assert len(calls_raw) == 0, f"Script cru gerou tool_calls: {calls_raw}"
 

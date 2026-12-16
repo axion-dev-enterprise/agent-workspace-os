@@ -15,7 +15,7 @@ import json
 import datetime
 from pathlib import Path
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = WORKSPACE_ROOT / ".agents" / "skills"
 GLOBAL_SKILLS_DIR = Path(os.path.expanduser(r"~\.gemini\antigravity\skills"))
 AGENTS_MD_PATH = WORKSPACE_ROOT / "AGENTS.md"
@@ -183,7 +183,7 @@ def update_skills_registry_md(skills):
     ]
     
     for s in skills:
-        md_lines.append(f"| **`{s['name']}`** | {s['domain']} | {s['scope']} | [`{s['name']}/SKILL.md`](file:///C:/workspace/{s['rel_path']}) |")
+        md_lines.append(f"| **`{s['name']}`** | {s['domain']} | {s['scope']} | [`{s['name']}/SKILL.md`]({s['rel_path']}) |")
         
     md_lines.extend([
         "",
@@ -193,7 +193,7 @@ def update_skills_registry_md(skills):
         "",
         "1. **Descoberta Automática (Progressive Disclosure)**: O Antigravity lê a descrição no YAML frontmatter de cada `SKILL.md`. Quando uma instrução necessita de regras especializadas de um desses domínios, o agente carrega o conteúdo completo sob demanda.",
         "2. **Invocação Mandatória por Escopo**: Conforme a **Regra #13 do AGENTS.md**, o agente é obrigado a aplicar a skill correspondente antes de redigir código ou executar comandos na respectiva tecnologia.",
-        "3. **Protocolo de Aprendizado Ativo**: Conforme a **Regra #14 do AGENTS.md**, caso o agente se depare com uma tecnologia não coberta, deve consultar as fontes em [`docs/SKILL_SOURCES_GUIDE.md`](file:///C:/workspace/docs/SKILL_SOURCES_GUIDE.md), criar a skill e rodar este sincronizador.",
+        "3. **Protocolo de Aprendizado Ativo**: Conforme a **Regra #14 do AGENTS.md**, caso o agente se depare com uma tecnologia não coberta, deve consultar as fontes em [`docs/SKILL_SOURCES_GUIDE.md`](docs/SKILL_SOURCES_GUIDE.md), criar a skill e rodar este sincronizador.",
         "",
         "---",
         "",
@@ -223,7 +223,7 @@ def update_agents_md(skills):
         "| :--- | :--- | :--- |"
     ]
     for s in skills:
-        table_lines.append(f"| **{s['domain']}** | `{s['name']}` | [`{s['rel_path']}`](file:///C:/workspace/{s['rel_path']}) |")
+        table_lines.append(f"| **{s['domain']}** | `{s['name']}` | [`{s['rel_path']}`]({s['rel_path']}) |")
     table_lines.append("<!-- SKILLS_REGISTRY_END -->")
     
     new_table_str = "\n".join(table_lines)

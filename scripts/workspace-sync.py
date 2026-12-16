@@ -62,19 +62,16 @@ def main():
     new_commits_count = int(count_str) if code == 0 and count_str.isdigit() else 0
 
     if new_commits_count == 0:
-        print("
-[OK] O seu workspace ja esta 100% atualizado com a versao mais recente!")
+        print("\n[OK] O seu workspace ja esta 100% atualizado com a versao mais recente!")
         sys.exit(0)
 
-    print(f"
-[INFO] {new_commits_count} novo(s) commit(s) encontrado(s) no upstream:")
+    print(f"\n[INFO] {new_commits_count} novo(s) commit(s) encontrado(s) no upstream:")
     _, log_summary, _ = run_git(["log", "HEAD..FETCH_HEAD", "--oneline", "-n", "10"])
     for line in log_summary.splitlines():
         print(f"   * {line}")
 
     # 4. Git merge seguro
-    print("
--> Aplicando merge das atualizacoes...")
+    print("\n-> Aplicando merge das atualizacoes...")
     code, merge_out, merge_err = run_git(["merge", "FETCH_HEAD", "--no-edit"])
     if code != 0:
         print(f"[WARN] Conflito detectado no merge: {merge_err}")
@@ -134,8 +131,7 @@ def main():
         f.write(log_entry)
     print(f"-> Registro cronologico anexado ao Daily Log: {daily_log_file}")
 
-    print("
-" + "=" * 65)
+    print("\n" + "=" * 65)
     print("[SUCCESS] WORKSPACE ATUALIZADO COM SUCESSO!")
     print("=" * 65)
 
