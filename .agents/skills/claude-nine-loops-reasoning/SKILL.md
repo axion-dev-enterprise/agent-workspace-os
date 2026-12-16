@@ -83,7 +83,7 @@ workspace\
 ```powershell
 # SEMPRE: usar pathlib, nunca string concatenation
 # CORRETO (Python):
-#   base = Path(r"C:\workspace\skills\claude-nine-loops-reasoning")
+#   base = Path(r"<workspace>\skills\claude-nine-loops-reasoning")
 #   config_path = base / "config" / "loops_config.json"
 
 # CORRETO (PowerShell):
@@ -91,14 +91,14 @@ workspace\
 #   $ConfigPath = Join-Path $SkillRoot "config\loops_config.json"
 
 # PROIBIDO:
-#   path = "C:\workspace\skills\" + skill_name + "\config\loops_config.json"
+#   path = "<workspace>\skills\" + skill_name + "\config\loops_config.json"
 ```
 
 ### 2.4 Configuração de Ambiente
 
 ```powershell
 # PowerShell — Setup de variáveis de ambiente
-$env:WORKSPACE_ROOT = "C:\workspace"
+$env:WORKSPACE_ROOT = "<workspace>"
 $env:PYTHONPATH = "$env:WORKSPACE_ROOT"
 ```
 

@@ -21,7 +21,7 @@ import html
 # Constants
 # ---------------------------------------------------------------------------
 
-_WATCHER_DIR = pathlib.Path(r"C:\workspace\memory\watcher")
+_WATCHER_DIR = (pathlib.Path(__file__).resolve().parents[2] / "memory" / "watcher")
 _EXECUTIONS_FILE = _WATCHER_DIR / "executions.jsonl"
 _STATS_FILE = _WATCHER_DIR / "watcher_stats.json"
 _ANOMALIES_FILE = _WATCHER_DIR / "anomalies.jsonl"

@@ -13,7 +13,7 @@ import argparse
 from pathlib import Path
 from datetime import datetime
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 ADR_DIR = WORKSPACE_ROOT / "docs" / "adr"
 
 TEMPLATE = """# {adr_id}: {title}

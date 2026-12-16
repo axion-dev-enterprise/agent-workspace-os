@@ -21,7 +21,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE_TASKS_FILE = WORKSPACE_ROOT / "workspace" / "memory" / "active_tasks.json"
 COWORK_TASKS_FILE = WORKSPACE_ROOT / "memory" / "cowork" / "active_tasks.json"
 BLACKBOARD_FILE = WORKSPACE_ROOT / "memory" / "cowork" / "blackboard.json"

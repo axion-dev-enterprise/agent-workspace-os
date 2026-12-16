@@ -99,7 +99,7 @@ O pipeline é composto por quatro camadas desacopladas que garantem reprodutibil
   - Liberar explicitamente o contexto ModernGL (`ctx.release()`).
 
 ### 2.4 Camada 4: Companion Preview Web (HTML5 / CSS 3D)
-- Sempre fornecer um arquivo [index.html](file:///C:/workspace/temp/workspace-service/index.html) pareado com a estética do filme:
+- Sempre fornecer um arquivo [index.html](temp/workspace-service/index.html) pareado com a estética do filme:
   - Formato vertical nativo (`aspect-ratio: 9 / 16; width: min(100vw, 430px)`).
   - Animação em CSS puro baseada em `@keyframes` espelhando a timeline cronológica do filme.
   - Botão de controle Play/Pause via JavaScript acessível.

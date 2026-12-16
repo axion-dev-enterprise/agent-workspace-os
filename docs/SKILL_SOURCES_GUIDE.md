@@ -46,7 +46,7 @@ Execute imediatamente o registrador no terminal:
 ```powershell
 python scripts/sync_skills_registry.py
 ```
-Isso atualizará instantaneamente a matriz do [AGENTS.md](file:///C:/workspace/AGENTS.md), o catálogo [docs/SKILLS_REGISTRY.md](file:///C:/workspace/docs/SKILLS_REGISTRY.md) e o [workspace/inventory.json](file:///C:/workspace/workspace/inventory.json).
+Isso atualizará instantaneamente a matriz do [AGENTS.md](../AGENTS.md), o catálogo [docs/SKILLS_REGISTRY.md](SKILLS_REGISTRY.md) e o [workspace/inventory.json](../workspace/inventory.json).
 
 ### Passo 5: Aplicação da Skill
 Execute a solicitação do usuário aplicando a nova skill com rigor técnico, validação empírica e testes de sucesso.

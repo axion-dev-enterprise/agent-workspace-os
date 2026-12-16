@@ -37,7 +37,7 @@ O GAM suporta salvar o resultado de qualquer comando diretamente em arquivo ou n
 
 ```powershell
 # Salvar resultado em CSV local
-gam print users allfields > C:\workspace\docs\usuarios_export.csv
+gam print users allfields > <workspace>\docs\usuarios_export.csv
 
 # Enviar resultado de um relatório diretamente para uma planilha no Google Drive
 gam print users todrive

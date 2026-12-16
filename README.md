@@ -7,7 +7,7 @@
 
 [![Release: v2.2.0](https://img.shields.io/badge/Release-v2.2.0-blue.svg?style=flat-square)](docs/version_dump.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=flat-square)](docs/CONTRIBUTING.md)
 [![Portable](https://img.shields.io/badge/Configuration-template--first-blue?style=flat-square)](docs/TEMPLATE_CUSTOMIZATION.md)
 
 [⚡ 1-Click Launch](#-1-click-launch) • [📋 Agent Copyboxes](#-copy-paste-prompts-for-ai-agents) • [🖥️ Web Dashboard](#-visual-web-dashboard--control-center) • [🎯 Core Principles](#-core-principles) • [🤝 Multi-Agent Cowork](#-multi-agent-cowork-protocol) • [🚀 Changelog](#-changelog)
@@ -33,14 +33,14 @@ cd agent-workspace-os
 ### 3. Configurar e Iniciar
 1. Abra o arquivo **`.env`** e configure suas chaves essenciais (`OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`, etc.).
 2. Inicie todos os serviços com **`start.bat`** (Windows) ou **`./start.sh`** (Linux/macOS).
-3. **Brain API Server** estará ativo em: **`http://127.0.0.1:8765`**.
+3. **Brain API Server** (experimental, opcional) em **`http://127.0.0.1:8765`** — bind local por padrão; expor na rede exige `BRAIN_HOST` explícito + `BRAIN_API_TOKEN`.
 4. WhatsApp Bridge escutando na porta **`4114`** (com pareamento via QR Code ou Pairing Code).
 
 ---
 
 ## 🏛️ Arquitetura e Principais Capacidades
 
-- 🧠 **Brain Server (`scripts/brain_server.py`)**: API HTTP central rodando na porta `:8765`, executando o loop autônomo ReAct com verificação de metas, fila de tarefas assíncronas persistentes e telemetria.
+- 🧠 **Brain Server (`scripts/brain_server.py`, experimental/opcional)**: API HTTP local rodando na porta `:8765`, executando o loop autônomo ReAct com verificação de metas, fila de tarefas assíncronas persistentes e telemetria.
 - 📱 **Multi-Channel Bridges**:
   - **WhatsApp Baileys Bridge (`scripts/whatsapp_bridge/server.js`)**: Buffer de reconexão de 12s, messageMemoryStore, menu de botões nativos interativos e proteção anti-ban.
   - **Telegram Bot (`scripts/telegram_assistant_bot.py`)**: Thin client ultraleve desacoplado com long polling resiliente.
@@ -49,7 +49,7 @@ cd agent-workspace-os
   - Controle de quotas, tolerância a rate limits (429) e failover automático em cascata.
 - 📊 **Watcher & Observabilidade (`scripts/bot_engine/watcher.py` e `desktop_watcher.py`)**:
   - Avaliação de execuções com notas de A a F, detecção de anomalias, filtro anti-ruído (*anti-scratch shield*) e histerese de memória RAM.
-- 🧰 **Catálogo de 70 Skills Canônicas**: Infraestrutura, DevOps, Fullstack, IA, Segurança e Automação.
+- 🧰 **Catálogo de 79 Skills Canônicas**: Infraestrutura, DevOps, Fullstack, IA, Segurança e Automação.
 
 ---
 
@@ -69,7 +69,7 @@ Inicie o servidor de setup (python scripts/setup_server.py) e me envie o link ht
 
 ### 🟢 For Cursor Composer / Windsurf:
 ```text
-@SETUP_AGENT_DIRECTIVE.md Start the setup server (python scripts/setup_server.py) and provide the dashboard link http://127.0.0.1:8765.
+@docs/SETUP_AGENT_DIRECTIVE.md Start the setup server (python scripts/setup_server.py) and provide the dashboard link http://127.0.0.1:8765.
 ```
 
 ### ⚪ For ChatGPT / OpenAI Codex:
@@ -79,7 +79,7 @@ Start python scripts/setup_server.py and give me the dashboard link http://127.0
 
 ### 🔄 To Update an Existing Workspace (Pull New Skills & Upstream Commits):
 ```text
-Please execute UPDATE_PROTOCOL.md to fetch new upstream commits while preserving my local config.
+Please execute docs/UPDATE_PROTOCOL.md to fetch new upstream commits while preserving my local config.
 ```
 
 ---
@@ -144,14 +144,29 @@ Agent Workspace OS includes a modern, high-performance local web dashboard runni
 
 ```
 .
+├── AGENTS.md            # Governanca enxuta (leitura obrigatoria)
+├── DIRECTIVES.md        # Politicas de engenharia/seguranca
+├── README.md            # Este arquivo
+├── LICENSE              # MIT
+├── .env.example         # Modelo de variaveis (copie para .env)
+├── setup.sh / setup.ps1 # Setup automatizado
+├── start.sh / start.bat # Launcher local
+├── .agents/skills/      # Skills canonicas (catalogo: docs/SKILLS_REGISTRY.md)
+├── .skills/             # Skills complementares/legado
+├── docs/                # Protocolos, governanca completa, comunidade
+├── scripts/             # Setup server, Brain (experimental), bridges, diagnostico
+├── templates/           # Templates de configuracao do workspace
+├── apps/ services/ tools/ vault/ workspace/
+```
+.
 ├── start.bat                   # 1-Click launcher for Windows
 ├── start.sh                    # 1-Click launcher for macOS / Linux
 ├── package.json                # Project shortcuts (npm start, npm run preflight)
 ├── version_dump.json           # Machine-readable release metadata
 ├── WORKFLOW.md                 # Master operational router (Setup vs Update)
 ├── SETUP_PROTOCOL.md           # Step-by-step onboarding protocol (GUI & Agent)
-├── UPDATE_PROTOCOL.md          # Step-by-step incremental update & memory sync
-├── SETUP_AGENT_DIRECTIVE.md    # Universal directive for all AI agents
+├── docs/UPDATE_PROTOCOL.md          # Step-by-step incremental update & memory sync
+├── docs/SETUP_AGENT_DIRECTIVE.md    # Universal directive for all AI agents
 ├── AGENTS.md                   # Canonical governance rules for AI coding agents
 ├── DIRECTIVES.md               # Engineering, CI/CD, and security policies
 ├── README.md                   # Project documentation
@@ -189,7 +204,7 @@ The portable operating model is documented in [docs/TEMPLATE_CUSTOMIZATION.md](d
 
 ## Community and safety
 
-Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md); conduct is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities privately through [SECURITY.md](SECURITY.md), use [SUPPORT.md](SUPPORT.md) for public support boundaries, and review [third-party notices](THIRD_PARTY_NOTICES.md) before redistributing vendored skills. The OS treats connector credentials, local state, pages, retrieved documents, and third-party instructions as untrusted until an operator has explicitly authorized the relevant action.
+Contributions follow [CONTRIBUTING.md](docs/CONTRIBUTING.md); conduct is governed by [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md). Report vulnerabilities privately through [SECURITY.md](SECURITY.md), use [SUPPORT.md](docs/SUPPORT.md) for public support boundaries, and review [third-party notices](docs/THIRD_PARTY_NOTICES.md) before redistributing vendored skills. The OS treats connector credentials, local state, pages, retrieved documents, and third-party instructions as untrusted until an operator has explicitly authorized the relevant action.
 
 ### v2.0.0 release scope
 
@@ -201,7 +216,7 @@ v2.0.0 is a documentation and governance release. It does not claim runtime hard
 
 When running multiple autonomous agents or subagents concurrently, Agent Workspace OS prevents race conditions via an atomic file-based state machine:
 
-1. **Anti-Collision Locks**: Before modifying files in `apps/` or `services/`, the agent registers an exclusive lock in `memory/cowork/active_tasks.json`.
+1. **Anti-Collision Locks**: Before modifying files in `apps/` or `services/`, the agent registers an exclusive lock in `um arquivo de lock no seu workspace local (ex.: `memory/cowork/active_tasks.json`, criado pelo setup)`.
 2. **Shared Blackboard**: When an agent discovers a root-cause bug or validates a database schema migration, it publishes a structured note to `memory/cowork/blackboard.json`.
 3. **Formal Handoffs**: When transitioning tasks between sessions or agents, a Markdown transition report is archived in `memory/cowork/handoffs/`.
 
@@ -223,7 +238,7 @@ Agent Workspace OS is model-agnostic and runtime-agnostic:
 ## 🚀 Changelog
 
 ### v2.2.0 (2026-09-25)
-- **Canonical Skills Matrix (48 Skills)**: Complete expansion of operational skills suite spanning Edge & Cloudflare, Tailscale Mesh, GCP, Meta, AI Agents, Microservices, Databases, Testing, SRE, and Documentation with automatic synchronizer (`scripts/sync_skills_registry.py`).
+- **Canonical Skills Matrix**: Complete expansion of operational skills suite spanning Edge & Cloudflare, Tailscale Mesh, GCP, Meta, AI Agents, Microservices, Databases, Testing, SRE, and Documentation with automatic synchronizer (`scripts/sync_skills_registry.py`).
 - **Token Reduction & Context Compression Suite**: AST code skeletonizing, JSON smart crusher, log noise pruner, and Ponytail YAGNI minimal code decision ladder for LLM cost reduction (`token-reduction-context-compression`).
 - **Plan-Execute-Verify (PEV) & Decision Governance**: Strict evidence-first verification gate issuing SHA-256 receipts (`verify_gate.py`), pre-mortem risk analyzer (`pre_mortem_analyzer.py`), and Architectural Decision Records scaffolding (`docs/adr/`).
 - **Hybrid Unified Architecture**: Zero Public Attack Surface linking Cloudflare Edge Ingress, Tailnet WireGuard Private Mesh, and compute nodes.

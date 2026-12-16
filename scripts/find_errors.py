@@ -12,7 +12,7 @@ if sys.platform == 'win32':
     except Exception:
         pass
 
-workspace = Path(r"C:\workspace")
+workspace = Path(__file__).resolve().parents[1]
 
 print("=" * 80)
 print("             VARREDURA EXAUSTIVA DE ERROS NO ECOSSISTEMA Workspace OS")

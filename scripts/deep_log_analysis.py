@@ -12,7 +12,7 @@ if sys.platform == 'win32':
     except Exception:
         pass
 
-WORKSPACE = Path(r"C:\workspace")
+WORKSPACE = Path(__file__).resolve().parents[1]
 
 print("=" * 80)
 print("             RELATÓRIO DE ANÁLISE PROFUNDA DE LOGS E TELEMETRIA")

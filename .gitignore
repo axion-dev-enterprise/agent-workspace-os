@@ -52,6 +52,7 @@ desktop.ini
 .vercel
 .wrangler
 .env*
+!.env.example
 memory/
 memory_dev/
 apps/workspace-service/
@@ -65,13 +66,11 @@ services/agent-email/otp_client.py
 services/example-worker*
 !services/example-geo-worker/
 !services/example-geo-worker/**
-docs/ISABELA_*
 docs/PARANOID_BUG_AUDIT.md
 references/
 reports/
 vault/ai/example-clients/
 vault/cloud/example-clients/
-vault/cloud/spaceship-vps/
 vault/payments/
 vault/security/
 scripts/deploy_*
@@ -83,13 +82,11 @@ scripts/test_baileys_vps.py
 scripts/test_icons.py
 scripts/test_rag_sim.py
 scripts/verify_*
-scripts/rebuild_flow_vps.py
 scripts/refactor_nginx_configs.py
 scripts/sanitize_and_sync_flow.py
 scripts/setup_flow_dns.py
 scripts/update_gateway_nginx.py
 scripts/update_nginx_flow_conf.py
-scripts/patch_auth_center_token.py
 scripts/purge_mock_data_vps.py
 scripts/finish_core_deploy.py
 scripts/fix_migrations_and_nginx.py

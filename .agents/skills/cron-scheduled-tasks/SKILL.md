@@ -30,8 +30,8 @@ Guia canônico e operacional para automação de tarefas periódicas, daemons de
 # 1. Definir a Ação (Executável + Argumentos + Diretório de Trabalho)
 $action = New-ScheduledTaskAction `
     -Execute "python.exe" `
-    -Argument "C:\workspace\scripts\health_monitor_autofix.py" `
-    -WorkingDirectory "C:\workspace"
+    -Argument "<workspace>\scripts\health_monitor_autofix.py" `
+    -WorkingDirectory "<workspace>"
 
 # 2. Definir o Gatilho (Trigger)
 # Exemplo A: A cada 30 minutos indefinidamente

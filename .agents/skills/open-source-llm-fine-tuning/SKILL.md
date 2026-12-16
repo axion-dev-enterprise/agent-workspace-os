@@ -67,7 +67,7 @@ pip install wandb==0.18.7
 ### 2.3 Estrutura de Diretórios Recomendada
 
 ```
-C:\workspace-service\fine-tuning\
+<workspace>-service\fine-tuning\
 ├── .venv-workspace-service\
 ├── configs\
 │   └── lora_config.yaml
