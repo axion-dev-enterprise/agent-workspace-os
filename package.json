@@ -3,10 +3,10 @@
   "version": "2.2.0",
   "description": "Open Source Canonical Workspace OS for Autonomous AI Coding Agents & Multi-Agent Teams",
   "license": "MIT",
-  "author": "{{MAINTAINER_NAME}} <{{MAINTAINER_EMAIL}}>",
+  "author": "Agent Workspace OS Contributors",
   "repository": {
     "type": "git",
-    "url": "{{REPOSITORY_URL}}"
+    "url": "https://github.com/axion-dev-enterprise/agent-workspace-os.git"
   },
   "scripts": {
     "dashboard": "python scripts/setup_server.py",

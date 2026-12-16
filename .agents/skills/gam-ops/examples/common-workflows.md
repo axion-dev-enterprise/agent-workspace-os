@@ -53,5 +53,5 @@ Download programático de relatórios e documentos importantes do Drive para a m
 
 ```powershell
 # Baixar documento específico pelo ID
-gam user Operator@example.com get drivefile id 1RJUYJ09EJYjFVxL4zdLr_jasMjPTuJss targetfolder "C:\workspace\docs\backups"
+gam user Operator@example.com get drivefile id 1RJUYJ09EJYjFVxL4zdLr_jasMjPTuJss targetfolder "<workspace>\docs\backups"
 ```

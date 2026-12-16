@@ -1,14 +1,14 @@
 # AGENTS.md — Protocolo Canônico de Governança do Vault de Segredos 🔐
 
 ## 1. Escopo e Propósito
-- Este documento rege o comportamento de **todos os agentes de IA** (Antigravity, Cursor, Claude Code, subagentes e scripts operacionais) ao manipular, armazenar ou atualizar tokens, chaves de API e credenciais em `C:\workspace\vault`.
+- Este documento rege o comportamento de **todos os agentes de IA** (Antigravity, Cursor, Claude Code, subagentes e scripts operacionais) ao manipular, armazenar ou atualizar tokens, chaves de API e credenciais em `<workspace>\vault`.
 - O Vault categorizado substitui integralmente arquivos `.env` soltos na raiz.
 
 ---
 
 ## 2. Regra Fundamental: Proibição de Segredos Fora do Vault (Zero Root Secrets)
 - É terminantemente **PROIBIDO** para qualquer agente:
-  1. Criar ou despejar novas variáveis de ambiente em `C:\workspace\.env` ou na raiz do workspace.
+  1. Criar ou despejar novas variáveis de ambiente em `<workspace>\.env` ou na raiz do workspace.
   2. Gravar tokens, senhas ou segredos *hardcoded* em código-fonte, scripts, commits ou mensagens diárias.
   3. Commitar qualquer arquivo `.env` para o Git (reforçado pela regra `vault/**/.env` no `.gitignore`).
 
@@ -100,4 +100,4 @@ load_vault()  # Injeta recursivamente todas as credenciais ativas em os.environ
 ---
 
 ## 5. Precedência de Governança
-Este documento deriva de [C:\workspace\AGENTS.md](file:///c:/workspace/AGENTS.md) e das regras corporativas de segurança Workspace OS. Em caso de conflito, as regras de Zero Credential Logging e Pre-Commit Guard prevalecem irrestritamente.
+Este documento deriva de [<workspace>\AGENTS.md](file:///c:/workspace/AGENTS.md) e das regras corporativas de segurança Workspace OS. Em caso de conflito, as regras de Zero Credential Logging e Pre-Commit Guard prevalecem irrestritamente.

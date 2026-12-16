@@ -100,6 +100,6 @@ Para evitar o inchaço:
 2. **Linkagem Canônica para Documentos Especializados**:
    - Aprofunde regras complexas em `docs/rules/*.md`.
    - Aprofunde decisões em `docs/adr/*.md`.
-   - Forneça links markdown claros (`[Nome da Regra](file:///C:/workspace/docs/rules/...)`).
+   - Forneça links markdown claros (`[Nome da Regra](docs/rules/...)`).
 3. **Delegação a Skills**:
    - Tecnologias específicas devem ser encapsuladas em skills operacionais dedicadas sob `.agents/skills/`.

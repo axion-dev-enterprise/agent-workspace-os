@@ -10,7 +10,7 @@ Installs 30 high-utility, production-grade skills into:
 import os
 from pathlib import Path
 
-WORKSPACE_SKILLS = Path(r"C:\workspace\.agents\skills")
+WORKSPACE_SKILLS = (Path(__file__).resolve().parents[1] / ".agents" / "skills")
 GLOBAL_SKILLS = Path(os.path.expanduser(r"~\.gemini\antigravity\skills"))
 
 NEW_SKILLS = {

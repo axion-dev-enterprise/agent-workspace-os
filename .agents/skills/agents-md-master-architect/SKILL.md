@@ -142,7 +142,7 @@ Para manter a documentação do workspace sustentável e de alto desempenho para
 
 | Tipo de Documento | Diretório Canônico | Propósito & Regra de Ouro |
 | :--- | :--- | :--- |
-| **AGENTS.md** | Raiz (`C:\workspace\AGENTS.md`) | Índice executivo, comandos de build/test, mapa de regras e inventário de skills. Deve ser mantido enxuto. |
+| **AGENTS.md** | Raiz (`<workspace>\AGENTS.md`) | Índice executivo, comandos de build/test, mapa de regras e inventário de skills. Deve ser mantido enxuto. |
 | **Sub-AGENTS.md** | Subpastas (`packages/*/AGENTS.md`) | Regras contextuais específicas do subprojeto (prevalência local). |
 | **Execution Guardrails** | `docs/rules/*.md` | Regras técnicas profundas, restrições de ferramentas e padrões de segurança. |
 | **ADRs (Decisões)** | `docs/adr/*.md` | Decisões arquiteturais imutáveis numeradas sequencialmente (`ADR-001.md`). |

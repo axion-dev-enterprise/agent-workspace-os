@@ -63,8 +63,8 @@ class TestTaskCompletionAndObservabilityBattery(unittest.TestCase):
     def test_05_format_execution_steps_block_structure(self):
         from bot_engine import autonomous_agent
         sample_steps = [
-            {"step": 1, "type": "tool", "name": "list_directory", "args_summary": "path=C:/workspace", "success": True, "duration_ms": 120},
-            {"step": 2, "type": "tool", "name": "read_file", "args_summary": "file_path=C:/workspace/README.md", "success": True, "duration_ms": 350},
+            {"step": 1, "type": "tool", "name": "list_directory", "args_summary": "path=<workspace>", "success": True, "duration_ms": 120},
+            {"step": 2, "type": "tool", "name": "read_file", "args_summary": "file_path=<workspace>/README.md", "success": True, "duration_ms": 350},
             {"step": 3, "type": "tool", "name": "exec_command", "args_summary": "cmd=git status", "success": False, "duration_ms": 500}
         ]
         block = autonomous_agent.format_execution_steps_block(sample_steps, ["list_directory", "read_file", "exec_command"], "completed")

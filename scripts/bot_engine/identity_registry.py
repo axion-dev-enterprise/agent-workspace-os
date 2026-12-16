@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 from typing import Dict, Any, Optional, List
 
-WORKSPACE_ROOT = Path("C:/workspace") if Path("C:/workspace").exists() else Path(__file__).resolve().parent.parent.parent
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_FILE = WORKSPACE_ROOT / "memory" / "identities" / "registry.json"
 
 _LOCK = threading.Lock()

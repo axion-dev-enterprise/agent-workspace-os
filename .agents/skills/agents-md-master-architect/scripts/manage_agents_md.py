@@ -23,7 +23,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 ROOT_AGENTS_MD = WORKSPACE_ROOT / "AGENTS.md"
 RULES_DIR = WORKSPACE_ROOT / "docs" / "rules"
 
@@ -188,7 +188,7 @@ def add_rule_to_agents_md(title: str, summary: str, rule_doc: str = None) -> boo
     new_rule_block = (
         f"\n### Regra #{next_num}: {title}\n"
         f"- {summary}\n"
-        f"- **Guia & Especificação Completa**: [`{doc_rel}`](file:///C:/workspace/{doc_rel})\n"
+        f"- **Guia & Especificação Completa**: [`{doc_rel}`]({doc_rel})\n"
     )
 
     # Insert before the closing or before sequence list
@@ -196,7 +196,7 @@ def add_rule_to_agents_md(title: str, summary: str, rule_doc: str = None) -> boo
     if seq_marker in content:
         content = content.replace(seq_marker, new_rule_block + "\n" + seq_marker, 1)
         # Also add to reading sequence list
-        seq_item = f"- [ ] **Regra #{next_num}**: `{title}` ➔ [`{doc_rel}`](file:///C:/workspace/{doc_rel})\n"
+        seq_item = f"- [ ] **Regra #{next_num}**: `{title}` ➔ [`{doc_rel}`]({doc_rel})\n"
         content = content.replace(
             seq_marker + "\n\n",
             seq_marker + "\n\n" + seq_item,

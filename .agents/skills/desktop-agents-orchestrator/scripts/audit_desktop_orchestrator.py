@@ -15,7 +15,7 @@ from pathlib import Path
 
 # Setup paths
 _parents = Path(__file__).resolve().parents
-WORKSPACE_ROOT = _parents[4] if len(_parents) >= 5 else Path(r"C:\workspace")
+WORKSPACE_ROOT = _parents[4] if len(_parents) >= 5 else Path(__file__).resolve().parents[4]
 SCRIPTS_DIR = WORKSPACE_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))

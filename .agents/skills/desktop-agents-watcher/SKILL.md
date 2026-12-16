@@ -104,5 +104,5 @@ desktop_watcher.record_desktop_task_completion(
    python scripts/bot_engine/desktop_watcher.py
    ```
 3. **Limpeza ou Reset do Ledger Anti-Fadiga**:
-   - Arquivo: `C:\workspace\workspace\memory\desktop_watcher_state.json`.
+   - Arquivo: `<workspace>\workspace\memory\desktop_watcher_state.json`.
    - Se uma tarefa precisar ser re-notificada para testes, remova a chave correspondente de `notified_task_ids`.

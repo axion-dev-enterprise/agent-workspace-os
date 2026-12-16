@@ -23,7 +23,7 @@ if sys.platform == "win32":
         pass
 
 # Paths
-WORKSPACE_ROOT = Path("C:/workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 TELEMETRY_DIR = WORKSPACE_ROOT / "memory" / "telemetry"
 EVENTS_FILE = TELEMETRY_DIR / "events.jsonl"
 ERRORS_FILE = TELEMETRY_DIR / "errors.jsonl"

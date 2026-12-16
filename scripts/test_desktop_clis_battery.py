@@ -18,8 +18,8 @@ from pathlib import Path
 os.environ["WORKSPACE_TEST_MODE"] = "1"
 os.environ["CI"] = "1"
 
-SCRIPTS_DIR = Path(r"C:\workspace\scripts")
-WORKSPACE_ROOT = Path(r"C:\workspace")
+SCRIPTS_DIR = (Path(__file__).resolve().parents[1] / "scripts")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
