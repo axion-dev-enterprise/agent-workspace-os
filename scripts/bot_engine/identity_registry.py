@@ -8,6 +8,7 @@ Auto-reloads on file modification with zero downtime.
 """
 
 import json
+import os
 import re
 import threading
 import time
@@ -181,7 +182,7 @@ def register_identity(
             return False
 
 if __name__ == "__main__":
-    test_lid = os.environ.get("WHATSAPP_ADMIN_LID", "36735559900000") + "@lid"
+    test_lid = os.environ.get("WHATSAPP_ADMIN_LID", "5511999999999") + "@lid"
     test_phone = os.environ.get("WHATSAPP_ADMIN_NUMBER", "5511999999999")
     test_tg = int(os.environ.get("TELEGRAM_ADMIN_CHAT_ID", "123456789"))
 
