@@ -194,5 +194,5 @@ if __name__ == "__main__":
     p3 = resolve_identity(test_tg, source="telegram")
     print("Resolved TG:", p3["name"], "| Role:", p3["role"], "| Admin:", p3["is_admin"], "| Matched:", p3["matched_by"])
 
-    p4 = resolve_identity("5511999990000@s.whatsapp.net", source="whatsapp", is_lead_hint=True)
+    p4 = resolve_identity("5511999999999@s.whatsapp.net", source="whatsapp", is_lead_hint=True)
     print("Resolved Unknown Lead:", p4["name"], "| Role:", p4["role"], "| Admin:", p4["is_admin"], "| Matched:", p4["matched_by"])
