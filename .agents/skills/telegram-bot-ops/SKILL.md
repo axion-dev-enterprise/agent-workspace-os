@@ -16,7 +16,7 @@ Guia canônico e operacional para criação, sustentação, monitoramento e auto
 
 1. **Segurança de Tokens**: O token HTTP API gerado pelo `@BotFather` (`<bot_id>:<token_hash>`) confere controle total ao bot. Ele **nunca** deve ser versionado no Git; armazene exclusivamente no `.env` (ignorado por `.gitignore`).
 2. **Long Polling vs Webhooks**:
-   - **Long Polling (`getUpdates`)**: Recomendado para ambientes de desenvolvimento, estações locais (`desktop-1t1e46h`) ou servidores sem IP público direto. Não requer certificado SSL público nem porta aberta.
+   - **Long Polling (`getUpdates`)**: Recomendado para ambientes de desenvolvimento, estações locais (`<seu-host>`) ou servidores sem IP público direto. Não requer certificado SSL público nem porta aberta.
    - **Webhooks (`setWebhook`)**: Recomendado para nós em produção expostos via Cloudflare Tunnel ou edge serverless (Cloudflare Worker). A API do Telegram envia requisições `POST` diretamente para o endpoint HTTPS.
 3. **Respeito aos Rate Limits**:
    - Máximo de **30 mensagens por segundo** globalmente por bot.
@@ -141,7 +141,7 @@ def broadcast_alert(message: str, severity: str = "WARNING"):
 
 ### 6.1 No Windows (Task Scheduler na Inicialização)
 ```powershell
-$action = New-ScheduledTaskAction -Execute "python.exe" -Argument "C:\workspace\scripts\telegram_assistant_bot.py" -WorkingDirectory "C:\workspace"
+$action = New-ScheduledTaskAction -Execute "python.exe" -Argument "<workspace>\scripts\telegram_assistant_bot.py" -WorkingDirectory "<workspace>"
 $trigger = New-ScheduledTaskTrigger -AtLogon
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1)
 Register-ScheduledTask -TaskName "workspace-service" -Action $action -Trigger $trigger -Settings $settings -Description "Workspace OS - Daemon do Assistente Telegram @workspace_assistant_bot" -Force
@@ -174,7 +174,7 @@ O assistente opera com autonomia total através do motor modular `scripts/bot_en
 
 ### 7.1 Módulos Centrais do Bot Engine (`scripts/bot_engine/`)
 1. **`tool_executor.py`**: Motor de execução autônoma no PC:
-   - `exec_command`: Executa comandos PowerShell / CMD em `C:\workspace`.
+   - `exec_command`: Executa comandos PowerShell / CMD em `<workspace>`.
    - `read_file` e `write_file`: Leitura e escrita local de arquivos.
    - `list_directory`: Mapeamento de pastas e arquivos.
    - `get_system_telemetry`: Coleta em tempo real de RAM (Kernel32), Discos C: e E:, e nós WireGuard Mesh.

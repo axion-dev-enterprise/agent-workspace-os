@@ -1401,9 +1401,18 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
         pass
     
     def _cors(self):
-        self.send_header('Access-Control-Allow-Origin', '*')
+        origin = self.headers.get('Origin', '')
+        if origin.startswith(('http://127.0.0.1', 'http://localhost', 'https://127.0.0.1', 'https://localhost')):
+            self.send_header('Access-Control-Allow-Origin', origin)
+            self.send_header('Vary', 'Origin')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+
+    def _authorized(self):
+        token = os.environ.get('BRAIN_API_TOKEN', '')
+        if not token:
+            return True  # bind local padrao; token obrigatorio se BRAIN_HOST nao for local (ver main)
+        return self.headers.get('Authorization', '') == f'Bearer {token}'
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -1424,6 +1433,8 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body)
     
     def do_POST(self):
+        if not self._authorized():
+            return self._send_json({'error': 'unauthorized'}, status=401)
         try:
             body = self._read_body()
             path = self.path.rstrip('/')
@@ -1730,6 +1741,8 @@ class BrainHandler(http.server.BaseHTTPRequestHandler):
             self._send_json({'error': str(e)}, 500)
     
     def do_GET(self):
+        if not self._authorized():
+            return self._send_json({'error': 'unauthorized'}, status=401)
         try:
             path = self.path.split('?')[0].rstrip('/')
             if path in ('', '/', '/dashboard', '/setup', '/index.html', '/dashboard.html', '/setup.html'):
@@ -1978,8 +1991,10 @@ def main():
     threading.Thread(target=_recover_interrupted_tasks, daemon=True).start()
 
     # Start HTTP server
-    brain_host = os.environ.get('BRAIN_HOST', '0.0.0.0')
+    brain_host = os.environ.get('BRAIN_HOST', '127.0.0.1')  # seguro por padrao; 0.0.0.0 so opt-in explicito + BRAIN_API_TOKEN
     brain_port = int(os.environ.get('BRAIN_PORT', '8765'))
+    if brain_host not in ('127.0.0.1', 'localhost', '::1') and not os.environ.get('BRAIN_API_TOKEN'):
+        raise SystemExit('[Brain] BRAIN_HOST nao-local exige BRAIN_API_TOKEN definido. Abortando.')
     workspace_env = os.environ.get('WORKSPACE_ENV', 'prod')
     server = ThreadingHTTPServer((brain_host, brain_port), BrainHandler)
     print(f'[Brain] Workspace OS Brain API & Web Setup [{workspace_env.upper()}] em http://{brain_host}:{brain_port}')

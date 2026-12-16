@@ -20,7 +20,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-SCRIPTS_DIR = Path(r"C:\workspace\scripts")
+SCRIPTS_DIR = (Path(__file__).resolve().parents[4] / "scripts")
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 

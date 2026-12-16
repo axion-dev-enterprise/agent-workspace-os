@@ -201,7 +201,7 @@ Todas as 4 fases do roteiro de robustecimento foram executadas com rigor cirúrg
 ================================================================================
              CANONICAL SKILL VALIDATOR -- RULE #13A AUDIT                       
 ================================================================================
-Skills Root: C:\workspace\.agents\skills
+Skills Root: <workspace>\.agents\skills
 Total Targets to Audit: 61
 Strict Mode: True
 --------------------------------------------------------------------------------

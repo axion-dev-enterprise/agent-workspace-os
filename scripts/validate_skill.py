@@ -20,7 +20,7 @@ import argparse
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = WORKSPACE_ROOT / ".agents" / "skills"
 MIN_NON_EMPTY_LINES = 35
 

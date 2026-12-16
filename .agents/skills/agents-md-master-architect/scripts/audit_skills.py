@@ -26,7 +26,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 SKILLS_DIR = WORKSPACE_ROOT / ".agents" / "skills"
 SYNC_SCRIPT = WORKSPACE_ROOT / "scripts" / "sync_skills_registry.py"
 

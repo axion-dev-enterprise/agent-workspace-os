@@ -45,14 +45,13 @@ echo "  ✅ Diretórios de memória e logs inicializados."
 if [ -d scripts/whatsapp_bridge ]; then
     echo "[*] Instalando dependências do WhatsApp Bridge (Baileys)..."
     cd scripts/whatsapp_bridge
-    npm install --prefer-offline --no-audit --silent || true
+    if npm install --prefer-offline --no-audit --silent; then echo "  ✅ Dependências do WhatsApp Bridge instaladas."; else echo "  ⚠️ npm install do bridge falhou — rode manualmente em scripts/whatsapp_bridge."; fi
     cd "$DIR"
-    echo "  ✅ Dependências do WhatsApp Bridge instaladas."
 fi
 
 # 5. Python packages
 echo "[*] Verificando pacotes Python..."
-python3 -c "import requests, psutil" 2>/dev/null || pip3 install requests psutil --quiet || true
+python3 -c "import requests, psutil" 2>/dev/null || pip3 install requests psutil --quiet || echo "  ⚠️ requests/psutil nao instalados — instale manualmente."
 
 # 6. PM2 check
 if ! command -v pm2 &> /dev/null; then

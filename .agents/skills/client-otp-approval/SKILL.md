@@ -108,6 +108,6 @@ Permite a inserção direta caso o código tenha sido informado por outro canal:
 
 ## 5. Persistência & Auditoria
 
-- **Arquivo Canônico de Estado**: `C:\workspace\memory\cowork\pending_approvals.json`.
+- **Arquivo Canônico de Estado**: `<workspace>\memory\cowork\pending_approvals.json`.
 - **Registro em Diário Diário**: Toda requisição e recebimento de código é anotado automaticamente em `memory/daily_logs/YYYY-MM-DD.md`.
 - **Gestão de Expirados**: Caso o cliente não responda no tempo hábil, o status transiciona para `expired` e o agente deve informar o operador para reagendar a ação ou contatar o cliente diretamente.

@@ -29,7 +29,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE_ROOT))
 
 from scripts.bot_engine import knowledge_rag

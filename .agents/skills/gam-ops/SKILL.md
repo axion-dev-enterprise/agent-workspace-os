@@ -80,7 +80,7 @@ gam user <email> show filecount
 gam user <email> print filelist query "'me' in owners" id title mimetype modifiedDate
 
 # Baixar um arquivo específico pelo ID
-gam user <email> get drivefile id <FILE_ID> targetfolder "C:\workspace\downloads"
+gam user <email> get drivefile id <FILE_ID> targetfolder "<workspace>\downloads"
 
 # Transferir a propriedade de todo o Drive de um usuário para outro
 gam create datatransfer <email_antigo> gdrive <email_novo>
@@ -106,7 +106,7 @@ A skill inclui scripts utilitários prontos para automação em Python:
 - **`scripts/export_gam_inventory.py`**: Gera relatórios JSON e Markdown consolidados do inventário corporativo.
 - **`scripts/audit_external_shares.py`**: Identifica todos os arquivos do Drive compartilhados publicamente ou externamente.
 
-Execute os scripts a partir de `C:\workspace`:
+Execute os scripts a partir de `<workspace>`:
 ```powershell
 python scripts/export_gam_inventory.py
 ```

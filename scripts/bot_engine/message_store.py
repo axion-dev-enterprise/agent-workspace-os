@@ -13,7 +13,7 @@ import time
 import datetime
 from pathlib import Path
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 TELEGRAM_MEMORY_DIR = WORKSPACE_ROOT / "memory" / "telegram"
 GLOBAL_MESSAGES_LOG = TELEGRAM_MEMORY_DIR / "messages.jsonl"
 CHATS_DIR = TELEGRAM_MEMORY_DIR / "chats"

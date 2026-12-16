@@ -33,13 +33,13 @@ gam user <email> print filelist query "mimeType = 'application/vnd.google-apps.s
 
 ```powershell
 # Baixar arquivo pelo ID para uma pasta local
-gam user <email> get drivefile id <FILE_ID> targetfolder "C:\workspace\downloads"
+gam user <email> get drivefile id <FILE_ID> targetfolder "<workspace>\downloads"
 
 # Fazer upload de um arquivo local para o Drive do usuário
-gam user <email> add drivefile localfile "C:\workspace\docs\relatorio.pdf" parentid root
+gam user <email> add drivefile localfile "<workspace>\docs\relatorio.pdf" parentid root
 
 # Fazer upload convertendo automaticamente para Google Docs / Sheets
-gam user <email> add drivefile localfile "C:\workspace\dados.csv" convert parentid root
+gam user <email> add drivefile localfile "<workspace>\dados.csv" convert parentid root
 
 # Criar nova pasta no Drive
 gam user <email> create drivefile mimetype gfolder drivefilename "Backups_2026" parentid root

@@ -26,7 +26,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-WORKSPACE_ROOT = Path(r"C:\workspace")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 SKILLS_DIR = WORKSPACE_ROOT / ".agents" / "skills"
 SYNC_SCRIPT = WORKSPACE_ROOT / "scripts" / "sync_skills_registry.py"
 
@@ -75,7 +75,7 @@ python .agents/skills/{name}/scripts/{safe_name}_util.py --action check
 ## 4. Referências & Contratos (`references/`)
 
 Documentação aprofundada, contratos de interface e cheatsheets técnicos estão mantidos em `references/`:
-- [`architecture.md`](file:///C:/workspace/.agents/skills/{name}/references/architecture.md): Detalhamento arquitetural e especificações.
+- [`architecture.md`](.agents/skills/{name}/references/architecture.md): Detalhamento arquitetural e especificações.
 
 ---
 

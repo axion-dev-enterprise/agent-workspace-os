@@ -152,20 +152,20 @@ def audit_agent_tools() -> Dict[str, Any]:
     """Checks presence of agent workspaces and CLI tools."""
     tools = {}
     tools["pi_desktop"] = {
-        "source_cloned": os.path.exists(r"C:\workspace\temp\pi-desktop"),
-        "portable_exe_available": os.path.exists(r"C:\workspace\temp\pi-desktop\PI-Desktop-Portable-0.15.10.exe"),
+        "source_cloned": os.path.exists(r"<workspace>\temp\pi-desktop"),
+        "portable_exe_available": os.path.exists(r"<workspace>\temp\pi-desktop\PI-Desktop-Portable-0.15.10.exe"),
     }
     tools["google_maps_scraper"] = {
-        "kit_cloned": os.path.exists(r"C:\workspace\temp\google-maps-scraper-kit"),
-        "scripts_ready": os.path.exists(r"C:\workspace\temp\google-maps-scraper-kit\scripts\scrape.py"),
+        "kit_cloned": os.path.exists(r"<workspace>\temp\google-maps-scraper-kit"),
+        "scripts_ready": os.path.exists(r"<workspace>\temp\google-maps-scraper-kit\scripts\scrape.py"),
     }
     tools["transitions_dev"] = {
-        "repo_cloned": os.path.exists(r"C:\workspace\temp\transitions-dev"),
-        "cli_ready": os.path.exists(r"C:\workspace\temp\transitions-dev\cli\bin\transitions-dev.mjs"),
+        "repo_cloned": os.path.exists(r"<workspace>\temp\transitions-dev"),
+        "cli_ready": os.path.exists(r"<workspace>\temp\transitions-dev\cli\bin\transitions-dev.mjs"),
     }
     tools["comfyui_ref2va_vsa"] = {
-        "repo_cloned": os.path.exists(r"C:\workspace\temp\ComfyUI-Ref2VA-VSA"),
-        "nodes_ready": os.path.exists(r"C:\workspace\temp\ComfyUI-Ref2VA-VSA\nodes.py"),
+        "repo_cloned": os.path.exists(r"<workspace>\temp\ComfyUI-Ref2VA-VSA"),
+        "nodes_ready": os.path.exists(r"<workspace>\temp\ComfyUI-Ref2VA-VSA\nodes.py"),
     }
     return tools
 

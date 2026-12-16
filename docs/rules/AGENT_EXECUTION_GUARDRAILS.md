@@ -9,7 +9,7 @@
 ## 1. Princípios Fundamentais de Shell & Host (Windows / PowerShell)
 
 ### 1.1 Formatação Canônica de Caminhos (Paths)
-- **Use SEMPRE barras normais (`/`)**: Em código, JSON, strings e comandos de ferramentas, formate caminhos como `C:/workspace/scripts/bot_engine` em vez de `C:\workspace\...`.
+- **Use SEMPRE barras normais (`/`)**: Em código, JSON, strings e comandos de ferramentas, formate caminhos como `C:/workspace/scripts/bot_engine` em vez de `<workspace>\...`.
   - *Motivo*: No Python e em parsers JSON, a contrabarra `\` funciona como caractere de escape (`\t` vira tab, `\n` vira newline, `\b` vira backspace), corrompendo caminhos.
 - **Paths Canônicos com Espaços**: Se um caminho contiver espaços, envolva-o em aspas duplas explícitas.
 

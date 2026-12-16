@@ -130,7 +130,7 @@ def get_live_system_context() -> str:
     lines = [
         "TELEMETRIA EM TEMPO REAL — HOST LOCAL (DINÂMICO):",
         f"- Timestamp Atual: {datetime.datetime.now(datetime.timezone.utc).isoformat()}",
-        f"- PC Local: Windows 10 (desktop-1t1e46h) | RAM: {ram.get('free_gb')} GB livres de {ram.get('total_gb')} GB ({ram.get('percent_used')}% em uso)",
+        f"- PC Local: Windows 10 (<seu-host>) | RAM: {ram.get('free_gb')} GB livres de {ram.get('total_gb')} GB ({ram.get('percent_used')}% em uso)",
         f"- Armazenamento C: (SSD SO): {c_drive.get('free_gb')} GB livres ({c_drive.get('percent_free')}%)",
         f"- Armazenamento E: (Cofre Frio): {e_drive.get('free_gb')} GB livres ({e_drive.get('percent_free')}%)",
         f"- Certificados SSL: {ssl.get('total_audited', 16)} auditados e saudáveis",
@@ -291,14 +291,14 @@ def build_static_system_prompt() -> str:
         "O motor da Workspace OS detecta automaticamente e executa todas as chamadas independentes EM PARALELO simultaneamente via threads nativas, "
         "retornando todos os resultados de uma vez só e economizando até 70% do tempo de resposta.\n"
         "Exemplo em XML:\n"
-        '<invoke name="read_file"><parameter name="file_path">C:/workspace/scripts/arquivo1.py</parameter></invoke>\n'
-        '<invoke name="read_file"><parameter name="file_path">C:/workspace/scripts/arquivo2.py</parameter></invoke>\n'
+        '<invoke name="read_file"><parameter name="file_path"><workspace>/scripts/arquivo1.py</parameter></invoke>\n'
+        '<invoke name="read_file"><parameter name="file_path"><workspace>/scripts/arquivo2.py</parameter></invoke>\n'
         '<invoke name="exec_command"><parameter name="cmd">git status</parameter></invoke>\n\n'
         "REGRA CRÍTICA DE EXECUÇÃO:\n"
         "1. NUNCA escreva scripts de PowerShell soltos no texto da mensagem dizendo 'vou executar agora'.\n"
         "   Se você precisa testar ou executar algo, você DEVE emitir a chamada de ferramenta `<invoke name=...>` "
         "ou ````tool_call { ... } ````. O bot executará no PC e fornecerá a saída real para você sintetizar o relatório.\n"
-        "2. CAMINHOS NO WINDOWS: Use SEMPRE barras normais `/` (ex: `C:/workspace/scripts`), pois a contrabarra `\\` é caractere de escape em JSON/Python.\n"
+        "2. CAMINHOS NO WINDOWS: Use SEMPRE barras normais `/` (ex: `<workspace>/scripts`), pois a contrabarra `\\` é caractere de escape em JSON/Python.\n"
         "3. COMANDOS HEADLESS: NUNCA execute comandos que aguardem confirmação interativa (`[y/n]`, editores ou senhas). Use sempre `-y`, `--yes` ou `--no-input`.\n"
         "4. EDIÇÃO CIRÚRGICA: Prefira usar `replace_in_file` para alterar trechos pontuais de código existente, sem reescrever o arquivo todo.\n"
         "5. VARIÁVEIS NO POWERSHELL: NUNCA crie variáveis inline com `$` no comando (ex: `$d = ...`), pois o subshell pode expandir como vazio antes da execução. Prefira comandos diretos com pipes simples (ex: `pm2 ls`, `git status`) ou execute via script Python (`python -c \"...\"`).\n\n"
@@ -353,7 +353,7 @@ def build_static_system_prompt() -> str:
         "os dados em linguagem natural humana — NÃO copiar o comando nem o output bruto.\n"
         "• Se o output for um número solto (ex: '30'), interprete o contexto: '30 linhas no arquivo de log' "
         "ou '30 tarefas registradas' — NUNCA apresente o número solto sem contexto.\n"
-        "• Exemplo ERRADO: 'Get-Content \"C:/workspace/memory/daily_logs/2026-09-26.md\" -ErrorAction SilentlyContinue\\n30'\n"
+        "• Exemplo ERRADO: 'Get-Content \"<workspace>/memory/daily_logs/2026-09-26.md\" -ErrorAction SilentlyContinue\\n30'\n"
         "• Exemplo CORRETO: 'O log de hoje contém 30 entradas. As tarefas realizadas foram: ...'\n\n"
         "VERIFICAÇÃO DE OBJETIVO (CRÍTICO — NUNCA IGNORE):\n"
         "Após receber os resultados de uma ou mais ferramentas, você DEVE verificar se o objetivo do usuário "
@@ -1792,7 +1792,7 @@ def run_autonomous_turn(
                         "</invoke>\n\n"
                         "Exemplo para listar diretório:\n"
                         "<invoke name=\"list_directory\">\n"
-                        "  <parameter name=\"path\">C:/workspace/docs</parameter>\n"
+                        "  <parameter name=\"path\"><workspace>/docs</parameter>\n"
                         "</invoke>\n\n"
                         "Corrija os parâmetros e execute novamente agora."
                     )
